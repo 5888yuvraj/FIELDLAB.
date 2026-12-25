@@ -1,0 +1,6 @@
+{
+  "name": "FieldLab",
+  "description": "Offline interactive physics laboratory covering electromagnetism and charged-particle fields (Boris and RK4 integrators), oscillations and simple harmonic motion, wave propagation, and sound and acoustics",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

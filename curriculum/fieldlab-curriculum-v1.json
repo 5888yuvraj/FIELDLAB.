@@ -1,0 +1,5825 @@
+{
+  "schemaVersion": "1.0.0",
+  "curriculumVersion": "1.0.0",
+  "referenceEdition": "24 December 2026",
+  "title": "FIELDLAB Complete Physics Syllabus Manifest",
+  "projectIntent": "A comprehensive, strictly offline, interactive 2D/3D physics learning environment and virtual laboratory.",
+  "implementationStatusDisclaimer": "Curriculum inclusion, priority, or listing in this manifest represents planned syllabus scope and selection decisions only. It is NOT a claim that any concept or group has already been implemented.",
+  "source": {
+    "filename": "FIELDLAB_Complete_Physics_Syllabus_Reference.md",
+    "workspacePath": "public/assets/aistudio/FIELDLAB_Complete_Physics_Syllabus_Reference_ed89b63b.md",
+    "sha256": "ed89b63b707adc541c7436bd678778b81cfe5f6943eb201eea5f864f4842e694",
+    "byteSize": 52188,
+    "lineCount": 1329,
+    "installments": 6
+  },
+  "summary": {
+    "branches": 12,
+    "groups": 70,
+    "declaredConcepts": 1192,
+    "enumeratedConcepts": 892,
+    "groupedDescriptionDeclaredConcepts": 300,
+    "part6ListedIdPositions": 300,
+    "listedIdPositionsTotal": 1192,
+    "sumOfGroupHeaderDeclaredCounts": 1197,
+    "part6SumOfGroupHeaderDeclaredCounts": 305,
+    "priorityGroups": 63,
+    "includedNonPriorityGroups": 6,
+    "postponedGroups": 1,
+    "totalIncludedNonPriorityGroups": 7,
+    "excludedConcepts": 0,
+    "postponedGroupCodes": [
+      "F-D"
+    ],
+    "includedNonPriorityNonPostponedGroupCodes": [
+      "MF-A",
+      "MF-B",
+      "G-A",
+      "F-A",
+      "C-A",
+      "EM-E"
+    ],
+    "allNonPriorityGroupCodes": [
+      "MF-A",
+      "MF-B",
+      "G-A",
+      "F-A",
+      "F-D",
+      "C-A",
+      "EM-E"
+    ]
+  },
+  "branchPairs": [
+    {
+      "installment": 1,
+      "label": "MF + M",
+      "branchCodes": [
+        "MF",
+        "M"
+      ],
+      "declaredConcepts": 147,
+      "priorityGroups": 7,
+      "totalGroups": 9
+    },
+    {
+      "installment": 2,
+      "label": "G + F",
+      "branchCodes": [
+        "G",
+        "F"
+      ],
+      "declaredConcepts": 154,
+      "priorityGroups": 6,
+      "totalGroups": 9
+    },
+    {
+      "installment": 3,
+      "label": "W + E",
+      "branchCodes": [
+        "W",
+        "E"
+      ],
+      "declaredConcepts": 177,
+      "priorityGroups": 10,
+      "totalGroups": 10
+    },
+    {
+      "installment": 4,
+      "label": "C + EM",
+      "branchCodes": [
+        "C",
+        "EM"
+      ],
+      "declaredConcepts": 223,
+      "priorityGroups": 11,
+      "totalGroups": 13
+    },
+    {
+      "installment": 5,
+      "label": "O + T",
+      "branchCodes": [
+        "O",
+        "T"
+      ],
+      "declaredConcepts": 191,
+      "priorityGroups": 9,
+      "totalGroups": 9
+    },
+    {
+      "installment": 6,
+      "label": "Q + A",
+      "branchCodes": [
+        "Q",
+        "A"
+      ],
+      "declaredConcepts": 300,
+      "priorityGroups": 20,
+      "totalGroups": 20
+    }
+  ],
+  "branches": [
+    {
+      "code": "MF",
+      "name": "Mathematical Physics & Foundations",
+      "part": 1,
+      "declaredConceptCount": 55,
+      "enumeratedConceptCount": 55,
+      "listedIdPositionCount": 55,
+      "sumOfGroupHeaderDeclaredCounts": 55,
+      "groupCount": 4,
+      "priorityGroupCount": 2,
+      "groups": [
+        {
+          "code": "MF-A",
+          "branchCode": "MF",
+          "title": "Mathematical foundations",
+          "idRange": "MF1–MF15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "MF1",
+              "name": "Scalars and vectors"
+            },
+            {
+              "id": "MF2",
+              "name": "Vector addition and subtraction"
+            },
+            {
+              "id": "MF3",
+              "name": "Vector components and resolution"
+            },
+            {
+              "id": "MF4",
+              "name": "Dot product"
+            },
+            {
+              "id": "MF5",
+              "name": "Cross product"
+            },
+            {
+              "id": "MF6",
+              "name": "Cartesian coordinate systems"
+            },
+            {
+              "id": "MF7",
+              "name": "Polar coordinates"
+            },
+            {
+              "id": "MF8",
+              "name": "Cylindrical coordinates"
+            },
+            {
+              "id": "MF9",
+              "name": "Spherical coordinates"
+            },
+            {
+              "id": "MF10",
+              "name": "Coordinate transformations"
+            },
+            {
+              "id": "MF11",
+              "name": "Graphs and physical relationships"
+            },
+            {
+              "id": "MF12",
+              "name": "Dimensional analysis"
+            },
+            {
+              "id": "MF13",
+              "name": "SI units and conversions"
+            },
+            {
+              "id": "MF14",
+              "name": "Significant figures"
+            },
+            {
+              "id": "MF15",
+              "name": "Measurement errors and uncertainty"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "MF-B",
+          "branchCode": "MF",
+          "title": "Calculus for physics",
+          "idRange": "MF16–MF29",
+          "declaredConceptCount": 14,
+          "enumeratedConceptCount": 14,
+          "listedIdPositionCount": 14,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "MF16",
+              "name": "Limits and continuity"
+            },
+            {
+              "id": "MF17",
+              "name": "Differentiation"
+            },
+            {
+              "id": "MF18",
+              "name": "Partial differentiation"
+            },
+            {
+              "id": "MF19",
+              "name": "Integration"
+            },
+            {
+              "id": "MF20",
+              "name": "Multiple integration"
+            },
+            {
+              "id": "MF21",
+              "name": "Line integrals"
+            },
+            {
+              "id": "MF22",
+              "name": "Surface integrals"
+            },
+            {
+              "id": "MF23",
+              "name": "Volume integrals"
+            },
+            {
+              "id": "MF24",
+              "name": "Ordinary differential equations"
+            },
+            {
+              "id": "MF25",
+              "name": "First-order differential equations"
+            },
+            {
+              "id": "MF26",
+              "name": "Second-order differential equations"
+            },
+            {
+              "id": "MF27",
+              "name": "Partial differential equations"
+            },
+            {
+              "id": "MF28",
+              "name": "Boundary conditions"
+            },
+            {
+              "id": "MF29",
+              "name": "Initial-value problems"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "MF-C",
+          "branchCode": "MF",
+          "title": "Vector calculus",
+          "idRange": "MF30–MF40",
+          "declaredConceptCount": 11,
+          "enumeratedConceptCount": 11,
+          "listedIdPositionCount": 11,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "MF30",
+              "name": "Scalar fields"
+            },
+            {
+              "id": "MF31",
+              "name": "Vector fields"
+            },
+            {
+              "id": "MF32",
+              "name": "Gradient"
+            },
+            {
+              "id": "MF33",
+              "name": "Divergence"
+            },
+            {
+              "id": "MF34",
+              "name": "Curl"
+            },
+            {
+              "id": "MF35",
+              "name": "Laplacian operator"
+            },
+            {
+              "id": "MF36",
+              "name": "Gauss divergence theorem"
+            },
+            {
+              "id": "MF37",
+              "name": "Stokes' theorem"
+            },
+            {
+              "id": "MF38",
+              "name": "Green's theorem"
+            },
+            {
+              "id": "MF39",
+              "name": "Conservative vector fields"
+            },
+            {
+              "id": "MF40",
+              "name": "Potential functions"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "MF-D",
+          "branchCode": "MF",
+          "title": "Advanced mathematical tools",
+          "idRange": "MF41–MF55",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "MF41",
+              "name": "Complex numbers"
+            },
+            {
+              "id": "MF42",
+              "name": "Complex functions"
+            },
+            {
+              "id": "MF43",
+              "name": "Phasors"
+            },
+            {
+              "id": "MF44",
+              "name": "Fourier series"
+            },
+            {
+              "id": "MF45",
+              "name": "Fourier transforms"
+            },
+            {
+              "id": "MF46",
+              "name": "Laplace transforms"
+            },
+            {
+              "id": "MF47",
+              "name": "Probability theory"
+            },
+            {
+              "id": "MF48",
+              "name": "Statistical distributions"
+            },
+            {
+              "id": "MF49",
+              "name": "Matrices and linear algebra"
+            },
+            {
+              "id": "MF50",
+              "name": "Eigenvalues and eigenvectors"
+            },
+            {
+              "id": "MF51",
+              "name": "Tensor mathematics"
+            },
+            {
+              "id": "MF52",
+              "name": "Numerical differentiation and integration"
+            },
+            {
+              "id": "MF53",
+              "name": "Numerical solutions of differential equations"
+            },
+            {
+              "id": "MF54",
+              "name": "Error propagation"
+            },
+            {
+              "id": "MF55",
+              "name": "Stability and convergence analysis"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "M",
+      "name": "Classical Mechanics",
+      "part": 1,
+      "declaredConceptCount": 92,
+      "enumeratedConceptCount": 92,
+      "listedIdPositionCount": 92,
+      "sumOfGroupHeaderDeclaredCounts": 92,
+      "groupCount": 5,
+      "priorityGroupCount": 5,
+      "groups": [
+        {
+          "code": "M-A",
+          "branchCode": "M",
+          "title": "Kinematics",
+          "idRange": "M1–M20",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "M1",
+              "name": "Distance and displacement"
+            },
+            {
+              "id": "M2",
+              "name": "Speed and velocity"
+            },
+            {
+              "id": "M3",
+              "name": "Acceleration"
+            },
+            {
+              "id": "M4",
+              "name": "Uniform motion"
+            },
+            {
+              "id": "M5",
+              "name": "Non-uniform motion"
+            },
+            {
+              "id": "M6",
+              "name": "Position-time graphs"
+            },
+            {
+              "id": "M7",
+              "name": "Velocity-time graphs"
+            },
+            {
+              "id": "M8",
+              "name": "Acceleration-time graphs"
+            },
+            {
+              "id": "M9",
+              "name": "Equations of motion"
+            },
+            {
+              "id": "M10",
+              "name": "Relative motion"
+            },
+            {
+              "id": "M11",
+              "name": "Motion in one dimension"
+            },
+            {
+              "id": "M12",
+              "name": "Motion in two dimensions"
+            },
+            {
+              "id": "M13",
+              "name": "Motion in three dimensions"
+            },
+            {
+              "id": "M14",
+              "name": "Projectile motion"
+            },
+            {
+              "id": "M15",
+              "name": "Horizontal projectile motion"
+            },
+            {
+              "id": "M16",
+              "name": "Oblique projectile motion"
+            },
+            {
+              "id": "M17",
+              "name": "Circular motion"
+            },
+            {
+              "id": "M18",
+              "name": "Uniform circular motion"
+            },
+            {
+              "id": "M19",
+              "name": "Non-uniform circular motion"
+            },
+            {
+              "id": "M20",
+              "name": "Motion in polar coordinates"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "M-B",
+          "branchCode": "M",
+          "title": "Newtonian dynamics",
+          "idRange": "M21–M40",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "M21",
+              "name": "Newton's first law"
+            },
+            {
+              "id": "M22",
+              "name": "Newton's second law"
+            },
+            {
+              "id": "M23",
+              "name": "Newton's third law"
+            },
+            {
+              "id": "M24",
+              "name": "Free-body diagrams"
+            },
+            {
+              "id": "M25",
+              "name": "Normal reaction"
+            },
+            {
+              "id": "M26",
+              "name": "Tension"
+            },
+            {
+              "id": "M27",
+              "name": "Static friction"
+            },
+            {
+              "id": "M28",
+              "name": "Kinetic friction"
+            },
+            {
+              "id": "M29",
+              "name": "Rolling friction"
+            },
+            {
+              "id": "M30",
+              "name": "Inclined planes"
+            },
+            {
+              "id": "M31",
+              "name": "Connected bodies"
+            },
+            {
+              "id": "M32",
+              "name": "Pulley systems"
+            },
+            {
+              "id": "M33",
+              "name": "Centripetal force"
+            },
+            {
+              "id": "M34",
+              "name": "Centrifugal force"
+            },
+            {
+              "id": "M35",
+              "name": "Non-inertial reference frames"
+            },
+            {
+              "id": "M36",
+              "name": "Pseudo forces"
+            },
+            {
+              "id": "M37",
+              "name": "Variable forces"
+            },
+            {
+              "id": "M38",
+              "name": "Drag forces"
+            },
+            {
+              "id": "M39",
+              "name": "Terminal velocity"
+            },
+            {
+              "id": "M40",
+              "name": "Motion under resistance"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "M-C",
+          "branchCode": "M",
+          "title": "Work, energy and momentum",
+          "idRange": "M41–M58",
+          "declaredConceptCount": 18,
+          "enumeratedConceptCount": 18,
+          "listedIdPositionCount": 18,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "M41",
+              "name": "Work done by constant forces"
+            },
+            {
+              "id": "M42",
+              "name": "Work done by variable forces"
+            },
+            {
+              "id": "M43",
+              "name": "Kinetic energy"
+            },
+            {
+              "id": "M44",
+              "name": "Potential energy"
+            },
+            {
+              "id": "M45",
+              "name": "Conservative forces"
+            },
+            {
+              "id": "M46",
+              "name": "Non-conservative forces"
+            },
+            {
+              "id": "M47",
+              "name": "Work-energy theorem"
+            },
+            {
+              "id": "M48",
+              "name": "Conservation of mechanical energy"
+            },
+            {
+              "id": "M49",
+              "name": "Power"
+            },
+            {
+              "id": "M50",
+              "name": "Linear momentum"
+            },
+            {
+              "id": "M51",
+              "name": "Impulse"
+            },
+            {
+              "id": "M52",
+              "name": "Conservation of momentum"
+            },
+            {
+              "id": "M53",
+              "name": "Elastic collisions"
+            },
+            {
+              "id": "M54",
+              "name": "Inelastic collisions"
+            },
+            {
+              "id": "M55",
+              "name": "Perfectly inelastic collisions"
+            },
+            {
+              "id": "M56",
+              "name": "Two-dimensional collisions"
+            },
+            {
+              "id": "M57",
+              "name": "Explosions and recoil"
+            },
+            {
+              "id": "M58",
+              "name": "Centre of mass"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "M-D",
+          "branchCode": "M",
+          "title": "Rotational mechanics",
+          "idRange": "M59–M75",
+          "declaredConceptCount": 17,
+          "enumeratedConceptCount": 17,
+          "listedIdPositionCount": 17,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "M59",
+              "name": "Angular displacement"
+            },
+            {
+              "id": "M60",
+              "name": "Angular velocity"
+            },
+            {
+              "id": "M61",
+              "name": "Angular acceleration"
+            },
+            {
+              "id": "M62",
+              "name": "Torque"
+            },
+            {
+              "id": "M63",
+              "name": "Moment of inertia"
+            },
+            {
+              "id": "M64",
+              "name": "Radius of gyration"
+            },
+            {
+              "id": "M65",
+              "name": "Angular momentum"
+            },
+            {
+              "id": "M66",
+              "name": "Conservation of angular momentum"
+            },
+            {
+              "id": "M67",
+              "name": "Rotational kinetic energy"
+            },
+            {
+              "id": "M68",
+              "name": "Rotational work and power"
+            },
+            {
+              "id": "M69",
+              "name": "Rolling without slipping"
+            },
+            {
+              "id": "M70",
+              "name": "Rolling with slipping"
+            },
+            {
+              "id": "M71",
+              "name": "Rotational equilibrium"
+            },
+            {
+              "id": "M72",
+              "name": "Parallel-axis theorem"
+            },
+            {
+              "id": "M73",
+              "name": "Perpendicular-axis theorem"
+            },
+            {
+              "id": "M74",
+              "name": "Gyroscopic motion"
+            },
+            {
+              "id": "M75",
+              "name": "Precession and nutation"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "M-E",
+          "branchCode": "M",
+          "title": "Advanced classical mechanics",
+          "idRange": "M76–M92",
+          "declaredConceptCount": 17,
+          "enumeratedConceptCount": 17,
+          "listedIdPositionCount": 17,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "M76",
+              "name": "Coupled mechanical systems"
+            },
+            {
+              "id": "M77",
+              "name": "Coupled pendulums"
+            },
+            {
+              "id": "M78",
+              "name": "Simple pendulum"
+            },
+            {
+              "id": "M79",
+              "name": "Physical pendulum"
+            },
+            {
+              "id": "M80",
+              "name": "Compound pendulum"
+            },
+            {
+              "id": "M81",
+              "name": "Elasticity and deformation"
+            },
+            {
+              "id": "M82",
+              "name": "Stress and strain"
+            },
+            {
+              "id": "M83",
+              "name": "Young's modulus"
+            },
+            {
+              "id": "M84",
+              "name": "Bulk modulus"
+            },
+            {
+              "id": "M85",
+              "name": "Shear modulus"
+            },
+            {
+              "id": "M86",
+              "name": "Hooke's law"
+            },
+            {
+              "id": "M87",
+              "name": "Lagrangian mechanics"
+            },
+            {
+              "id": "M88",
+              "name": "Hamiltonian mechanics"
+            },
+            {
+              "id": "M89",
+              "name": "Generalized coordinates"
+            },
+            {
+              "id": "M90",
+              "name": "Principle of least action"
+            },
+            {
+              "id": "M91",
+              "name": "Conservation laws and symmetries"
+            },
+            {
+              "id": "M92",
+              "name": "Rigid-body dynamics"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "G",
+      "name": "Gravitation, Orbital Mechanics & Space",
+      "part": 2,
+      "declaredConceptCount": 75,
+      "enumeratedConceptCount": 75,
+      "listedIdPositionCount": 75,
+      "sumOfGroupHeaderDeclaredCounts": 75,
+      "groupCount": 4,
+      "priorityGroupCount": 3,
+      "groups": [
+        {
+          "code": "G-A",
+          "branchCode": "G",
+          "title": "Fundamentals of gravitation",
+          "idRange": "G1–G15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "G1",
+              "name": "Newton's law of universal gravitation"
+            },
+            {
+              "id": "G2",
+              "name": "Gravitational force between two bodies"
+            },
+            {
+              "id": "G3",
+              "name": "Gravitational field"
+            },
+            {
+              "id": "G4",
+              "name": "Gravitational field strength"
+            },
+            {
+              "id": "G5",
+              "name": "Gravitational potential"
+            },
+            {
+              "id": "G6",
+              "name": "Gravitational potential energy"
+            },
+            {
+              "id": "G7",
+              "name": "Gravitational field lines"
+            },
+            {
+              "id": "G8",
+              "name": "Superposition of gravitational fields"
+            },
+            {
+              "id": "G9",
+              "name": "Gravitational acceleration"
+            },
+            {
+              "id": "G10",
+              "name": "Variation of gravity with altitude"
+            },
+            {
+              "id": "G11",
+              "name": "Variation of gravity with depth"
+            },
+            {
+              "id": "G12",
+              "name": "Variation of gravity with latitude"
+            },
+            {
+              "id": "G13",
+              "name": "Gravitational shielding misconceptions and field behavior"
+            },
+            {
+              "id": "G14",
+              "name": "Gravitational potential of spherical bodies"
+            },
+            {
+              "id": "G15",
+              "name": "Gravitational field inside and outside a uniform sphere"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "G-B",
+          "branchCode": "G",
+          "title": "Planetary and satellite motion",
+          "idRange": "G16–G40",
+          "declaredConceptCount": 25,
+          "enumeratedConceptCount": 25,
+          "listedIdPositionCount": 25,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "G16",
+              "name": "Kepler's first law"
+            },
+            {
+              "id": "G17",
+              "name": "Kepler's second law"
+            },
+            {
+              "id": "G18",
+              "name": "Kepler's third law"
+            },
+            {
+              "id": "G19",
+              "name": "Circular orbits"
+            },
+            {
+              "id": "G20",
+              "name": "Elliptical orbits"
+            },
+            {
+              "id": "G21",
+              "name": "Orbital velocity"
+            },
+            {
+              "id": "G22",
+              "name": "Orbital period"
+            },
+            {
+              "id": "G23",
+              "name": "Geostationary satellites"
+            },
+            {
+              "id": "G24",
+              "name": "Polar satellites"
+            },
+            {
+              "id": "G25",
+              "name": "Low Earth orbit"
+            },
+            {
+              "id": "G26",
+              "name": "Medium Earth orbit"
+            },
+            {
+              "id": "G27",
+              "name": "Geosynchronous orbits"
+            },
+            {
+              "id": "G28",
+              "name": "Escape velocity"
+            },
+            {
+              "id": "G29",
+              "name": "Escape energy"
+            },
+            {
+              "id": "G30",
+              "name": "Orbital energy"
+            },
+            {
+              "id": "G31",
+              "name": "Transfer orbits"
+            },
+            {
+              "id": "G32",
+              "name": "Hohmann transfers"
+            },
+            {
+              "id": "G33",
+              "name": "Orbital inclination"
+            },
+            {
+              "id": "G34",
+              "name": "Orbital eccentricity"
+            },
+            {
+              "id": "G35",
+              "name": "Orbital perturbations"
+            },
+            {
+              "id": "G36",
+              "name": "Tidal forces"
+            },
+            {
+              "id": "G37",
+              "name": "Roche limit"
+            },
+            {
+              "id": "G38",
+              "name": "Hill sphere"
+            },
+            {
+              "id": "G39",
+              "name": "Lagrange points"
+            },
+            {
+              "id": "G40",
+              "name": "Gravitational slingshot manoeuvres"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "G-C",
+          "branchCode": "G",
+          "title": "Advanced celestial mechanics",
+          "idRange": "G41–G62",
+          "declaredConceptCount": 22,
+          "enumeratedConceptCount": 22,
+          "listedIdPositionCount": 22,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "G41",
+              "name": "Two-body problem"
+            },
+            {
+              "id": "G42",
+              "name": "Three-body problem"
+            },
+            {
+              "id": "G43",
+              "name": "Restricted three-body problem"
+            },
+            {
+              "id": "G44",
+              "name": "Chaotic orbital dynamics"
+            },
+            {
+              "id": "G45",
+              "name": "Precession of orbits"
+            },
+            {
+              "id": "G46",
+              "name": "N-body gravitational simulation"
+            },
+            {
+              "id": "G47",
+              "name": "Barycentres"
+            },
+            {
+              "id": "G48",
+              "name": "Binary star systems"
+            },
+            {
+              "id": "G49",
+              "name": "Star clusters"
+            },
+            {
+              "id": "G50",
+              "name": "Galactic rotation"
+            },
+            {
+              "id": "G51",
+              "name": "General relativity fundamentals"
+            },
+            {
+              "id": "G52",
+              "name": "Curved spacetime"
+            },
+            {
+              "id": "G53",
+              "name": "Gravitational time dilation"
+            },
+            {
+              "id": "G54",
+              "name": "Gravitational lensing"
+            },
+            {
+              "id": "G55",
+              "name": "Schwarzschild radius"
+            },
+            {
+              "id": "G56",
+              "name": "Black holes"
+            },
+            {
+              "id": "G57",
+              "name": "Event horizons"
+            },
+            {
+              "id": "G58",
+              "name": "Neutron stars"
+            },
+            {
+              "id": "G59",
+              "name": "Gravitational waves"
+            },
+            {
+              "id": "G60",
+              "name": "Cosmological expansion"
+            },
+            {
+              "id": "G61",
+              "name": "Dark matter and its gravitational effects"
+            },
+            {
+              "id": "G62",
+              "name": "Dark energy and cosmic expansion"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "G-D",
+          "branchCode": "G",
+          "title": "Space and astronomical physics",
+          "idRange": "G63–G75",
+          "declaredConceptCount": 13,
+          "enumeratedConceptCount": 13,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "G63",
+              "name": "Solar system dynamics"
+            },
+            {
+              "id": "G64",
+              "name": "Planetary motion"
+            },
+            {
+              "id": "G65",
+              "name": "Moon and natural satellite motion"
+            },
+            {
+              "id": "G66",
+              "name": "Lunar and solar eclipses"
+            },
+            {
+              "id": "G67",
+              "name": "Tides and tidal locking"
+            },
+            {
+              "id": "G68",
+              "name": "Comets and asteroids"
+            },
+            {
+              "id": "G69",
+              "name": "Meteor trajectories"
+            },
+            {
+              "id": "G70",
+              "name": "Spacecraft trajectories"
+            },
+            {
+              "id": "G71",
+              "name": "Rocket propulsion fundamentals"
+            },
+            {
+              "id": "G72",
+              "name": "Multi-stage rockets"
+            },
+            {
+              "id": "G73",
+              "name": "Interplanetary trajectories"
+            },
+            {
+              "id": "G74",
+              "name": "Re-entry dynamics"
+            },
+            {
+              "id": "G75",
+              "name": "Space debris and collision modelling"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "F",
+      "name": "Fluid Mechanics",
+      "part": 2,
+      "declaredConceptCount": 79,
+      "enumeratedConceptCount": 79,
+      "listedIdPositionCount": 79,
+      "sumOfGroupHeaderDeclaredCounts": 79,
+      "groupCount": 5,
+      "priorityGroupCount": 3,
+      "groups": [
+        {
+          "code": "F-A",
+          "branchCode": "F",
+          "title": "Fluid fundamentals",
+          "idRange": "F1–F16",
+          "declaredConceptCount": 16,
+          "enumeratedConceptCount": 16,
+          "listedIdPositionCount": 16,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "F1",
+              "name": "States of matter and fluids"
+            },
+            {
+              "id": "F2",
+              "name": "Density"
+            },
+            {
+              "id": "F3",
+              "name": "Relative density"
+            },
+            {
+              "id": "F4",
+              "name": "Pressure"
+            },
+            {
+              "id": "F5",
+              "name": "Hydrostatic pressure"
+            },
+            {
+              "id": "F6",
+              "name": "Pressure variation with depth"
+            },
+            {
+              "id": "F7",
+              "name": "Pascal's law"
+            },
+            {
+              "id": "F8",
+              "name": "Hydraulic press"
+            },
+            {
+              "id": "F9",
+              "name": "Atmospheric pressure"
+            },
+            {
+              "id": "F10",
+              "name": "Manometers"
+            },
+            {
+              "id": "F11",
+              "name": "Buoyancy"
+            },
+            {
+              "id": "F12",
+              "name": "Archimedes' principle"
+            },
+            {
+              "id": "F13",
+              "name": "Floating and sinking"
+            },
+            {
+              "id": "F14",
+              "name": "Apparent weight in fluids"
+            },
+            {
+              "id": "F15",
+              "name": "Centre of buoyancy"
+            },
+            {
+              "id": "F16",
+              "name": "Stability of floating bodies"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "F-B",
+          "branchCode": "F",
+          "title": "Fluid flow and dynamics",
+          "idRange": "F17–F34",
+          "declaredConceptCount": 18,
+          "enumeratedConceptCount": 18,
+          "listedIdPositionCount": 18,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "F17",
+              "name": "Streamlines"
+            },
+            {
+              "id": "F18",
+              "name": "Pathlines"
+            },
+            {
+              "id": "F19",
+              "name": "Streaklines"
+            },
+            {
+              "id": "F20",
+              "name": "Steady and unsteady flow"
+            },
+            {
+              "id": "F21",
+              "name": "Laminar flow"
+            },
+            {
+              "id": "F22",
+              "name": "Turbulent flow"
+            },
+            {
+              "id": "F23",
+              "name": "Compressible flow"
+            },
+            {
+              "id": "F24",
+              "name": "Incompressible flow"
+            },
+            {
+              "id": "F25",
+              "name": "Equation of continuity"
+            },
+            {
+              "id": "F26",
+              "name": "Volume flow rate"
+            },
+            {
+              "id": "F27",
+              "name": "Mass flow rate"
+            },
+            {
+              "id": "F28",
+              "name": "Bernoulli's principle"
+            },
+            {
+              "id": "F29",
+              "name": "Venturi effect"
+            },
+            {
+              "id": "F30",
+              "name": "Torricelli's theorem"
+            },
+            {
+              "id": "F31",
+              "name": "Dynamic pressure"
+            },
+            {
+              "id": "F32",
+              "name": "Pitot tube"
+            },
+            {
+              "id": "F33",
+              "name": "Euler's equation of fluid motion"
+            },
+            {
+              "id": "F34",
+              "name": "Navier–Stokes equations"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "F-C",
+          "branchCode": "F",
+          "title": "Viscosity and resistance",
+          "idRange": "F35–F49",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "F35",
+              "name": "Viscosity"
+            },
+            {
+              "id": "F36",
+              "name": "Dynamic viscosity"
+            },
+            {
+              "id": "F37",
+              "name": "Kinematic viscosity"
+            },
+            {
+              "id": "F38",
+              "name": "Newtonian fluids"
+            },
+            {
+              "id": "F39",
+              "name": "Non-Newtonian fluids"
+            },
+            {
+              "id": "F40",
+              "name": "Poiseuille's law"
+            },
+            {
+              "id": "F41",
+              "name": "Hagen–Poiseuille flow"
+            },
+            {
+              "id": "F42",
+              "name": "Stokes' law"
+            },
+            {
+              "id": "F43",
+              "name": "Terminal velocity in fluids"
+            },
+            {
+              "id": "F44",
+              "name": "Reynolds number"
+            },
+            {
+              "id": "F45",
+              "name": "Drag coefficient"
+            },
+            {
+              "id": "F46",
+              "name": "Boundary layers"
+            },
+            {
+              "id": "F47",
+              "name": "Flow separation"
+            },
+            {
+              "id": "F48",
+              "name": "Skin friction"
+            },
+            {
+              "id": "F49",
+              "name": "Turbulence and vortices"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "F-D",
+          "branchCode": "F",
+          "title": "Surface tension and capillarity",
+          "idRange": "F50–F59",
+          "declaredConceptCount": 10,
+          "enumeratedConceptCount": 10,
+          "listedIdPositionCount": 10,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "POSTPONED",
+          "postponementNote": "Only postponed group in the reference syllabus. Remains included in the long-term syllabus as non-priority; postponement reflects scheduling, not exclusion.",
+          "concepts": [
+            {
+              "id": "F50",
+              "name": "Surface tension"
+            },
+            {
+              "id": "F51",
+              "name": "Surface energy"
+            },
+            {
+              "id": "F52",
+              "name": "Cohesion and adhesion"
+            },
+            {
+              "id": "F53",
+              "name": "Contact angle"
+            },
+            {
+              "id": "F54",
+              "name": "Capillary rise and depression"
+            },
+            {
+              "id": "F55",
+              "name": "Meniscus formation"
+            },
+            {
+              "id": "F56",
+              "name": "Excess pressure inside liquid drops"
+            },
+            {
+              "id": "F57",
+              "name": "Excess pressure inside soap bubbles"
+            },
+            {
+              "id": "F58",
+              "name": "Soap films"
+            },
+            {
+              "id": "F59",
+              "name": "Capillary action in tubes"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "F-E",
+          "branchCode": "F",
+          "title": "Advanced fluid mechanics",
+          "idRange": "F60–F79",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "F60",
+              "name": "Vorticity"
+            },
+            {
+              "id": "F61",
+              "name": "Circulation"
+            },
+            {
+              "id": "F62",
+              "name": "Irrotational and rotational flow"
+            },
+            {
+              "id": "F63",
+              "name": "Potential flow"
+            },
+            {
+              "id": "F64",
+              "name": "Lift and drag"
+            },
+            {
+              "id": "F65",
+              "name": "Magnus effect"
+            },
+            {
+              "id": "F66",
+              "name": "Aerofoil and wing dynamics"
+            },
+            {
+              "id": "F67",
+              "name": "Shock waves in compressible fluids"
+            },
+            {
+              "id": "F68",
+              "name": "Supersonic flow"
+            },
+            {
+              "id": "F69",
+              "name": "Hypersonic flow"
+            },
+            {
+              "id": "F70",
+              "name": "Cavitation"
+            },
+            {
+              "id": "F71",
+              "name": "Fluid instabilities"
+            },
+            {
+              "id": "F72",
+              "name": "Rayleigh–Taylor instability"
+            },
+            {
+              "id": "F73",
+              "name": "Kelvin–Helmholtz instability"
+            },
+            {
+              "id": "F74",
+              "name": "Computational fluid dynamics (CFD)"
+            },
+            {
+              "id": "F75",
+              "name": "Multiphase flow"
+            },
+            {
+              "id": "F76",
+              "name": "Fluid-structure interaction"
+            },
+            {
+              "id": "F77",
+              "name": "Shallow-water equations"
+            },
+            {
+              "id": "F78",
+              "name": "Open-channel flow"
+            },
+            {
+              "id": "F79",
+              "name": "Hydraulic jumps"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "W",
+      "name": "Oscillations, Waves & Sound",
+      "part": 3,
+      "declaredConceptCount": 100,
+      "enumeratedConceptCount": 100,
+      "listedIdPositionCount": 100,
+      "sumOfGroupHeaderDeclaredCounts": 100,
+      "groupCount": 5,
+      "priorityGroupCount": 5,
+      "groups": [
+        {
+          "code": "W-A",
+          "branchCode": "W",
+          "title": "Oscillations and simple harmonic motion",
+          "idRange": "W1–W20",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "W1",
+              "name": "Periodic motion"
+            },
+            {
+              "id": "W2",
+              "name": "Oscillatory motion"
+            },
+            {
+              "id": "W3",
+              "name": "Amplitude, period and frequency"
+            },
+            {
+              "id": "W4",
+              "name": "Angular frequency and phase"
+            },
+            {
+              "id": "W5",
+              "name": "Simple harmonic motion (SHM)"
+            },
+            {
+              "id": "W6",
+              "name": "Displacement in SHM"
+            },
+            {
+              "id": "W7",
+              "name": "Velocity in SHM"
+            },
+            {
+              "id": "W8",
+              "name": "Acceleration in SHM"
+            },
+            {
+              "id": "W9",
+              "name": "Force in SHM"
+            },
+            {
+              "id": "W10",
+              "name": "Energy in SHM"
+            },
+            {
+              "id": "W11",
+              "name": "Mass-spring systems"
+            },
+            {
+              "id": "W12",
+              "name": "Vertical spring oscillations"
+            },
+            {
+              "id": "W13",
+              "name": "Simple pendulum"
+            },
+            {
+              "id": "W14",
+              "name": "Physical pendulum"
+            },
+            {
+              "id": "W15",
+              "name": "Torsional pendulum"
+            },
+            {
+              "id": "W16",
+              "name": "Coupled oscillators"
+            },
+            {
+              "id": "W17",
+              "name": "Coupled pendulums"
+            },
+            {
+              "id": "W18",
+              "name": "Superposition of oscillations"
+            },
+            {
+              "id": "W19",
+              "name": "Beats"
+            },
+            {
+              "id": "W20",
+              "name": "Lissajous figures"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "W-B",
+          "branchCode": "W",
+          "title": "Damped and forced oscillations",
+          "idRange": "W21–W35",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "W21",
+              "name": "Damped harmonic motion"
+            },
+            {
+              "id": "W22",
+              "name": "Underdamped oscillations"
+            },
+            {
+              "id": "W23",
+              "name": "Critically damped motion"
+            },
+            {
+              "id": "W24",
+              "name": "Overdamped motion"
+            },
+            {
+              "id": "W25",
+              "name": "Logarithmic decrement"
+            },
+            {
+              "id": "W26",
+              "name": "Quality factor"
+            },
+            {
+              "id": "W27",
+              "name": "Forced oscillations"
+            },
+            {
+              "id": "W28",
+              "name": "Resonance"
+            },
+            {
+              "id": "W29",
+              "name": "Resonance curves"
+            },
+            {
+              "id": "W30",
+              "name": "Phase difference in forced oscillations"
+            },
+            {
+              "id": "W31",
+              "name": "Mechanical impedance"
+            },
+            {
+              "id": "W32",
+              "name": "Parametric resonance"
+            },
+            {
+              "id": "W33",
+              "name": "Nonlinear oscillations"
+            },
+            {
+              "id": "W34",
+              "name": "Duffing oscillator"
+            },
+            {
+              "id": "W35",
+              "name": "Chaotic oscillations"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "W-C",
+          "branchCode": "W",
+          "title": "Wave fundamentals",
+          "idRange": "W36–W62",
+          "declaredConceptCount": 27,
+          "enumeratedConceptCount": 27,
+          "listedIdPositionCount": 27,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "W36",
+              "name": "Wave motion"
+            },
+            {
+              "id": "W37",
+              "name": "Transverse waves"
+            },
+            {
+              "id": "W38",
+              "name": "Longitudinal waves"
+            },
+            {
+              "id": "W39",
+              "name": "Progressive waves"
+            },
+            {
+              "id": "W40",
+              "name": "Wave speed"
+            },
+            {
+              "id": "W41",
+              "name": "Wavelength and frequency"
+            },
+            {
+              "id": "W42",
+              "name": "Wave equation"
+            },
+            {
+              "id": "W43",
+              "name": "Wave displacement and phase"
+            },
+            {
+              "id": "W44",
+              "name": "Energy and power of waves"
+            },
+            {
+              "id": "W45",
+              "name": "Wave intensity"
+            },
+            {
+              "id": "W46",
+              "name": "Superposition principle"
+            },
+            {
+              "id": "W47",
+              "name": "Reflection of waves"
+            },
+            {
+              "id": "W48",
+              "name": "Transmission of waves"
+            },
+            {
+              "id": "W49",
+              "name": "Refraction of waves"
+            },
+            {
+              "id": "W50",
+              "name": "Interference"
+            },
+            {
+              "id": "W51",
+              "name": "Constructive interference"
+            },
+            {
+              "id": "W52",
+              "name": "Destructive interference"
+            },
+            {
+              "id": "W53",
+              "name": "Diffraction"
+            },
+            {
+              "id": "W54",
+              "name": "Polarization of waves"
+            },
+            {
+              "id": "W55",
+              "name": "Standing waves"
+            },
+            {
+              "id": "W56",
+              "name": "Nodes and antinodes"
+            },
+            {
+              "id": "W57",
+              "name": "Normal modes"
+            },
+            {
+              "id": "W58",
+              "name": "Harmonics"
+            },
+            {
+              "id": "W59",
+              "name": "Wave packets"
+            },
+            {
+              "id": "W60",
+              "name": "Group velocity"
+            },
+            {
+              "id": "W61",
+              "name": "Phase velocity"
+            },
+            {
+              "id": "W62",
+              "name": "Dispersion"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "W-D",
+          "branchCode": "W",
+          "title": "Sound and acoustics",
+          "idRange": "W63–W87",
+          "declaredConceptCount": 25,
+          "enumeratedConceptCount": 25,
+          "listedIdPositionCount": 25,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "W63",
+              "name": "Sound wave propagation"
+            },
+            {
+              "id": "W64",
+              "name": "Speed of sound"
+            },
+            {
+              "id": "W65",
+              "name": "Sound intensity and loudness"
+            },
+            {
+              "id": "W66",
+              "name": "Sound pressure"
+            },
+            {
+              "id": "W67",
+              "name": "Decibel scale"
+            },
+            {
+              "id": "W68",
+              "name": "Pitch and frequency"
+            },
+            {
+              "id": "W69",
+              "name": "Timbre and harmonics"
+            },
+            {
+              "id": "W70",
+              "name": "Beats in sound"
+            },
+            {
+              "id": "W71",
+              "name": "Doppler effect"
+            },
+            {
+              "id": "W72",
+              "name": "Moving source and stationary observer"
+            },
+            {
+              "id": "W73",
+              "name": "Moving observer and stationary source"
+            },
+            {
+              "id": "W74",
+              "name": "Sources and observers both moving"
+            },
+            {
+              "id": "W75",
+              "name": "Sonic boom"
+            },
+            {
+              "id": "W76",
+              "name": "Echoes"
+            },
+            {
+              "id": "W77",
+              "name": "Reverberation"
+            },
+            {
+              "id": "W78",
+              "name": "Resonance in air columns"
+            },
+            {
+              "id": "W79",
+              "name": "Open and closed organ pipes"
+            },
+            {
+              "id": "W80",
+              "name": "Vibrating strings"
+            },
+            {
+              "id": "W81",
+              "name": "Musical instruments"
+            },
+            {
+              "id": "W82",
+              "name": "Ultrasound"
+            },
+            {
+              "id": "W83",
+              "name": "Infrasound"
+            },
+            {
+              "id": "W84",
+              "name": "Acoustic interference"
+            },
+            {
+              "id": "W85",
+              "name": "Noise and sound insulation"
+            },
+            {
+              "id": "W86",
+              "name": "Architectural acoustics"
+            },
+            {
+              "id": "W87",
+              "name": "Shock waves in gases"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "W-E",
+          "branchCode": "W",
+          "title": "Advanced wave physics",
+          "idRange": "W88–W100",
+          "declaredConceptCount": 13,
+          "enumeratedConceptCount": 13,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "W88",
+              "name": "Fourier analysis of waves"
+            },
+            {
+              "id": "W89",
+              "name": "Wave superposition in multiple dimensions"
+            },
+            {
+              "id": "W90",
+              "name": "Nonlinear wave propagation"
+            },
+            {
+              "id": "W91",
+              "name": "Solitons"
+            },
+            {
+              "id": "W92",
+              "name": "Korteweg–de Vries equation"
+            },
+            {
+              "id": "W93",
+              "name": "Wave turbulence"
+            },
+            {
+              "id": "W94",
+              "name": "Coupled wave systems"
+            },
+            {
+              "id": "W95",
+              "name": "Electromagnetic wave fundamentals"
+            },
+            {
+              "id": "W96",
+              "name": "Mechanical wave dispersion"
+            },
+            {
+              "id": "W97",
+              "name": "Seismic waves"
+            },
+            {
+              "id": "W98",
+              "name": "Surface waves"
+            },
+            {
+              "id": "W99",
+              "name": "Wave propagation in periodic media"
+            },
+            {
+              "id": "W100",
+              "name": "Phonons and lattice vibrations"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "E",
+      "name": "Electrostatics",
+      "part": 3,
+      "declaredConceptCount": 77,
+      "enumeratedConceptCount": 77,
+      "listedIdPositionCount": 77,
+      "sumOfGroupHeaderDeclaredCounts": 77,
+      "groupCount": 5,
+      "priorityGroupCount": 5,
+      "groups": [
+        {
+          "code": "E-A",
+          "branchCode": "E",
+          "title": "Electric charge and fundamental principles",
+          "idRange": "E1–E12",
+          "declaredConceptCount": 12,
+          "enumeratedConceptCount": 12,
+          "listedIdPositionCount": 12,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "E1",
+              "name": "Electric charge"
+            },
+            {
+              "id": "E2",
+              "name": "Positive and negative charges"
+            },
+            {
+              "id": "E3",
+              "name": "Conservation of electric charge"
+            },
+            {
+              "id": "E4",
+              "name": "Quantization of charge"
+            },
+            {
+              "id": "E5",
+              "name": "Conductors and insulators"
+            },
+            {
+              "id": "E6",
+              "name": "Charging by friction"
+            },
+            {
+              "id": "E7",
+              "name": "Charging by conduction"
+            },
+            {
+              "id": "E8",
+              "name": "Charging by induction"
+            },
+            {
+              "id": "E9",
+              "name": "Electrostatic equilibrium"
+            },
+            {
+              "id": "E10",
+              "name": "Coulomb's law"
+            },
+            {
+              "id": "E11",
+              "name": "Principle of superposition of electric forces"
+            },
+            {
+              "id": "E12",
+              "name": "Continuous charge distributions"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [
+            "E1–E7 overlap with existing Stage 1 charge/Coulomb-field/superposition/dipole/potential capabilities; overlap does not imply all related concepts are complete."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "E-B",
+          "branchCode": "E",
+          "title": "Electric fields",
+          "idRange": "E13–E33",
+          "declaredConceptCount": 21,
+          "enumeratedConceptCount": 21,
+          "listedIdPositionCount": 21,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "E13",
+              "name": "Electric field"
+            },
+            {
+              "id": "E14",
+              "name": "Electric field strength"
+            },
+            {
+              "id": "E15",
+              "name": "Electric field due to a point charge"
+            },
+            {
+              "id": "E16",
+              "name": "Electric field due to multiple charges"
+            },
+            {
+              "id": "E17",
+              "name": "Electric dipoles"
+            },
+            {
+              "id": "E18",
+              "name": "Electric field of a dipole"
+            },
+            {
+              "id": "E19",
+              "name": "Dipole moment"
+            },
+            {
+              "id": "E20",
+              "name": "Dipole in a uniform electric field"
+            },
+            {
+              "id": "E21",
+              "name": "Torque on an electric dipole"
+            },
+            {
+              "id": "E22",
+              "name": "Electric field due to a line charge"
+            },
+            {
+              "id": "E23",
+              "name": "Electric field due to a charged ring"
+            },
+            {
+              "id": "E24",
+              "name": "Electric field due to a charged disc"
+            },
+            {
+              "id": "E25",
+              "name": "Electric field due to a plane sheet"
+            },
+            {
+              "id": "E26",
+              "name": "Electric field due to continuous distributions"
+            },
+            {
+              "id": "E27",
+              "name": "Electric field lines"
+            },
+            {
+              "id": "E28",
+              "name": "Electric flux"
+            },
+            {
+              "id": "E29",
+              "name": "Gauss's law"
+            },
+            {
+              "id": "E30",
+              "name": "Applications of Gauss's law"
+            },
+            {
+              "id": "E31",
+              "name": "Spherical charge distributions"
+            },
+            {
+              "id": "E32",
+              "name": "Cylindrical charge distributions"
+            },
+            {
+              "id": "E33",
+              "name": "Infinite plane charge distributions"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "E-C",
+          "branchCode": "E",
+          "title": "Electric potential and energy",
+          "idRange": "E34–E45",
+          "declaredConceptCount": 12,
+          "enumeratedConceptCount": 12,
+          "listedIdPositionCount": 12,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "E34",
+              "name": "Electric potential"
+            },
+            {
+              "id": "E35",
+              "name": "Electric potential difference"
+            },
+            {
+              "id": "E36",
+              "name": "Electric potential energy"
+            },
+            {
+              "id": "E37",
+              "name": "Potential due to a point charge"
+            },
+            {
+              "id": "E38",
+              "name": "Potential due to multiple charges"
+            },
+            {
+              "id": "E39",
+              "name": "Potential due to continuous charge distributions"
+            },
+            {
+              "id": "E40",
+              "name": "Potential due to an electric dipole"
+            },
+            {
+              "id": "E41",
+              "name": "Equipotential surfaces"
+            },
+            {
+              "id": "E42",
+              "name": "Relationship between electric field and potential"
+            },
+            {
+              "id": "E43",
+              "name": "Work done by an electric field"
+            },
+            {
+              "id": "E44",
+              "name": "Motion of charged particles in electric fields"
+            },
+            {
+              "id": "E45",
+              "name": "Electrostatic potential energy of charge systems"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "E-D",
+          "branchCode": "E",
+          "title": "Conductors, dielectrics and capacitors",
+          "idRange": "E46–E64",
+          "declaredConceptCount": 19,
+          "enumeratedConceptCount": 19,
+          "listedIdPositionCount": 19,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "E46",
+              "name": "Properties of conductors in electrostatic equilibrium"
+            },
+            {
+              "id": "E47",
+              "name": "Charge distribution on conductors"
+            },
+            {
+              "id": "E48",
+              "name": "Electrostatic shielding"
+            },
+            {
+              "id": "E49",
+              "name": "Faraday cage"
+            },
+            {
+              "id": "E50",
+              "name": "Electrostatic induction"
+            },
+            {
+              "id": "E51",
+              "name": "Dielectric materials"
+            },
+            {
+              "id": "E52",
+              "name": "Polarization of dielectrics"
+            },
+            {
+              "id": "E53",
+              "name": "Electric susceptibility"
+            },
+            {
+              "id": "E54",
+              "name": "Permittivity"
+            },
+            {
+              "id": "E55",
+              "name": "Capacitance"
+            },
+            {
+              "id": "E56",
+              "name": "Parallel-plate capacitors"
+            },
+            {
+              "id": "E57",
+              "name": "Cylindrical capacitors"
+            },
+            {
+              "id": "E58",
+              "name": "Spherical capacitors"
+            },
+            {
+              "id": "E59",
+              "name": "Capacitors in series"
+            },
+            {
+              "id": "E60",
+              "name": "Capacitors in parallel"
+            },
+            {
+              "id": "E61",
+              "name": "Capacitors with dielectrics"
+            },
+            {
+              "id": "E62",
+              "name": "Energy stored in capacitors"
+            },
+            {
+              "id": "E63",
+              "name": "Energy density of electric fields"
+            },
+            {
+              "id": "E64",
+              "name": "Electrostatic breakdown"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "E-E",
+          "branchCode": "E",
+          "title": "Advanced electrostatics",
+          "idRange": "E65–E77",
+          "declaredConceptCount": 13,
+          "enumeratedConceptCount": 13,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "E65",
+              "name": "Method of images"
+            },
+            {
+              "id": "E66",
+              "name": "Boundary conditions for electric fields"
+            },
+            {
+              "id": "E67",
+              "name": "Poisson's equation"
+            },
+            {
+              "id": "E68",
+              "name": "Laplace's equation"
+            },
+            {
+              "id": "E69",
+              "name": "Uniqueness theorem"
+            },
+            {
+              "id": "E70",
+              "name": "Multipole expansion"
+            },
+            {
+              "id": "E71",
+              "name": "Electric quadrupoles"
+            },
+            {
+              "id": "E72",
+              "name": "Electrostatic forces on conductors"
+            },
+            {
+              "id": "E73",
+              "name": "Electrostatic pressure"
+            },
+            {
+              "id": "E74",
+              "name": "Electrostatic energy minimization"
+            },
+            {
+              "id": "E75",
+              "name": "Numerical solutions of electrostatic fields"
+            },
+            {
+              "id": "E76",
+              "name": "Finite-difference electrostatic simulation"
+            },
+            {
+              "id": "E77",
+              "name": "Finite-element electrostatic simulation"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "name": "Current Electricity & Circuits",
+      "part": 4,
+      "declaredConceptCount": 118,
+      "enumeratedConceptCount": 118,
+      "listedIdPositionCount": 118,
+      "sumOfGroupHeaderDeclaredCounts": 118,
+      "groupCount": 6,
+      "priorityGroupCount": 5,
+      "groups": [
+        {
+          "code": "C-A",
+          "branchCode": "C",
+          "title": "Electric current fundamentals",
+          "idRange": "C1–C15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C1",
+              "name": "Electric current"
+            },
+            {
+              "id": "C2",
+              "name": "Conventional current and electron flow"
+            },
+            {
+              "id": "C3",
+              "name": "Current density"
+            },
+            {
+              "id": "C4",
+              "name": "Drift velocity"
+            },
+            {
+              "id": "C5",
+              "name": "Mobility of charge carriers"
+            },
+            {
+              "id": "C6",
+              "name": "Current and charge relationship"
+            },
+            {
+              "id": "C7",
+              "name": "Conductors, semiconductors and insulators"
+            },
+            {
+              "id": "C8",
+              "name": "Electrical conductivity"
+            },
+            {
+              "id": "C9",
+              "name": "Electrical resistivity"
+            },
+            {
+              "id": "C10",
+              "name": "Resistance"
+            },
+            {
+              "id": "C11",
+              "name": "Ohm's law"
+            },
+            {
+              "id": "C12",
+              "name": "V-I characteristics"
+            },
+            {
+              "id": "C13",
+              "name": "Linear and nonlinear conductors"
+            },
+            {
+              "id": "C14",
+              "name": "Temperature dependence of resistance"
+            },
+            {
+              "id": "C15",
+              "name": "Superconductivity fundamentals"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "C-B",
+          "branchCode": "C",
+          "title": "DC circuits",
+          "idRange": "C16–C40",
+          "declaredConceptCount": 25,
+          "enumeratedConceptCount": 25,
+          "listedIdPositionCount": 25,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C16",
+              "name": "Electromotive force (EMF)"
+            },
+            {
+              "id": "C17",
+              "name": "Internal resistance"
+            },
+            {
+              "id": "C18",
+              "name": "Terminal voltage"
+            },
+            {
+              "id": "C19",
+              "name": "Cells in series"
+            },
+            {
+              "id": "C20",
+              "name": "Cells in parallel"
+            },
+            {
+              "id": "C21",
+              "name": "Resistors in series"
+            },
+            {
+              "id": "C22",
+              "name": "Resistors in parallel"
+            },
+            {
+              "id": "C23",
+              "name": "Mixed resistor networks"
+            },
+            {
+              "id": "C24",
+              "name": "Kirchhoff's current law"
+            },
+            {
+              "id": "C25",
+              "name": "Kirchhoff's voltage law"
+            },
+            {
+              "id": "C26",
+              "name": "Loop and node analysis"
+            },
+            {
+              "id": "C27",
+              "name": "Mesh analysis"
+            },
+            {
+              "id": "C28",
+              "name": "Nodal analysis"
+            },
+            {
+              "id": "C29",
+              "name": "Wheatstone bridge"
+            },
+            {
+              "id": "C30",
+              "name": "Meter bridge"
+            },
+            {
+              "id": "C31",
+              "name": "Potentiometer"
+            },
+            {
+              "id": "C32",
+              "name": "Galvanometer"
+            },
+            {
+              "id": "C33",
+              "name": "Ammeter and voltmeter"
+            },
+            {
+              "id": "C34",
+              "name": "Electrical power"
+            },
+            {
+              "id": "C35",
+              "name": "Joule heating"
+            },
+            {
+              "id": "C36",
+              "name": "Electrical energy consumption"
+            },
+            {
+              "id": "C37",
+              "name": "Maximum power transfer theorem"
+            },
+            {
+              "id": "C38",
+              "name": "Thevenin's theorem"
+            },
+            {
+              "id": "C39",
+              "name": "Norton's theorem"
+            },
+            {
+              "id": "C40",
+              "name": "Superposition theorem"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "C-C",
+          "branchCode": "C",
+          "title": "Capacitive and inductive circuits",
+          "idRange": "C41–C52",
+          "declaredConceptCount": 12,
+          "enumeratedConceptCount": 12,
+          "listedIdPositionCount": 12,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C41",
+              "name": "Charging of capacitors"
+            },
+            {
+              "id": "C42",
+              "name": "Discharging of capacitors"
+            },
+            {
+              "id": "C43",
+              "name": "RC circuits"
+            },
+            {
+              "id": "C44",
+              "name": "RC time constant"
+            },
+            {
+              "id": "C45",
+              "name": "RL circuits"
+            },
+            {
+              "id": "C46",
+              "name": "RL time constant"
+            },
+            {
+              "id": "C47",
+              "name": "LC oscillations"
+            },
+            {
+              "id": "C48",
+              "name": "RLC circuits"
+            },
+            {
+              "id": "C49",
+              "name": "Damped electrical oscillations"
+            },
+            {
+              "id": "C50",
+              "name": "Transient response"
+            },
+            {
+              "id": "C51",
+              "name": "First-order circuit analysis"
+            },
+            {
+              "id": "C52",
+              "name": "Second-order circuit analysis"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "C-D",
+          "branchCode": "C",
+          "title": "Alternating current",
+          "idRange": "C53–C75",
+          "declaredConceptCount": 23,
+          "enumeratedConceptCount": 23,
+          "listedIdPositionCount": 23,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C53",
+              "name": "Alternating current fundamentals"
+            },
+            {
+              "id": "C54",
+              "name": "Sinusoidal voltage and current"
+            },
+            {
+              "id": "C55",
+              "name": "Peak and RMS values"
+            },
+            {
+              "id": "C56",
+              "name": "AC frequency and phase"
+            },
+            {
+              "id": "C57",
+              "name": "AC through resistors"
+            },
+            {
+              "id": "C58",
+              "name": "AC through capacitors"
+            },
+            {
+              "id": "C59",
+              "name": "AC through inductors"
+            },
+            {
+              "id": "C60",
+              "name": "Capacitive reactance"
+            },
+            {
+              "id": "C61",
+              "name": "Inductive reactance"
+            },
+            {
+              "id": "C62",
+              "name": "Impedance"
+            },
+            {
+              "id": "C63",
+              "name": "Phasor diagrams"
+            },
+            {
+              "id": "C64",
+              "name": "Series RLC circuits"
+            },
+            {
+              "id": "C65",
+              "name": "Parallel RLC circuits"
+            },
+            {
+              "id": "C66",
+              "name": "Electrical resonance"
+            },
+            {
+              "id": "C67",
+              "name": "Power in AC circuits"
+            },
+            {
+              "id": "C68",
+              "name": "Power factor"
+            },
+            {
+              "id": "C69",
+              "name": "Real, reactive and apparent power"
+            },
+            {
+              "id": "C70",
+              "name": "Power factor correction"
+            },
+            {
+              "id": "C71",
+              "name": "Transformers"
+            },
+            {
+              "id": "C72",
+              "name": "Mutual induction"
+            },
+            {
+              "id": "C73",
+              "name": "Electrical generators"
+            },
+            {
+              "id": "C74",
+              "name": "Rectification"
+            },
+            {
+              "id": "C75",
+              "name": "Filtering and smoothing"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "C-E",
+          "branchCode": "C",
+          "title": "Electronic components and semiconductor physics",
+          "idRange": "C76–C100",
+          "declaredConceptCount": 25,
+          "enumeratedConceptCount": 25,
+          "listedIdPositionCount": 25,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C76",
+              "name": "Semiconductor fundamentals"
+            },
+            {
+              "id": "C77",
+              "name": "Intrinsic semiconductors"
+            },
+            {
+              "id": "C78",
+              "name": "Extrinsic semiconductors"
+            },
+            {
+              "id": "C79",
+              "name": "P-type and N-type materials"
+            },
+            {
+              "id": "C80",
+              "name": "PN junction"
+            },
+            {
+              "id": "C81",
+              "name": "Diodes"
+            },
+            {
+              "id": "C82",
+              "name": "Zener diodes"
+            },
+            {
+              "id": "C83",
+              "name": "LEDs"
+            },
+            {
+              "id": "C84",
+              "name": "Photodiodes"
+            },
+            {
+              "id": "C85",
+              "name": "Rectifier circuits"
+            },
+            {
+              "id": "C86",
+              "name": "Bipolar junction transistors"
+            },
+            {
+              "id": "C87",
+              "name": "Transistor biasing"
+            },
+            {
+              "id": "C88",
+              "name": "Transistor amplifiers"
+            },
+            {
+              "id": "C89",
+              "name": "Field-effect transistors"
+            },
+            {
+              "id": "C90",
+              "name": "MOSFETs"
+            },
+            {
+              "id": "C91",
+              "name": "Operational amplifiers"
+            },
+            {
+              "id": "C92",
+              "name": "Comparators"
+            },
+            {
+              "id": "C93",
+              "name": "Oscillators in electronic circuits"
+            },
+            {
+              "id": "C94",
+              "name": "Logic gates"
+            },
+            {
+              "id": "C95",
+              "name": "Flip-flops"
+            },
+            {
+              "id": "C96",
+              "name": "Digital counters"
+            },
+            {
+              "id": "C97",
+              "name": "Analog-to-digital conversion"
+            },
+            {
+              "id": "C98",
+              "name": "Digital-to-analog conversion"
+            },
+            {
+              "id": "C99",
+              "name": "Integrated circuit fundamentals"
+            },
+            {
+              "id": "C100",
+              "name": "Sensors and transducers"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "C-F",
+          "branchCode": "C",
+          "title": "Advanced circuit engineering",
+          "idRange": "C101–C118",
+          "declaredConceptCount": 18,
+          "enumeratedConceptCount": 18,
+          "listedIdPositionCount": 18,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "C101",
+              "name": "Network graph theory"
+            },
+            {
+              "id": "C102",
+              "name": "Two-port networks"
+            },
+            {
+              "id": "C103",
+              "name": "Transfer functions"
+            },
+            {
+              "id": "C104",
+              "name": "Laplace-domain circuit analysis"
+            },
+            {
+              "id": "C105",
+              "name": "Frequency response"
+            },
+            {
+              "id": "C106",
+              "name": "Bode plots"
+            },
+            {
+              "id": "C107",
+              "name": "Filters: low-pass, high-pass, band-pass and band-stop"
+            },
+            {
+              "id": "C108",
+              "name": "Active and passive filters"
+            },
+            {
+              "id": "C109",
+              "name": "Feedback circuits"
+            },
+            {
+              "id": "C110",
+              "name": "Control-system fundamentals"
+            },
+            {
+              "id": "C111",
+              "name": "Pulse-width modulation"
+            },
+            {
+              "id": "C112",
+              "name": "Switching circuits"
+            },
+            {
+              "id": "C113",
+              "name": "Power electronics"
+            },
+            {
+              "id": "C114",
+              "name": "Three-phase AC systems"
+            },
+            {
+              "id": "C115",
+              "name": "Electrical transmission and distribution"
+            },
+            {
+              "id": "C116",
+              "name": "Circuit noise"
+            },
+            {
+              "id": "C117",
+              "name": "Signal integrity"
+            },
+            {
+              "id": "C118",
+              "name": "SPICE-style circuit simulation"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ],
+      "sectionHeadingName": "Current Electricity & Electronic Circuits"
+    },
+    {
+      "code": "EM",
+      "name": "Magnetism & Electromagnetism",
+      "part": 4,
+      "declaredConceptCount": 105,
+      "enumeratedConceptCount": 105,
+      "listedIdPositionCount": 105,
+      "sumOfGroupHeaderDeclaredCounts": 105,
+      "groupCount": 7,
+      "priorityGroupCount": 6,
+      "groups": [
+        {
+          "code": "EM-A",
+          "branchCode": "EM",
+          "title": "Magnetic field fundamentals",
+          "idRange": "EM1–EM15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM1",
+              "name": "Magnetic fields"
+            },
+            {
+              "id": "EM2",
+              "name": "Magnetic field strength"
+            },
+            {
+              "id": "EM3",
+              "name": "Magnetic flux"
+            },
+            {
+              "id": "EM4",
+              "name": "Magnetic field lines"
+            },
+            {
+              "id": "EM5",
+              "name": "Magnetic poles"
+            },
+            {
+              "id": "EM6",
+              "name": "Magnetic dipoles"
+            },
+            {
+              "id": "EM7",
+              "name": "Magnetic moment"
+            },
+            {
+              "id": "EM8",
+              "name": "Magnetic field due to a bar magnet"
+            },
+            {
+              "id": "EM9",
+              "name": "Earth's magnetic field"
+            },
+            {
+              "id": "EM10",
+              "name": "Magnetic materials"
+            },
+            {
+              "id": "EM11",
+              "name": "Diamagnetism"
+            },
+            {
+              "id": "EM12",
+              "name": "Paramagnetism"
+            },
+            {
+              "id": "EM13",
+              "name": "Ferromagnetism"
+            },
+            {
+              "id": "EM14",
+              "name": "Magnetic domains"
+            },
+            {
+              "id": "EM15",
+              "name": "Magnetic hysteresis"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-B",
+          "branchCode": "EM",
+          "title": "Magnetic forces and charged-particle motion",
+          "idRange": "EM16–EM28",
+          "declaredConceptCount": 13,
+          "enumeratedConceptCount": 13,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM16",
+              "name": "Lorentz force"
+            },
+            {
+              "id": "EM17",
+              "name": "Magnetic force on moving charges"
+            },
+            {
+              "id": "EM18",
+              "name": "Motion in uniform magnetic fields"
+            },
+            {
+              "id": "EM19",
+              "name": "Circular motion of charged particles"
+            },
+            {
+              "id": "EM20",
+              "name": "Helical motion of charged particles"
+            },
+            {
+              "id": "EM21",
+              "name": "Crossed electric and magnetic fields"
+            },
+            {
+              "id": "EM22",
+              "name": "Velocity selector"
+            },
+            {
+              "id": "EM23",
+              "name": "Mass spectrometer"
+            },
+            {
+              "id": "EM24",
+              "name": "Cyclotron"
+            },
+            {
+              "id": "EM25",
+              "name": "Magnetic force on current-carrying wires"
+            },
+            {
+              "id": "EM26",
+              "name": "Force between parallel currents"
+            },
+            {
+              "id": "EM27",
+              "name": "Torque on a current loop"
+            },
+            {
+              "id": "EM28",
+              "name": "Magnetic dipole in a magnetic field"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-C",
+          "branchCode": "EM",
+          "title": "Magnetic fields generated by currents",
+          "idRange": "EM29–EM39",
+          "declaredConceptCount": 11,
+          "enumeratedConceptCount": 11,
+          "listedIdPositionCount": 11,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM29",
+              "name": "Biot–Savart law"
+            },
+            {
+              "id": "EM30",
+              "name": "Ampère's circuital law"
+            },
+            {
+              "id": "EM31",
+              "name": "Magnetic field due to a straight wire"
+            },
+            {
+              "id": "EM32",
+              "name": "Magnetic field due to a circular loop"
+            },
+            {
+              "id": "EM33",
+              "name": "Magnetic field on the axis of a current loop"
+            },
+            {
+              "id": "EM34",
+              "name": "Magnetic field due to a solenoid"
+            },
+            {
+              "id": "EM35",
+              "name": "Magnetic field due to a toroid"
+            },
+            {
+              "id": "EM36",
+              "name": "Magnetic field of current distributions"
+            },
+            {
+              "id": "EM37",
+              "name": "Superposition of magnetic fields"
+            },
+            {
+              "id": "EM38",
+              "name": "Magnetic vector potential"
+            },
+            {
+              "id": "EM39",
+              "name": "Magnetic scalar potential"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-D",
+          "branchCode": "EM",
+          "title": "Electromagnetic induction",
+          "idRange": "EM40–EM52",
+          "declaredConceptCount": 13,
+          "enumeratedConceptCount": 13,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM40",
+              "name": "Electromagnetic induction"
+            },
+            {
+              "id": "EM41",
+              "name": "Faraday's law"
+            },
+            {
+              "id": "EM42",
+              "name": "Lenz's law"
+            },
+            {
+              "id": "EM43",
+              "name": "Motional EMF"
+            },
+            {
+              "id": "EM44",
+              "name": "Induced electric fields"
+            },
+            {
+              "id": "EM45",
+              "name": "Eddy currents"
+            },
+            {
+              "id": "EM46",
+              "name": "Self-inductance"
+            },
+            {
+              "id": "EM47",
+              "name": "Mutual inductance"
+            },
+            {
+              "id": "EM48",
+              "name": "Energy stored in magnetic fields"
+            },
+            {
+              "id": "EM49",
+              "name": "Magnetic energy density"
+            },
+            {
+              "id": "EM50",
+              "name": "RL circuit induction"
+            },
+            {
+              "id": "EM51",
+              "name": "Electromagnetic braking"
+            },
+            {
+              "id": "EM52",
+              "name": "Generators and alternators"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-E",
+          "branchCode": "EM",
+          "title": "Electromagnetic devices",
+          "idRange": "EM53–EM64",
+          "declaredConceptCount": 12,
+          "enumeratedConceptCount": 12,
+          "listedIdPositionCount": 12,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": false,
+          "priorityStatus": "NON_PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM53",
+              "name": "Electromagnets"
+            },
+            {
+              "id": "EM54",
+              "name": "Solenoid devices"
+            },
+            {
+              "id": "EM55",
+              "name": "Relays"
+            },
+            {
+              "id": "EM56",
+              "name": "Electric motors"
+            },
+            {
+              "id": "EM57",
+              "name": "DC motors"
+            },
+            {
+              "id": "EM58",
+              "name": "AC motors"
+            },
+            {
+              "id": "EM59",
+              "name": "Induction motors"
+            },
+            {
+              "id": "EM60",
+              "name": "Transformers"
+            },
+            {
+              "id": "EM61",
+              "name": "Step-up and step-down transformers"
+            },
+            {
+              "id": "EM62",
+              "name": "Magnetic levitation"
+            },
+            {
+              "id": "EM63",
+              "name": "Magnetic bearings"
+            },
+            {
+              "id": "EM64",
+              "name": "Electromagnetic actuators"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-F",
+          "branchCode": "EM",
+          "title": "Maxwell's equations and electromagnetic waves",
+          "idRange": "EM65–EM86",
+          "declaredConceptCount": 22,
+          "enumeratedConceptCount": 22,
+          "listedIdPositionCount": 22,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM65",
+              "name": "Gauss's law for electricity"
+            },
+            {
+              "id": "EM66",
+              "name": "Gauss's law for magnetism"
+            },
+            {
+              "id": "EM67",
+              "name": "Faraday's law in Maxwell form"
+            },
+            {
+              "id": "EM68",
+              "name": "Ampère–Maxwell law"
+            },
+            {
+              "id": "EM69",
+              "name": "Displacement current"
+            },
+            {
+              "id": "EM70",
+              "name": "Maxwell's equations"
+            },
+            {
+              "id": "EM71",
+              "name": "Electromagnetic wave equation"
+            },
+            {
+              "id": "EM72",
+              "name": "Electromagnetic wave propagation"
+            },
+            {
+              "id": "EM73",
+              "name": "Electric and magnetic field relationships"
+            },
+            {
+              "id": "EM74",
+              "name": "Energy transport by electromagnetic waves"
+            },
+            {
+              "id": "EM75",
+              "name": "Poynting vector"
+            },
+            {
+              "id": "EM76",
+              "name": "Electromagnetic radiation pressure"
+            },
+            {
+              "id": "EM77",
+              "name": "Polarization of electromagnetic waves"
+            },
+            {
+              "id": "EM78",
+              "name": "Reflection and transmission of EM waves"
+            },
+            {
+              "id": "EM79",
+              "name": "Standing electromagnetic waves"
+            },
+            {
+              "id": "EM80",
+              "name": "Electromagnetic spectrum"
+            },
+            {
+              "id": "EM81",
+              "name": "Radio waves"
+            },
+            {
+              "id": "EM82",
+              "name": "Microwaves"
+            },
+            {
+              "id": "EM83",
+              "name": "Infrared radiation"
+            },
+            {
+              "id": "EM84",
+              "name": "Visible light"
+            },
+            {
+              "id": "EM85",
+              "name": "Ultraviolet radiation"
+            },
+            {
+              "id": "EM86",
+              "name": "X-rays and gamma rays"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "EM-G",
+          "branchCode": "EM",
+          "title": "Advanced electromagnetic physics",
+          "idRange": "EM87–EM105",
+          "declaredConceptCount": 19,
+          "enumeratedConceptCount": 19,
+          "listedIdPositionCount": 19,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "EM87",
+              "name": "Electromagnetic boundary conditions"
+            },
+            {
+              "id": "EM88",
+              "name": "Waveguides"
+            },
+            {
+              "id": "EM89",
+              "name": "Resonant cavities"
+            },
+            {
+              "id": "EM90",
+              "name": "Antenna fundamentals"
+            },
+            {
+              "id": "EM91",
+              "name": "Antenna radiation patterns"
+            },
+            {
+              "id": "EM92",
+              "name": "Near-field and far-field radiation"
+            },
+            {
+              "id": "EM93",
+              "name": "Electromagnetic scattering"
+            },
+            {
+              "id": "EM94",
+              "name": "Skin effect"
+            },
+            {
+              "id": "EM95",
+              "name": "Dielectric loss"
+            },
+            {
+              "id": "EM96",
+              "name": "Magnetic permeability and dispersion"
+            },
+            {
+              "id": "EM97",
+              "name": "Plasma oscillations"
+            },
+            {
+              "id": "EM98",
+              "name": "Plasma electromagnetic waves"
+            },
+            {
+              "id": "EM99",
+              "name": "Magnetohydrodynamics"
+            },
+            {
+              "id": "EM100",
+              "name": "Relativistic electromagnetism"
+            },
+            {
+              "id": "EM101",
+              "name": "Electromagnetic field tensors"
+            },
+            {
+              "id": "EM102",
+              "name": "Radiation from accelerating charges"
+            },
+            {
+              "id": "EM103",
+              "name": "Synchrotron radiation"
+            },
+            {
+              "id": "EM104",
+              "name": "Cherenkov radiation"
+            },
+            {
+              "id": "EM105",
+              "name": "Computational electromagnetic simulation"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "O",
+      "name": "Geometrical & Wave Optics",
+      "part": 5,
+      "declaredConceptCount": 86,
+      "enumeratedConceptCount": 86,
+      "listedIdPositionCount": 86,
+      "sumOfGroupHeaderDeclaredCounts": 86,
+      "groupCount": 4,
+      "priorityGroupCount": 4,
+      "groups": [
+        {
+          "code": "O-A",
+          "branchCode": "O",
+          "title": "Fundamentals of light",
+          "idRange": "O1–O20",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "O1",
+              "name": "Nature of light"
+            },
+            {
+              "id": "O2",
+              "name": "Rectilinear propagation of light"
+            },
+            {
+              "id": "O3",
+              "name": "Speed of light"
+            },
+            {
+              "id": "O4",
+              "name": "Reflection of light"
+            },
+            {
+              "id": "O5",
+              "name": "Laws of reflection"
+            },
+            {
+              "id": "O6",
+              "name": "Plane mirrors"
+            },
+            {
+              "id": "O7",
+              "name": "Spherical mirrors"
+            },
+            {
+              "id": "O8",
+              "name": "Concave mirrors"
+            },
+            {
+              "id": "O9",
+              "name": "Convex mirrors"
+            },
+            {
+              "id": "O10",
+              "name": "Mirror formula"
+            },
+            {
+              "id": "O11",
+              "name": "Magnification"
+            },
+            {
+              "id": "O12",
+              "name": "Refraction of light"
+            },
+            {
+              "id": "O13",
+              "name": "Refractive index"
+            },
+            {
+              "id": "O14",
+              "name": "Snell's law"
+            },
+            {
+              "id": "O15",
+              "name": "Apparent depth"
+            },
+            {
+              "id": "O16",
+              "name": "Total internal reflection"
+            },
+            {
+              "id": "O17",
+              "name": "Critical angle"
+            },
+            {
+              "id": "O18",
+              "name": "Optical fibres"
+            },
+            {
+              "id": "O19",
+              "name": "Dispersion of light"
+            },
+            {
+              "id": "O20",
+              "name": "Scattering of light"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "O-B",
+          "branchCode": "O",
+          "title": "Lenses and optical instruments",
+          "idRange": "O21–O38",
+          "declaredConceptCount": 18,
+          "enumeratedConceptCount": 18,
+          "listedIdPositionCount": 18,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "O21",
+              "name": "Convex lenses"
+            },
+            {
+              "id": "O22",
+              "name": "Concave lenses"
+            },
+            {
+              "id": "O23",
+              "name": "Lens formula"
+            },
+            {
+              "id": "O24",
+              "name": "Lens maker's equation"
+            },
+            {
+              "id": "O25",
+              "name": "Power of a lens"
+            },
+            {
+              "id": "O26",
+              "name": "Combination of lenses"
+            },
+            {
+              "id": "O27",
+              "name": "Lens aberrations"
+            },
+            {
+              "id": "O28",
+              "name": "Chromatic aberration"
+            },
+            {
+              "id": "O29",
+              "name": "Spherical aberration"
+            },
+            {
+              "id": "O30",
+              "name": "Compound microscopes"
+            },
+            {
+              "id": "O31",
+              "name": "Astronomical telescopes"
+            },
+            {
+              "id": "O32",
+              "name": "Refracting telescopes"
+            },
+            {
+              "id": "O33",
+              "name": "Reflecting telescopes"
+            },
+            {
+              "id": "O34",
+              "name": "Human eye"
+            },
+            {
+              "id": "O35",
+              "name": "Vision defects and correction"
+            },
+            {
+              "id": "O36",
+              "name": "Camera optics"
+            },
+            {
+              "id": "O37",
+              "name": "Projectors"
+            },
+            {
+              "id": "O38",
+              "name": "Optical systems and ray tracing"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "O-C",
+          "branchCode": "O",
+          "title": "Wave optics",
+          "idRange": "O39–O62",
+          "declaredConceptCount": 24,
+          "enumeratedConceptCount": 24,
+          "listedIdPositionCount": 24,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "O39",
+              "name": "Wavefronts"
+            },
+            {
+              "id": "O40",
+              "name": "Huygens' principle"
+            },
+            {
+              "id": "O41",
+              "name": "Interference of light"
+            },
+            {
+              "id": "O42",
+              "name": "Young's double-slit experiment"
+            },
+            {
+              "id": "O43",
+              "name": "Coherent sources"
+            },
+            {
+              "id": "O44",
+              "name": "Fringe width"
+            },
+            {
+              "id": "O45",
+              "name": "Thin-film interference"
+            },
+            {
+              "id": "O46",
+              "name": "Newton's rings"
+            },
+            {
+              "id": "O47",
+              "name": "Michelson interferometer"
+            },
+            {
+              "id": "O48",
+              "name": "Diffraction of light"
+            },
+            {
+              "id": "O49",
+              "name": "Fresnel diffraction"
+            },
+            {
+              "id": "O50",
+              "name": "Fraunhofer diffraction"
+            },
+            {
+              "id": "O51",
+              "name": "Single-slit diffraction"
+            },
+            {
+              "id": "O52",
+              "name": "Double-slit diffraction"
+            },
+            {
+              "id": "O53",
+              "name": "Diffraction gratings"
+            },
+            {
+              "id": "O54",
+              "name": "Resolving power"
+            },
+            {
+              "id": "O55",
+              "name": "Rayleigh criterion"
+            },
+            {
+              "id": "O56",
+              "name": "Polarization of light"
+            },
+            {
+              "id": "O57",
+              "name": "Malus's law"
+            },
+            {
+              "id": "O58",
+              "name": "Brewster's law"
+            },
+            {
+              "id": "O59",
+              "name": "Birefringence"
+            },
+            {
+              "id": "O60",
+              "name": "Double refraction"
+            },
+            {
+              "id": "O61",
+              "name": "Optical activity"
+            },
+            {
+              "id": "O62",
+              "name": "Circular and elliptical polarization"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "O-D",
+          "branchCode": "O",
+          "title": "Advanced optical physics",
+          "idRange": "O63–O86",
+          "declaredConceptCount": 24,
+          "enumeratedConceptCount": 24,
+          "listedIdPositionCount": 24,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "O63",
+              "name": "Electromagnetic nature of light"
+            },
+            {
+              "id": "O64",
+              "name": "Dispersion relations"
+            },
+            {
+              "id": "O65",
+              "name": "Group and phase velocity of light"
+            },
+            {
+              "id": "O66",
+              "name": "Optical coherence"
+            },
+            {
+              "id": "O67",
+              "name": "Fourier optics"
+            },
+            {
+              "id": "O68",
+              "name": "Spatial filtering"
+            },
+            {
+              "id": "O69",
+              "name": "Holography"
+            },
+            {
+              "id": "O70",
+              "name": "Laser fundamentals"
+            },
+            {
+              "id": "O71",
+              "name": "Stimulated emission"
+            },
+            {
+              "id": "O72",
+              "name": "Population inversion"
+            },
+            {
+              "id": "O73",
+              "name": "Laser resonators"
+            },
+            {
+              "id": "O74",
+              "name": "Laser modes"
+            },
+            {
+              "id": "O75",
+              "name": "Gaussian beams"
+            },
+            {
+              "id": "O76",
+              "name": "Beam divergence"
+            },
+            {
+              "id": "O77",
+              "name": "Nonlinear optics"
+            },
+            {
+              "id": "O78",
+              "name": "Second-harmonic generation"
+            },
+            {
+              "id": "O79",
+              "name": "Optical Kerr effect"
+            },
+            {
+              "id": "O80",
+              "name": "Ultrafast optics"
+            },
+            {
+              "id": "O81",
+              "name": "Quantum optics fundamentals"
+            },
+            {
+              "id": "O82",
+              "name": "Photon statistics"
+            },
+            {
+              "id": "O83",
+              "name": "Single-photon interference"
+            },
+            {
+              "id": "O84",
+              "name": "Optical trapping"
+            },
+            {
+              "id": "O85",
+              "name": "Photonic crystals"
+            },
+            {
+              "id": "O86",
+              "name": "Metamaterials and negative refractive index"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "T",
+      "name": "Thermal Physics & Thermodynamics",
+      "part": 5,
+      "declaredConceptCount": 105,
+      "enumeratedConceptCount": 105,
+      "listedIdPositionCount": 105,
+      "sumOfGroupHeaderDeclaredCounts": 105,
+      "groupCount": 5,
+      "priorityGroupCount": 5,
+      "groups": [
+        {
+          "code": "T-A",
+          "branchCode": "T",
+          "title": "Temperature and thermal fundamentals",
+          "idRange": "T1–T15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "T1",
+              "name": "Temperature"
+            },
+            {
+              "id": "T2",
+              "name": "Thermal equilibrium"
+            },
+            {
+              "id": "T3",
+              "name": "Zeroth law of thermodynamics"
+            },
+            {
+              "id": "T4",
+              "name": "Temperature scales"
+            },
+            {
+              "id": "T5",
+              "name": "Thermal expansion"
+            },
+            {
+              "id": "T6",
+              "name": "Linear expansion"
+            },
+            {
+              "id": "T7",
+              "name": "Area expansion"
+            },
+            {
+              "id": "T8",
+              "name": "Volume expansion"
+            },
+            {
+              "id": "T9",
+              "name": "Anomalous expansion of water"
+            },
+            {
+              "id": "T10",
+              "name": "Specific heat capacity"
+            },
+            {
+              "id": "T11",
+              "name": "Heat capacity"
+            },
+            {
+              "id": "T12",
+              "name": "Calorimetry"
+            },
+            {
+              "id": "T13",
+              "name": "Latent heat"
+            },
+            {
+              "id": "T14",
+              "name": "Phase transitions"
+            },
+            {
+              "id": "T15",
+              "name": "Thermal stress"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "T-B",
+          "branchCode": "T",
+          "title": "Heat transfer",
+          "idRange": "T16–T30",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 15,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "T16",
+              "name": "Heat conduction"
+            },
+            {
+              "id": "T17",
+              "name": "Thermal conductivity"
+            },
+            {
+              "id": "T18",
+              "name": "Fourier's law of heat conduction"
+            },
+            {
+              "id": "T19",
+              "name": "Composite thermal systems"
+            },
+            {
+              "id": "T20",
+              "name": "Convection"
+            },
+            {
+              "id": "T21",
+              "name": "Natural convection"
+            },
+            {
+              "id": "T22",
+              "name": "Forced convection"
+            },
+            {
+              "id": "T23",
+              "name": "Thermal radiation"
+            },
+            {
+              "id": "T24",
+              "name": "Stefan–Boltzmann law"
+            },
+            {
+              "id": "T25",
+              "name": "Wien's displacement law"
+            },
+            {
+              "id": "T26",
+              "name": "Kirchhoff's law of thermal radiation"
+            },
+            {
+              "id": "T27",
+              "name": "Blackbody radiation"
+            },
+            {
+              "id": "T28",
+              "name": "Newton's law of cooling"
+            },
+            {
+              "id": "T29",
+              "name": "Heat exchangers"
+            },
+            {
+              "id": "T30",
+              "name": "Thermal insulation"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "T-C",
+          "branchCode": "T",
+          "title": "Kinetic theory and ideal gases",
+          "idRange": "T31–T50",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 20,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "T31",
+              "name": "Kinetic theory of gases"
+            },
+            {
+              "id": "T32",
+              "name": "Ideal gas equation"
+            },
+            {
+              "id": "T33",
+              "name": "Gas pressure from molecular motion"
+            },
+            {
+              "id": "T34",
+              "name": "Molecular kinetic energy"
+            },
+            {
+              "id": "T35",
+              "name": "Degrees of freedom"
+            },
+            {
+              "id": "T36",
+              "name": "Equipartition of energy"
+            },
+            {
+              "id": "T37",
+              "name": "Maxwell–Boltzmann distribution"
+            },
+            {
+              "id": "T38",
+              "name": "Root mean square speed"
+            },
+            {
+              "id": "T39",
+              "name": "Mean speed"
+            },
+            {
+              "id": "T40",
+              "name": "Most probable speed"
+            },
+            {
+              "id": "T41",
+              "name": "Mean free path"
+            },
+            {
+              "id": "T42",
+              "name": "Collision frequency"
+            },
+            {
+              "id": "T43",
+              "name": "Avogadro's law"
+            },
+            {
+              "id": "T44",
+              "name": "Boyle's law"
+            },
+            {
+              "id": "T45",
+              "name": "Charles's law"
+            },
+            {
+              "id": "T46",
+              "name": "Gay-Lussac's law"
+            },
+            {
+              "id": "T47",
+              "name": "Dalton's law"
+            },
+            {
+              "id": "T48",
+              "name": "Real gases"
+            },
+            {
+              "id": "T49",
+              "name": "Van der Waals equation"
+            },
+            {
+              "id": "T50",
+              "name": "Compressibility factor"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "T-D",
+          "branchCode": "T",
+          "title": "Thermodynamics",
+          "idRange": "T51–T80",
+          "declaredConceptCount": 30,
+          "enumeratedConceptCount": 30,
+          "listedIdPositionCount": 30,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "T51",
+              "name": "Thermodynamic systems"
+            },
+            {
+              "id": "T52",
+              "name": "Thermodynamic state variables"
+            },
+            {
+              "id": "T53",
+              "name": "Internal energy"
+            },
+            {
+              "id": "T54",
+              "name": "Heat and work"
+            },
+            {
+              "id": "T55",
+              "name": "First law of thermodynamics"
+            },
+            {
+              "id": "T56",
+              "name": "Isothermal processes"
+            },
+            {
+              "id": "T57",
+              "name": "Adiabatic processes"
+            },
+            {
+              "id": "T58",
+              "name": "Isobaric processes"
+            },
+            {
+              "id": "T59",
+              "name": "Isochoric processes"
+            },
+            {
+              "id": "T60",
+              "name": "Polytropic processes"
+            },
+            {
+              "id": "T61",
+              "name": "P-V diagrams"
+            },
+            {
+              "id": "T62",
+              "name": "Cyclic processes"
+            },
+            {
+              "id": "T63",
+              "name": "Heat engines"
+            },
+            {
+              "id": "T64",
+              "name": "Carnot cycle"
+            },
+            {
+              "id": "T65",
+              "name": "Carnot efficiency"
+            },
+            {
+              "id": "T66",
+              "name": "Refrigerators"
+            },
+            {
+              "id": "T67",
+              "name": "Heat pumps"
+            },
+            {
+              "id": "T68",
+              "name": "Coefficient of performance"
+            },
+            {
+              "id": "T69",
+              "name": "Second law of thermodynamics"
+            },
+            {
+              "id": "T70",
+              "name": "Entropy"
+            },
+            {
+              "id": "T71",
+              "name": "Entropy changes"
+            },
+            {
+              "id": "T72",
+              "name": "Reversible processes"
+            },
+            {
+              "id": "T73",
+              "name": "Irreversible processes"
+            },
+            {
+              "id": "T74",
+              "name": "Third law of thermodynamics"
+            },
+            {
+              "id": "T75",
+              "name": "Thermodynamic potentials"
+            },
+            {
+              "id": "T76",
+              "name": "Enthalpy"
+            },
+            {
+              "id": "T77",
+              "name": "Helmholtz free energy"
+            },
+            {
+              "id": "T78",
+              "name": "Gibbs free energy"
+            },
+            {
+              "id": "T79",
+              "name": "Maxwell relations"
+            },
+            {
+              "id": "T80",
+              "name": "Joule–Thomson effect"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "T-E",
+          "branchCode": "T",
+          "title": "Statistical mechanics and advanced thermal physics",
+          "idRange": "T81–T105",
+          "declaredConceptCount": 25,
+          "enumeratedConceptCount": 25,
+          "listedIdPositionCount": 25,
+          "enumerationStatus": "COMPLETE",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [
+            {
+              "id": "T81",
+              "name": "Microstates and macrostates"
+            },
+            {
+              "id": "T82",
+              "name": "Statistical interpretation of entropy"
+            },
+            {
+              "id": "T83",
+              "name": "Boltzmann distribution"
+            },
+            {
+              "id": "T84",
+              "name": "Partition functions"
+            },
+            {
+              "id": "T85",
+              "name": "Canonical ensemble"
+            },
+            {
+              "id": "T86",
+              "name": "Microcanonical ensemble"
+            },
+            {
+              "id": "T87",
+              "name": "Grand canonical ensemble"
+            },
+            {
+              "id": "T88",
+              "name": "Fermi–Dirac statistics"
+            },
+            {
+              "id": "T89",
+              "name": "Bose–Einstein statistics"
+            },
+            {
+              "id": "T90",
+              "name": "Classical Maxwell–Boltzmann statistics"
+            },
+            {
+              "id": "T91",
+              "name": "Chemical potential"
+            },
+            {
+              "id": "T92",
+              "name": "Fluctuations in thermodynamic systems"
+            },
+            {
+              "id": "T93",
+              "name": "Phase diagrams"
+            },
+            {
+              "id": "T94",
+              "name": "Critical phenomena"
+            },
+            {
+              "id": "T95",
+              "name": "Critical exponents"
+            },
+            {
+              "id": "T96",
+              "name": "Ising model"
+            },
+            {
+              "id": "T97",
+              "name": "Lattice gas models"
+            },
+            {
+              "id": "T98",
+              "name": "Brownian motion"
+            },
+            {
+              "id": "T99",
+              "name": "Langevin equation"
+            },
+            {
+              "id": "T100",
+              "name": "Fluctuation-dissipation theorem"
+            },
+            {
+              "id": "T101",
+              "name": "Non-equilibrium thermodynamics"
+            },
+            {
+              "id": "T102",
+              "name": "Heat engines at microscopic scales"
+            },
+            {
+              "id": "T103",
+              "name": "Information theory and thermodynamic entropy"
+            },
+            {
+              "id": "T104",
+              "name": "Landauer's principle"
+            },
+            {
+              "id": "T105",
+              "name": "Quantum statistical mechanics"
+            }
+          ],
+          "groupedDescriptions": [],
+          "sourceNotes": [],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "Q",
+      "name": "Modern Physics, Atomic Physics & Quantum Mechanics",
+      "part": 6,
+      "declaredConceptCount": 150,
+      "enumeratedConceptCount": 0,
+      "listedIdPositionCount": 150,
+      "sumOfGroupHeaderDeclaredCounts": 155,
+      "groupCount": 10,
+      "priorityGroupCount": 10,
+      "groups": [
+        {
+          "code": "Q-A",
+          "branchCode": "Q",
+          "title": "Relativity and spacetime",
+          "idRange": "Q1–Q12",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 12,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q1–Q3",
+              "description": "Galilean relativity, reference frames and limitations of classical relativity"
+            },
+            {
+              "idRange": "Q4–Q6",
+              "description": "Special relativity, Lorentz transformations and simultaneity"
+            },
+            {
+              "idRange": "Q7–Q9",
+              "description": "Time dilation, length contraction and relativistic velocity addition"
+            },
+            {
+              "idRange": "Q10–Q12",
+              "description": "Relativistic energy, momentum, mass-energy equivalence and spacetime diagrams"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": [
+            {
+              "code": "PART6_RANGE_COUNT_MISMATCH_Q_A",
+              "severity": "WARNING",
+              "description": "Q-A states 15 concepts in its group header, but its listed grouped description ranges span Q1–Q12 (12 ID positions; difference of -3). Preserved verbatim from source without inventing missing IDs or names."
+            }
+          ]
+        },
+        {
+          "code": "Q-B",
+          "branchCode": "Q",
+          "title": "Atomic physics and atomic structure",
+          "idRange": "Q13–Q25",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 13,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q13–Q15",
+              "description": "Atomic models, Rutherford scattering and Bohr theory"
+            },
+            {
+              "idRange": "Q16–Q18",
+              "description": "Atomic spectra, energy levels and spectral series"
+            },
+            {
+              "idRange": "Q19–Q21",
+              "description": "Quantum numbers, electron configurations and atomic orbitals"
+            },
+            {
+              "idRange": "Q22–Q23",
+              "description": "Spin, magnetic moments and fine structure"
+            },
+            {
+              "idRange": "Q24–Q25",
+              "description": "Hyperfine structure, Zeeman effect and Stark effect"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": [
+            {
+              "code": "PART6_RANGE_COUNT_MISMATCH_Q_B",
+              "severity": "WARNING",
+              "description": "Q-B states 15 concepts in its group header, but its listed grouped description ranges span Q13–Q25 (13 ID positions; difference of -2). Preserved verbatim from source without inventing missing IDs or names."
+            }
+          ]
+        },
+        {
+          "code": "Q-C",
+          "branchCode": "Q",
+          "title": "Quantum foundations",
+          "idRange": "Q26–Q40",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q26–Q28",
+              "description": "Blackbody radiation, Planck's hypothesis and quantization"
+            },
+            {
+              "idRange": "Q29–Q31",
+              "description": "Photoelectric effect, Compton scattering and photon momentum"
+            },
+            {
+              "idRange": "Q32–Q34",
+              "description": "Matter waves, de Broglie wavelength and electron diffraction"
+            },
+            {
+              "idRange": "Q35–Q37",
+              "description": "Wave-particle duality, uncertainty principle and complementarity"
+            },
+            {
+              "idRange": "Q38–Q40",
+              "description": "Quantum measurement, probability amplitudes and foundational interpretations"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-D",
+          "branchCode": "Q",
+          "title": "Quantum mechanics and mathematical formalism",
+          "idRange": "Q41–Q60",
+          "declaredConceptCount": 20,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 20,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q41–Q43",
+              "description": "Wavefunctions, probability density and normalization"
+            },
+            {
+              "idRange": "Q44–Q46",
+              "description": "Schrödinger equation, operators and observables"
+            },
+            {
+              "idRange": "Q47–Q49",
+              "description": "Eigenvalues, eigenstates and expectation values"
+            },
+            {
+              "idRange": "Q50–Q52",
+              "description": "Infinite and finite potential wells, quantum tunnelling"
+            },
+            {
+              "idRange": "Q53–Q55",
+              "description": "Potential barriers, harmonic oscillator and quantum states"
+            },
+            {
+              "idRange": "Q56–Q58",
+              "description": "Angular momentum, spin systems and addition of angular momentum"
+            },
+            {
+              "idRange": "Q59–Q60",
+              "description": "Approximation methods and perturbation theory"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-E",
+          "branchCode": "Q",
+          "title": "Quantum systems and interactions",
+          "idRange": "Q61–Q75",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q61–Q63",
+              "description": "Hydrogen atom, central potentials and orbital solutions"
+            },
+            {
+              "idRange": "Q64–Q66",
+              "description": "Identical particles, bosons and fermions"
+            },
+            {
+              "idRange": "Q67–Q69",
+              "description": "Pauli exclusion, exchange symmetry and entanglement"
+            },
+            {
+              "idRange": "Q70–Q72",
+              "description": "Quantum scattering, transition probabilities and selection rules"
+            },
+            {
+              "idRange": "Q73–Q75",
+              "description": "Time-dependent perturbation theory, Fermi's golden rule and decoherence"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-F",
+          "branchCode": "Q",
+          "title": "Nuclear physics",
+          "idRange": "Q76–Q90",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q76–Q78",
+              "description": "Nuclear structure, binding energy and nuclear forces"
+            },
+            {
+              "idRange": "Q79–Q81",
+              "description": "Radioactive decay, decay chains and nuclear stability"
+            },
+            {
+              "idRange": "Q82–Q84",
+              "description": "Alpha, beta and gamma processes"
+            },
+            {
+              "idRange": "Q85–Q87",
+              "description": "Nuclear reactions, fission and fusion"
+            },
+            {
+              "idRange": "Q88–Q90",
+              "description": "Nuclear models, reactors, radiation interactions and nuclear astrophysics"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-G",
+          "branchCode": "Q",
+          "title": "Particle physics",
+          "idRange": "Q91–Q105",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q91–Q93",
+              "description": "Fundamental particles, antiparticles and particle families"
+            },
+            {
+              "idRange": "Q94–Q96",
+              "description": "Quarks, leptons, hadrons and the Standard Model"
+            },
+            {
+              "idRange": "Q97–Q99",
+              "description": "Fundamental interactions, gauge bosons and Feynman diagrams"
+            },
+            {
+              "idRange": "Q100–Q102",
+              "description": "Particle accelerators, detectors and collision physics"
+            },
+            {
+              "idRange": "Q103–Q105",
+              "description": "Higgs mechanism, neutrino physics and physics beyond the Standard Model"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-H",
+          "branchCode": "Q",
+          "title": "Condensed matter and quantum materials",
+          "idRange": "Q106–Q120",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q106–Q108",
+              "description": "Crystal structures, reciprocal lattices and diffraction"
+            },
+            {
+              "idRange": "Q109–Q111",
+              "description": "Energy bands, conductors, semiconductors and insulators"
+            },
+            {
+              "idRange": "Q112–Q114",
+              "description": "Fermi energy, density of states and electron transport"
+            },
+            {
+              "idRange": "Q115–Q117",
+              "description": "Magnetism in materials, superconductivity and superfluidity"
+            },
+            {
+              "idRange": "Q118–Q120",
+              "description": "Quantum Hall effects, topological materials and low-dimensional systems"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-I",
+          "branchCode": "Q",
+          "title": "Quantum information and quantum technologies",
+          "idRange": "Q121–Q135",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q121–Q123",
+              "description": "Qubits, Bloch sphere and quantum gates"
+            },
+            {
+              "idRange": "Q124–Q126",
+              "description": "Quantum circuits, entanglement and quantum algorithms"
+            },
+            {
+              "idRange": "Q127–Q129",
+              "description": "Quantum teleportation, cryptography and communication"
+            },
+            {
+              "idRange": "Q130–Q132",
+              "description": "Quantum error correction, noise and fault tolerance"
+            },
+            {
+              "idRange": "Q133–Q135",
+              "description": "Quantum sensing, quantum simulation and quantum computing architectures"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "Q-J",
+          "branchCode": "Q",
+          "title": "Advanced quantum and field theory",
+          "idRange": "Q136–Q150",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "Q136–Q138",
+              "description": "Relativistic quantum mechanics, Klein–Gordon and Dirac equations"
+            },
+            {
+              "idRange": "Q139–Q141",
+              "description": "Quantum field theory foundations, fields and particle creation"
+            },
+            {
+              "idRange": "Q142–Q144",
+              "description": "Feynman path integrals, renormalization and effective field theories"
+            },
+            {
+              "idRange": "Q145–Q147",
+              "description": "Symmetries, conservation laws and gauge theories"
+            },
+            {
+              "idRange": "Q148–Q150",
+              "description": "Quantum electrodynamics, quantum chromodynamics and introductory quantum gravity"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        }
+      ]
+    },
+    {
+      "code": "A",
+      "name": "Advanced & Specialized Physics",
+      "part": 6,
+      "declaredConceptCount": 150,
+      "enumeratedConceptCount": 0,
+      "listedIdPositionCount": 150,
+      "sumOfGroupHeaderDeclaredCounts": 150,
+      "groupCount": 10,
+      "priorityGroupCount": 10,
+      "groups": [
+        {
+          "code": "A-A",
+          "branchCode": "A",
+          "title": "Astrophysics and cosmology",
+          "idRange": "A1–A15",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A1–A3",
+              "description": "Stellar structure, stellar evolution and stellar interiors"
+            },
+            {
+              "idRange": "A4–A6",
+              "description": "White dwarfs, neutron stars and black holes"
+            },
+            {
+              "idRange": "A7–A9",
+              "description": "Galactic structure, interstellar medium and galaxy evolution"
+            },
+            {
+              "idRange": "A10–A12",
+              "description": "Cosmological expansion, Big Bang cosmology and cosmic microwave background"
+            },
+            {
+              "idRange": "A13–A15",
+              "description": "Dark matter, dark energy and large-scale structure"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-B",
+          "branchCode": "A",
+          "title": "Plasma physics and fusion science",
+          "idRange": "A16–A30",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A16–A18",
+              "description": "Plasma properties, Debye shielding and plasma oscillations"
+            },
+            {
+              "idRange": "A19–A21",
+              "description": "Magnetohydrodynamics and plasma confinement"
+            },
+            {
+              "idRange": "A22–A24",
+              "description": "Plasma waves, instabilities and nonlinear plasma phenomena"
+            },
+            {
+              "idRange": "A25–A27",
+              "description": "Fusion conditions, tokamaks and stellarators"
+            },
+            {
+              "idRange": "A28–A30",
+              "description": "Laser-produced plasmas, space plasmas and plasma applications"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-C",
+          "branchCode": "A",
+          "title": "Geophysics and planetary physics",
+          "idRange": "A31–A45",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A31–A33",
+              "description": "Earth's interior, seismic waves and Earth's magnetic field"
+            },
+            {
+              "idRange": "A34–A36",
+              "description": "Geophysical gravity, tectonic processes and Earth's rotation"
+            },
+            {
+              "idRange": "A37–A39",
+              "description": "Planetary interiors, planetary atmospheres and comparative planetology"
+            },
+            {
+              "idRange": "A40–A42",
+              "description": "Magnetospheres, ionospheres and space weather"
+            },
+            {
+              "idRange": "A43–A45",
+              "description": "Planetary exploration, remote sensing and geophysical modelling"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-D",
+          "branchCode": "A",
+          "title": "Biophysics and biological systems",
+          "idRange": "A46–A60",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A46–A48",
+              "description": "Molecular biophysics, protein dynamics and biomolecular interactions"
+            },
+            {
+              "idRange": "A49–A51",
+              "description": "Membrane physics, molecular transport and diffusion in cells"
+            },
+            {
+              "idRange": "A52–A54",
+              "description": "Biomechanics, biological fluid dynamics and mechanobiology"
+            },
+            {
+              "idRange": "A55–A57",
+              "description": "Neural electrical signals, sensory physics and bioelectricity"
+            },
+            {
+              "idRange": "A58–A60",
+              "description": "Radiation biology, biological optics and physical modelling of living systems"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-E",
+          "branchCode": "A",
+          "title": "Medical physics",
+          "idRange": "A61–A75",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A61–A63",
+              "description": "X-ray imaging, computed tomography and radiography"
+            },
+            {
+              "idRange": "A64–A66",
+              "description": "Magnetic resonance imaging and medical ultrasound"
+            },
+            {
+              "idRange": "A67–A69",
+              "description": "Nuclear medicine, PET and SPECT"
+            },
+            {
+              "idRange": "A70–A72",
+              "description": "Radiation dosimetry, radiotherapy and treatment planning"
+            },
+            {
+              "idRange": "A73–A75",
+              "description": "Medical lasers, optical imaging and medical instrumentation"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-F",
+          "branchCode": "A",
+          "title": "Environmental and atmospheric physics",
+          "idRange": "A76–A90",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A76–A78",
+              "description": "Atmospheric structure, radiative transfer and atmospheric energy balance"
+            },
+            {
+              "idRange": "A79–A81",
+              "description": "Climate physics, greenhouse effect and climate modelling"
+            },
+            {
+              "idRange": "A82–A84",
+              "description": "Aerosol physics, cloud microphysics and atmospheric electricity"
+            },
+            {
+              "idRange": "A85–A87",
+              "description": "Environmental radiation, remote sensing and energy systems"
+            },
+            {
+              "idRange": "A88–A90",
+              "description": "Environmental transport, planetary climate and Earth-system interactions"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-G",
+          "branchCode": "A",
+          "title": "Computational and numerical physics",
+          "idRange": "A91–A105",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A91–A93",
+              "description": "Numerical integration, differential equation solvers and stability"
+            },
+            {
+              "idRange": "A94–A96",
+              "description": "Monte Carlo methods, stochastic simulation and uncertainty propagation"
+            },
+            {
+              "idRange": "A97–A99",
+              "description": "Finite difference, finite element and finite volume methods"
+            },
+            {
+              "idRange": "A100–A102",
+              "description": "Molecular dynamics, computational fluid dynamics and lattice methods"
+            },
+            {
+              "idRange": "A103–A105",
+              "description": "Data-driven physics, inverse problems and scientific visualization"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-H",
+          "branchCode": "A",
+          "title": "Experimental physics and instrumentation",
+          "idRange": "A106–A120",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A106–A108",
+              "description": "Measurement theory, calibration and uncertainty analysis"
+            },
+            {
+              "idRange": "A109–A111",
+              "description": "Sensors, transducers and signal conditioning"
+            },
+            {
+              "idRange": "A112–A114",
+              "description": "Oscilloscopes, spectroscopy and interferometric measurement"
+            },
+            {
+              "idRange": "A115–A117",
+              "description": "Vacuum systems, cryogenics and low-temperature instrumentation"
+            },
+            {
+              "idRange": "A118–A120",
+              "description": "Particle detectors, radiation detectors and experimental data acquisition"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-I",
+          "branchCode": "A",
+          "title": "Nonlinear dynamics and complex systems",
+          "idRange": "A121–A135",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A121–A123",
+              "description": "Nonlinear differential equations, phase space and bifurcations"
+            },
+            {
+              "idRange": "A124–A126",
+              "description": "Chaos theory, strange attractors and Lyapunov exponents"
+            },
+            {
+              "idRange": "A127–A129",
+              "description": "Fractals, scaling laws and self-similarity"
+            },
+            {
+              "idRange": "A130–A132",
+              "description": "Pattern formation, synchronization and coupled oscillators"
+            },
+            {
+              "idRange": "A133–A135",
+              "description": "Network physics, emergence and complex adaptive systems"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        },
+        {
+          "code": "A-J",
+          "branchCode": "A",
+          "title": "Frontier and interdisciplinary physics",
+          "idRange": "A136–A150",
+          "declaredConceptCount": 15,
+          "enumeratedConceptCount": 0,
+          "listedIdPositionCount": 15,
+          "enumerationStatus": "INCOMPLETE_GROUPED_DESCRIPTIONS",
+          "inclusionStatus": "INCLUDED",
+          "isPriority": true,
+          "priorityStatus": "PRIORITY",
+          "postponementStatus": "NONE",
+          "postponementNote": null,
+          "concepts": [],
+          "groupedDescriptions": [
+            {
+              "idRange": "A136–A138",
+              "description": "Nanophysics, nanotechnology and nanoscale transport"
+            },
+            {
+              "idRange": "A139–A141",
+              "description": "Photonics, optoelectronics and advanced laser physics"
+            },
+            {
+              "idRange": "A142–A144",
+              "description": "Metamaterials, plasmonics and engineered electromagnetic media"
+            },
+            {
+              "idRange": "A145–A147",
+              "description": "High-energy astrophysics, gravitational-wave physics and multi-messenger astronomy"
+            },
+            {
+              "idRange": "A148–A150",
+              "description": "Information-theoretic physics, foundations of spacetime and emerging interdisciplinary research"
+            }
+          ],
+          "sourceNotes": [
+            "Part 6 source provides range-based grouped descriptions rather than individual concept entries. No individual concept names are fabricated."
+          ],
+          "dataQualityIssues": []
+        }
+      ]
+    }
+  ],
+  "dataQualityIssues": [
+    {
+      "id": "DQI-001",
+      "category": "NUMBERING_AND_COUNT_INCONSISTENCY",
+      "severity": "WARNING",
+      "affectedGroups": [
+        "Q-A",
+        "Q-B",
+        "Q-D"
+      ],
+      "branchCode": "Q",
+      "status": "OPEN_SOURCE_DISCREPANCY",
+      "summary": "Q branch group headers state 155 concepts total while the branch directory declares 150 (Q1–Q150): Q-A states 15 vs Q1–Q12 (12 ID positions), Q-B states 15 vs Q13–Q25 (13 ID positions), and Q-D states 20 matching Q41–Q60 (20 ID positions).",
+      "details": "In Branch Q, the Section 2 directory, Section 3 reconciliation, and Part 6 branch header all declare 150 concepts (Q1–Q150), and the listed ranges across Q-A through Q-J cover all 150 ID positions continuously (12 + 13 + 15 + 20 + 15 + 15 + 15 + 15 + 15 + 15 = 150). However, the individual group headers sum to 155 (15 + 15 + 15 + 20 + 15 + 15 + 15 + 15 + 15 + 15 = 155), causing the sum of all 70 group-header counts to be 1,197 rather than 1,192. The source integrity note mentions Q-A and Q-B specifically but does not remark on the resulting 155 vs 150 group-header sum or Q-D's 20-concept allocation. Per change-control rules, all source values are preserved verbatim without inventing missing IDs or altering Q-A/Q-B/Q-D headers."
+    },
+    {
+      "id": "DQI-002",
+      "category": "INCOMPLETE_INDIVIDUAL_ENUMERATION",
+      "severity": "INFO",
+      "affectedGroups": [
+        "Q-A",
+        "Q-B",
+        "Q-C",
+        "Q-D",
+        "Q-E",
+        "Q-F",
+        "Q-G",
+        "Q-H",
+        "Q-I",
+        "Q-J",
+        "A-A",
+        "A-B",
+        "A-C",
+        "A-D",
+        "A-E",
+        "A-F",
+        "A-G",
+        "A-H",
+        "A-I",
+        "A-J"
+      ],
+      "branchCode": "Q, A",
+      "status": "OPEN_SOURCE_LIMITATION",
+      "summary": "Part 6 (Q and A; 20 groups, 300 branch-declared concepts, 300 listed ID positions) is provided as range-based grouped descriptions rather than one-ID-per-concept entries.",
+      "details": "All Part 6 groups keep concepts=[] and store verbatim groupedDescriptions entries with original idRange strings and descriptions. Compound topic phrases must not be split into fabricated individual concept names."
+    },
+    {
+      "id": "DQI-003",
+      "category": "MINOR_HEADING_WORDING_VARIANCE",
+      "severity": "INFO",
+      "affectedGroups": [],
+      "branchCode": "C",
+      "status": "DOCUMENTED",
+      "summary": "Branch C is titled 'Current Electricity & Circuits' in Section 2 (Branch directory) and 'Current Electricity & Electronic Circuits' in Part 4 detailed syllabus heading.",
+      "details": "Both strings are preserved: name uses the Section 2 directory label and sectionHeadingName records the Part 4 heading label."
+    },
+    {
+      "id": "DQI-004",
+      "category": "HISTORICAL_POSTPONEMENT_STATUS",
+      "severity": "INFO",
+      "affectedGroups": [
+        "F-D"
+      ],
+      "branchCode": "F",
+      "status": "RESOLVED_IN_REFERENCE",
+      "summary": "F-D (Surface tension and capillarity; F50–F59; 10 concepts) is the only postponed group and remains included in the long-term syllabus as non-priority.",
+      "details": "Historical records disagreed on whether F-D was postponed. The authoritative reference edition (24 December 2026) classifies F-D as postponed, included, and non-priority (scheduling deferral, not exclusion)."
+    }
+  ],
+  "sourceOverlapNotes": [
+    {
+      "part": 3,
+      "branchCode": "E",
+      "conceptRange": "E1–E7",
+      "note": "The user identified overlap between E1–E7 and existing Stage 1 charge/Coulomb-field/superposition/dipole/potential capabilities. This syllabus expands those capabilities; the overlap is not a claim that all related concepts are already complete."
+    }
+  ],
+  "part6SourceIntegrityNotes": [
+    "Part 6 states 10 Q groups and 10 A groups, 150 concepts in each branch, 300 total. All 20 groups are selected for priority treatment; none are postponed or excluded.",
+    "The supplied Part 6 text is a range-based outline rather than a one-ID-per-concept list. Q-A is declared as 15 concepts, but its listed ranges end at Q12; Q-B is declared as 15 concepts, but its listed ranges run Q13–Q25 (13 ID positions). The grouped phrases also combine multiple topic names within some ranges. This compilation preserves the submitted text and flags the numbering/count discrepancy; it does not invent missing concept names or IDs.",
+    "The complete Q branch is stated to run Q1–Q150 and the A branch A1–A150. The later Q group ranges Q-C through Q-J align to Q26–Q150. The A group ranges A1–A150 align to the stated group totals."
+  ],
+  "preservedEngineeringIntentions": [
+    {
+      "domain": "Global",
+      "intention": "strictly offline operation; comprehensive interactive 2D/3D physics-learning and virtual-lab ambitions; all concepts remain in the long-term syllabus."
+    },
+    {
+      "domain": "Oscillations and waves",
+      "intention": "adjustable springs and pendulums, damping, resonance, coupled systems, wave sources, interference, diffraction, standing waves, and 2D/3D propagation."
+    },
+    {
+      "domain": "Sound",
+      "intention": "moving sources, Doppler effect, harmonics, and acoustic environments."
+    },
+    {
+      "domain": "Electrostatics",
+      "intention": "charge placement, field visualization, equipotentials, and measurements; capacitors with geometry, dielectrics, charge, and energy measurements; advanced numerical field solvers and boundary conditions."
+    },
+    {
+      "domain": "Circuits and electromagnetism",
+      "intention": "use a circuit-specific numerical engine separate from the particle-based electromagnetic engine so circuit behaviour and physical fields can be modelled independently."
+    },
+    {
+      "domain": "Optics",
+      "intention": "distinct ray-tracing and wave-propagation engines."
+    },
+    {
+      "domain": "Thermal physics",
+      "intention": "molecular/statistical simulation alongside conventional thermodynamics solvers."
+    }
+  ],
+  "changeControlNotes": [
+    "Treat this file as the syllabus reference when discussing scope, implementation planning, or coverage.",
+    "Preserve the branch codes, group codes, concept IDs, and exact supplied names when referring to concepts.",
+    "Do not interpret a priority group as already implemented. Priority describes intended depth of treatment: deeper mathematical explanations, interactive simulations, experiments, and visualizations.",
+    "The single postponed group F-D remains included in the syllabus; postponement is scheduling, not exclusion.",
+    "Do not infer missing Part 6 concept IDs or split compound phrases into invented numbered entries. Resolve the Q-A/Q-B numbering discrepancy against the original selection source before using those IDs for implementation tracking.",
+    "This reference compilation does not authorize an audit, refactor, implementation, or change to the existing Stage 1 project. Development proceeds only when explicitly authorized."
+  ]
+}
