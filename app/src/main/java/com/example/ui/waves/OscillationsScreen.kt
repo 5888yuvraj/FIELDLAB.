@@ -56,6 +56,28 @@ enum class OscillationsMode {
   FORCED,
   COUPLED,
   STRING_WAVES,
+  PENDULUM,
+  PHYSICAL_PENDULUM,
+  TORSIONAL_PENDULUM,
+  COUPLED_OSCILLATORS,
+  COUPLED_PENDULUMS,
+  SUPERPOSITION,
+  BEATS,
+  LISSAJOUS_FIGURES,
+  WAVE_PROPAGATION,
+  WAVE_TYPES,
+  WAVE_EQUATION,
+  WAVE_DISPLACEMENT_PHASE,
+  WAVE_ENERGY_POWER,
+  WAVE_INTENSITY,
+  WAVE_SUPERPOSITION,
+  WAVE_REFLECTION,
+  WAVE_TRANSMISSION,
+  WAVE_DIFFRACTION,
+  WAVE_REFRACTION,
+  WAVE_INTERFERENCE,
+  CONSTRUCTIVE_INTERFERENCE,
+  DESTRUCTIVE_INTERFERENCE,
 }
 
 /** Internal sub-experience selector inside the existing String Waves mode. */
@@ -83,6 +105,28 @@ fun OscillationsScreen(
   waveController: WaveController = viewModel<WaveViewModel>().controller,
   waveInterferenceController: WaveInterferenceController = viewModel<WaveInterferenceViewModel>().controller,
   waveStandingController: WaveStandingModesController = viewModel<WaveStandingModesViewModel>().controller,
+  pendulumController: SimplePendulumController = viewModel<SimplePendulumViewModel>().controller,
+  physicalPendulumController: PhysicalPendulumController = viewModel<PhysicalPendulumViewModel>().controller,
+  torsionalPendulumController: TorsionalPendulumController = viewModel<TorsionalPendulumViewModel>().controller,
+  coupledOscillatorsController: CoupledOscillatorsController = viewModel<CoupledOscillatorsViewModel>().controller,
+  coupledPendulumsController: CoupledPendulumsController = viewModel<CoupledPendulumsViewModel>().controller,
+  superpositionController: OscillationSuperpositionController = viewModel<OscillationSuperpositionViewModel>().controller,
+  beatsController: BeatsController = viewModel<BeatsViewModel>().controller,
+  lissajousController: LissajousFiguresController = viewModel<LissajousFiguresViewModel>().controller,
+  wavePropagationController: WavePropagationController = viewModel<WavePropagationViewModel>().controller,
+  waveTypesController: WaveTypesController = viewModel<WaveTypesViewModel>().controller,
+  waveEquationController: WaveEquationController = viewModel<WaveEquationViewModel>().controller,
+  wavePhaseController: WaveDisplacementPhaseController = viewModel<WaveDisplacementPhaseViewModel>().controller,
+  waveEnergyPowerController: WaveEnergyPowerController = viewModel<WaveEnergyPowerViewModel>().controller,
+  waveIntensityController: WaveIntensityController = viewModel<WaveIntensityViewModel>().controller,
+  waveSuperpositionController: WaveSuperpositionController = viewModel<WaveSuperpositionViewModel>().controller,
+  waveReflectionController: WaveReflectionController = viewModel<WaveReflectionViewModel>().controller,
+  waveTransmissionController: WaveTransmissionController = viewModel<WaveTransmissionViewModel>().controller,
+  waveDiffractionController: WaveDiffractionController = viewModel<WaveDiffractionViewModel>().controller,
+  waveRefractionController: WaveRefractionController = viewModel<WaveRefractionViewModel>().controller,
+  waveInterferenceLabController: WaveInterferenceLabController = viewModel<WaveInterferenceLabViewModel>().controller,
+  constructiveController: ConstructiveInterferenceController = viewModel<ConstructiveInterferenceViewModel>().controller,
+  destructiveController: DestructiveInterferenceController = viewModel<DestructiveInterferenceViewModel>().controller,
   initialMode: OscillationsMode = OscillationsMode.SHM,
   initialWaveSubMode: StringWaveSubMode = StringWaveSubMode.SINGLE_WAVE,
   modifier: Modifier = Modifier,
@@ -115,6 +159,28 @@ fun OscillationsScreen(
           standingController = waveStandingController,
           initialSubMode = initialWaveSubMode,
         )
+        OscillationsMode.PENDULUM -> SimplePendulumContent(controller = pendulumController)
+        OscillationsMode.PHYSICAL_PENDULUM -> PhysicalPendulumContent(controller = physicalPendulumController)
+        OscillationsMode.TORSIONAL_PENDULUM -> TorsionalPendulumContent(controller = torsionalPendulumController)
+        OscillationsMode.COUPLED_OSCILLATORS -> CoupledOscillatorsContent(controller = coupledOscillatorsController)
+        OscillationsMode.COUPLED_PENDULUMS -> CoupledPendulumsContent(controller = coupledPendulumsController)
+        OscillationsMode.SUPERPOSITION -> OscillationSuperpositionContent(controller = superpositionController)
+        OscillationsMode.BEATS -> BeatsContent(controller = beatsController)
+        OscillationsMode.LISSAJOUS_FIGURES -> LissajousFiguresContent(controller = lissajousController)
+        OscillationsMode.WAVE_PROPAGATION -> WavePropagationContent(controller = wavePropagationController)
+        OscillationsMode.WAVE_TYPES -> WaveTypesContent(controller = waveTypesController)
+        OscillationsMode.WAVE_EQUATION -> WaveEquationContent(controller = waveEquationController)
+        OscillationsMode.WAVE_DISPLACEMENT_PHASE -> WaveDisplacementPhaseContent(controller = wavePhaseController)
+        OscillationsMode.WAVE_ENERGY_POWER -> WaveEnergyPowerContent(controller = waveEnergyPowerController)
+        OscillationsMode.WAVE_INTENSITY -> WaveIntensityContent(controller = waveIntensityController)
+        OscillationsMode.WAVE_SUPERPOSITION -> WaveSuperpositionContent(controller = waveSuperpositionController)
+        OscillationsMode.WAVE_REFLECTION -> WaveReflectionContent(controller = waveReflectionController)
+        OscillationsMode.WAVE_TRANSMISSION -> WaveTransmissionContent(controller = waveTransmissionController)
+        OscillationsMode.WAVE_DIFFRACTION -> WaveDiffractionContent(controller = waveDiffractionController)
+        OscillationsMode.WAVE_REFRACTION -> WaveRefractionContent(controller = waveRefractionController)
+        OscillationsMode.WAVE_INTERFERENCE -> WaveInterferenceLabContent(controller = waveInterferenceLabController)
+        OscillationsMode.CONSTRUCTIVE_INTERFERENCE -> ConstructiveInterferenceContent(controller = constructiveController)
+        OscillationsMode.DESTRUCTIVE_INTERFERENCE -> DestructiveInterferenceContent(controller = destructiveController)
       }
     }
   }
@@ -182,6 +248,199 @@ private fun MotionModeSelectorBar(
           selected = activeMode == OscillationsMode.STRING_WAVES,
           onClick = { onSelectMode(OscillationsMode.STRING_WAVES) },
           testTag = "oscillations_mode_wave_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_coupled_w16),
+          selected = activeMode == OscillationsMode.COUPLED_OSCILLATORS,
+          onClick = { onSelectMode(OscillationsMode.COUPLED_OSCILLATORS) },
+          testTag = "oscillations_mode_coupled_w16_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_pendulum),
+          selected = activeMode == OscillationsMode.PENDULUM,
+          onClick = { onSelectMode(OscillationsMode.PENDULUM) },
+          testTag = "oscillations_mode_pendulum_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_physical_pendulum),
+          selected = activeMode == OscillationsMode.PHYSICAL_PENDULUM,
+          onClick = { onSelectMode(OscillationsMode.PHYSICAL_PENDULUM) },
+          testTag = "oscillations_mode_physical_pendulum_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_torsional_pendulum),
+          selected = activeMode == OscillationsMode.TORSIONAL_PENDULUM,
+          onClick = { onSelectMode(OscillationsMode.TORSIONAL_PENDULUM) },
+          testTag = "oscillations_mode_torsional_pendulum_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_coupled_pendulums),
+          selected = activeMode == OscillationsMode.COUPLED_PENDULUMS,
+          onClick = { onSelectMode(OscillationsMode.COUPLED_PENDULUMS) },
+          testTag = "oscillations_mode_coupled_pendulums_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_superposition),
+          selected = activeMode == OscillationsMode.SUPERPOSITION,
+          onClick = { onSelectMode(OscillationsMode.SUPERPOSITION) },
+          testTag = "oscillations_mode_superposition_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_beats),
+          selected = activeMode == OscillationsMode.BEATS,
+          onClick = { onSelectMode(OscillationsMode.BEATS) },
+          testTag = "oscillations_mode_beats_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_lissajous),
+          selected = activeMode == OscillationsMode.LISSAJOUS_FIGURES,
+          onClick = { onSelectMode(OscillationsMode.LISSAJOUS_FIGURES) },
+          testTag = "oscillations_mode_lissajous_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_propagation),
+          selected = activeMode == OscillationsMode.WAVE_PROPAGATION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_PROPAGATION) },
+          testTag = "oscillations_mode_wave_propagation_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_types),
+          selected = activeMode == OscillationsMode.WAVE_TYPES,
+          onClick = { onSelectMode(OscillationsMode.WAVE_TYPES) },
+          testTag = "oscillations_mode_wave_types_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_equation),
+          selected = activeMode == OscillationsMode.WAVE_EQUATION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_EQUATION) },
+          testTag = "oscillations_mode_wave_equation_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_phase),
+          selected = activeMode == OscillationsMode.WAVE_DISPLACEMENT_PHASE,
+          onClick = { onSelectMode(OscillationsMode.WAVE_DISPLACEMENT_PHASE) },
+          testTag = "oscillations_mode_wave_phase_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_energy_power),
+          selected = activeMode == OscillationsMode.WAVE_ENERGY_POWER,
+          onClick = { onSelectMode(OscillationsMode.WAVE_ENERGY_POWER) },
+          testTag = "oscillations_mode_wave_energy_power_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_intensity),
+          selected = activeMode == OscillationsMode.WAVE_INTENSITY,
+          onClick = { onSelectMode(OscillationsMode.WAVE_INTENSITY) },
+          testTag = "oscillations_mode_wave_intensity_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_superposition),
+          selected = activeMode == OscillationsMode.WAVE_SUPERPOSITION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_SUPERPOSITION) },
+          testTag = "oscillations_mode_wave_superposition_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_reflection),
+          selected = activeMode == OscillationsMode.WAVE_REFLECTION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_REFLECTION) },
+          testTag = "oscillations_mode_wave_reflection_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_transmission),
+          selected = activeMode == OscillationsMode.WAVE_TRANSMISSION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_TRANSMISSION) },
+          testTag = "oscillations_mode_wave_transmission_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_diffraction),
+          selected = activeMode == OscillationsMode.WAVE_DIFFRACTION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_DIFFRACTION) },
+          testTag = "oscillations_mode_wave_diffraction_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_refraction),
+          selected = activeMode == OscillationsMode.WAVE_REFRACTION,
+          onClick = { onSelectMode(OscillationsMode.WAVE_REFRACTION) },
+          testTag = "oscillations_mode_wave_refraction_tab",
+          modifier = Modifier.weight(1f),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_wave_interference),
+          selected = activeMode == OscillationsMode.WAVE_INTERFERENCE,
+          onClick = { onSelectMode(OscillationsMode.WAVE_INTERFERENCE) },
+          testTag = "oscillations_mode_wave_interference_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_constructive_interference),
+          selected = activeMode == OscillationsMode.CONSTRUCTIVE_INTERFERENCE,
+          onClick = { onSelectMode(OscillationsMode.CONSTRUCTIVE_INTERFERENCE) },
+          testTag = "oscillations_mode_constructive_interference_tab",
+          modifier = Modifier.weight(1f),
+        )
+        MotionModeTab(
+          label = stringResource(R.string.osc_mode_destructive_interference),
+          selected = activeMode == OscillationsMode.DESTRUCTIVE_INTERFERENCE,
+          onClick = { onSelectMode(OscillationsMode.DESTRUCTIVE_INTERFERENCE) },
+          testTag = "oscillations_mode_destructive_interference_tab",
           modifier = Modifier.weight(1f),
         )
       }
@@ -1063,6 +1322,2232 @@ private fun WaveStandingSubContent(
           onProbeFractionChange = { controller.setEnergyProbeNormalizedPosition(it) },
           onWindowSecondsChange = { controller.energyTracker.setObservationWindowSeconds(it) },
           onResetPowerMeasurement = { controller.energyTracker.resetPowerMeasurement(controller.engine.simulationTime) },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun SimplePendulumContent(
+  controller: SimplePendulumController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("pendulum_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        SimplePendulumCanvasCard(
+          controller = controller,
+          lengthM = uiState.lengthM,
+          massKg = uiState.massKg,
+          initialAngleDeg = uiState.initialAngleDeg,
+          showShmGhost = uiState.showShmGhost,
+        )
+
+        if (uiState.showPhaseTrail) {
+          SimplePendulumPhaseSpaceCard(controller = controller)
+        }
+
+        SimplePendulumPeriodComparisonCard(periodEstimate = uiState.snapshot.periodEstimate)
+
+        SimplePendulumMeasurementsCard(snapshot = uiState.snapshot)
+
+        SimplePendulumParameterControlsCard(
+          uiState = uiState,
+          onLengthChange = { controller.applyParameters(lengthM = it) },
+          onGravityChange = { controller.applyParameters(gravityMPerS2 = it) },
+          onMassChange = { controller.applyParameters(massKg = it) },
+          onInitialAngleDegChange = { controller.applyParameters(initialAngleDeg = it) },
+          onSelectGravityPreset = { controller.applyGravityPreset(it) },
+          onToggleShmGhost = { controller.setShowShmGhost(it) },
+          onTogglePhaseTrail = { controller.setShowPhaseTrail(it) },
+        )
+
+        SimplePendulumEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun PhysicalPendulumContent(
+  controller: PhysicalPendulumController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("physical_pendulum_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        PhysicalPendulumCanvasCard(
+          controller = controller,
+          bodyShape = uiState.bodyShape,
+          comDistanceM = uiState.comDistanceM,
+          equivalentLengthM = uiState.snapshot.equivalentLengthM,
+          initialAngleDeg = uiState.initialAngleDeg,
+          showShmGhost = uiState.showShmGhost,
+        )
+
+        if (uiState.showPhaseTrail) {
+          PhysicalPendulumPhaseSpaceCard(controller = controller)
+        }
+
+        SimplePendulumPeriodComparisonCard(periodEstimate = uiState.snapshot.periodEstimate)
+
+        PhysicalPendulumMeasurementsCard(snapshot = uiState.snapshot)
+
+        PhysicalPendulumParameterControlsCard(
+          uiState = uiState,
+          onSelectBodyPreset = { controller.applyBodyPreset(it) },
+          onMassChange = { controller.applyParameters(massKg = it) },
+          onComDistanceChange = { controller.applyParameters(comDistanceM = it) },
+          onMomentOfInertiaChange = { controller.applyParameters(momentOfInertiaKgM2 = it) },
+          onSelectGravityPreset = { controller.applyGravityPreset(it) },
+          onInitialAngleDegChange = { controller.applyParameters(initialAngleDeg = it) },
+          onToggleShmGhost = { controller.setShowShmGhost(it) },
+          onTogglePhaseTrail = { controller.setShowPhaseTrail(it) },
+        )
+
+        PhysicalPendulumEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun TorsionalPendulumContent(
+  controller: TorsionalPendulumController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("torsional_pendulum_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        TorsionalPendulumCanvasCard(
+          controller = controller,
+          bodyShape = uiState.bodyShape,
+          momentOfInertiaKgM2 = uiState.momentOfInertiaKgM2,
+          torsionalConstantNmPerRad = uiState.torsionalConstantNmPerRad,
+          showRotationTrail = uiState.showRotationTrail,
+        )
+
+        if (uiState.showTimePlots) {
+          TorsionalTimePlotCard(controller = controller)
+        }
+
+        TorsionalPendulumMeasurementsCard(snapshot = uiState.snapshot)
+
+        TorsionalPendulumParameterControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyBodyPreset(it) },
+          onInertiaChange = { controller.applyParameters(momentOfInertiaKgM2 = it) },
+          onKappaChange = { controller.applyParameters(torsionalConstantNmPerRad = it) },
+          onInitialAngleDegChange = { controller.applyParameters(initialAngleDeg = it) },
+          onInitialOmegaChange = { controller.applyParameters(initialAngularVelocityRadPerS = it) },
+          onToggleTrail = { controller.setShowRotationTrail(it) },
+          onTogglePlots = { controller.setShowTimePlots(it) },
+        )
+
+        TorsionalPendulumEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun CoupledOscillatorsContent(
+  controller: CoupledOscillatorsController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w16_coupled_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        CoupledOscillatorsCanvasCard(
+          controller = controller,
+          amplitudeScaleM = uiState.amplitudeScaleM,
+          mass1Kg = uiState.mass1Kg,
+          mass2Kg = uiState.mass2Kg,
+          showModeOverlay = uiState.showModeOverlay,
+        )
+
+        CoupledOscillatorsGraphCard(
+          controller = controller,
+          amplitudeScaleM = uiState.amplitudeScaleM,
+        )
+
+        CoupledOscillatorsModeSummaryCard(
+          eigenSolution = uiState.snapshot.eigenSolution,
+        )
+
+        CoupledOscillatorsMeasurementsCard(snapshot = uiState.snapshot)
+
+        CoupledOscillatorsParameterControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onMass1Change = { controller.applyParameters(mass1Kg = it) },
+          onMass2Change = { controller.applyParameters(mass2Kg = it) },
+          onSpring1Change = { controller.applyParameters(spring1NPerM = it) },
+          onSpring2Change = { controller.applyParameters(spring2NPerM = it) },
+          onSpring3Change = { controller.applyParameters(spring3NPerM = it) },
+          onX1Change = { controller.applyParameters(initialX1M = it) },
+          onX2Change = { controller.applyParameters(initialX2M = it) },
+          onV1Change = { controller.applyParameters(initialV1MPerS = it) },
+          onV2Change = { controller.applyParameters(initialV2MPerS = it) },
+          onToggleModeOverlay = { controller.setShowModeOverlay(it) },
+        )
+
+        CoupledOscillatorsEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun CoupledPendulumsContent(
+  controller: CoupledPendulumsController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w17_coupled_pendulums_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        CoupledPendulumsCanvasCard(
+          controller = controller,
+          mass1Kg = uiState.mass1Kg,
+          mass2Kg = uiState.mass2Kg,
+          length1M = uiState.length1M,
+          length2M = uiState.length2M,
+          couplingSpringNPerM = uiState.couplingSpringNPerM,
+          showModeOverlay = uiState.showModeOverlay,
+        )
+
+        CoupledPendulumsGraphCard(
+          controller = controller,
+          angleScaleRad = uiState.angleScaleRad,
+        )
+
+        CoupledPendulumsModeSummaryCard(
+          eigenSolution = uiState.snapshot.eigenSolution,
+          length1M = uiState.length1M,
+          length2M = uiState.length2M,
+        )
+
+        CoupledPendulumsMeasurementsCard(snapshot = uiState.snapshot)
+
+        CoupledPendulumsParameterControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onMass1Change = { controller.applyParameters(mass1Kg = it) },
+          onMass2Change = { controller.applyParameters(mass2Kg = it) },
+          onLength1Change = { controller.applyParameters(length1M = it) },
+          onLength2Change = { controller.applyParameters(length2M = it) },
+          onCouplingChange = { controller.applyParameters(couplingSpringNPerM = it) },
+          onGravityChange = { controller.applyParameters(gravityMPerS2 = it) },
+          onTheta1DegChange = { controller.applyParameters(initialTheta1Deg = it) },
+          onTheta2DegChange = { controller.applyParameters(initialTheta2Deg = it) },
+          onOmega1Change = { controller.applyParameters(initialOmega1RadPerS = it) },
+          onOmega2Change = { controller.applyParameters(initialOmega2RadPerS = it) },
+          onToggleModeOverlay = { controller.setShowModeOverlay(it) },
+        )
+
+        CoupledPendulumsEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun OscillationSuperpositionContent(
+  controller: OscillationSuperpositionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w18_superposition_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        OscillationSuperpositionCanvasCard(
+          controller = controller,
+          analyticalTrajectory = uiState.analyticalTrajectory,
+          axisScaleM = uiState.axisScaleM,
+          amplitudeXM = uiState.amplitudeXM,
+          amplitudeYM = uiState.amplitudeYM,
+          showTrace = uiState.showTrace,
+          showComponentOverlays = uiState.showComponentOverlays,
+          shape = uiState.snapshot.analysis.shape,
+          periodicity = uiState.snapshot.analysis.periodicity,
+          ratioLabel = uiState.snapshot.analysis.ratioLabel,
+        )
+
+        OscillationSuperpositionTimeGraphsCard(
+          controller = controller,
+          axisScaleM = uiState.axisScaleM,
+        )
+
+        OscillationSuperpositionMeasurementsCard(snapshot = uiState.snapshot)
+
+        OscillationSuperpositionControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onAmplitudeXChange = { controller.applyParameters(amplitudeXM = it) },
+          onAmplitudeYChange = { controller.applyParameters(amplitudeYM = it) },
+          onOmegaXChange = { controller.applyParameters(omegaXRadPerS = it) },
+          onOmegaYChange = { controller.applyParameters(omegaYRadPerS = it) },
+          onPhaseXDegChange = { controller.applyParameters(phaseXDeg = it) },
+          onPhaseYDegChange = { controller.applyParameters(phaseYDeg = it) },
+          onToggleTrace = { controller.setShowTrace(it) },
+          onToggleComponents = { controller.setShowComponentOverlays(it) },
+        )
+
+        OscillationSuperpositionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun BeatsContent(
+  controller: BeatsController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w19_beats_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        BeatsResultantCanvasCard(
+          controller = controller,
+          samples = uiState.windowSamples,
+          windowEndSeconds = uiState.windowEndSeconds,
+          amplitudeScaleM = uiState.amplitudeScaleM,
+          analysis = uiState.snapshot.analysis,
+          showEnvelope = uiState.showEnvelope,
+          showSignedEnvelope = uiState.showSignedEnvelope,
+        )
+
+        BeatsComponentsCanvasCard(
+          controller = controller,
+          samples = uiState.windowSamples,
+          windowEndSeconds = uiState.windowEndSeconds,
+          amplitudeScaleM = uiState.amplitudeScaleM,
+        )
+
+        BeatsMeasurementsCard(snapshot = uiState.snapshot)
+
+        BeatsControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onAmplitude1Change = { controller.applyParameters(amplitude1M = it) },
+          onAmplitude2Change = { controller.applyParameters(amplitude2M = it) },
+          onFrequency1Change = { controller.applyParameters(frequency1Hz = it) },
+          onFrequency2Change = { controller.applyParameters(frequency2Hz = it) },
+          onPhase1DegChange = { controller.applyParameters(phase1Deg = it) },
+          onPhase2DegChange = { controller.applyParameters(phase2Deg = it) },
+          onToggleEnvelope = { controller.setShowEnvelope(it) },
+          onToggleSignedEnvelope = { controller.setShowSignedEnvelope(it) },
+        )
+
+        BeatsEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun LissajousFiguresContent(
+  controller: LissajousFiguresController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w20_lissajous_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        LissajousFiguresCanvasCard(
+          controller = controller,
+          trajectory = uiState.trajectory,
+          geometry = uiState.geometry,
+          axisScale = uiState.axisScale,
+          deltaDeg = uiState.deltaDeg,
+          showTrace = uiState.showTrace,
+          showGuides = uiState.showGuides,
+        )
+
+        LissajousComponentGraphCard(
+          controller = controller,
+          axisScale = uiState.axisScale,
+        )
+
+        LissajousMeasurementsCard(
+          geometry = uiState.geometry,
+          amplitudeA = uiState.amplitudeA,
+          amplitudeB = uiState.amplitudeB,
+          isReducible = uiState.isReducible,
+          rawRatioLabel = uiState.rawRatioLabel,
+        )
+
+        LissajousControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onFreqAChange = { controller.applyParameters(freqA = it) },
+          onFreqBChange = { controller.applyParameters(freqB = it) },
+          onDeltaDegChange = { controller.applyParameters(deltaDeg = it) },
+          onAmplitudeAChange = { controller.applyParameters(amplitudeA = it) },
+          onAmplitudeBChange = { controller.applyParameters(amplitudeB = it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+          onToggleTrace = { controller.setShowTrace(it) },
+          onToggleGuides = { controller.setShowGuides(it) },
+        )
+
+        LissajousEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WavePropagationContent(
+  controller: WavePropagationController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w21_wave_propagation_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WavePropagationSpatialCanvasCard(
+          controller = controller,
+          amplitudeM = uiState.amplitudeM,
+          direction = uiState.direction,
+          selectedXM = uiState.selectedXM,
+          comparisonXM = uiState.comparisonXM,
+          showPhaseComparison = uiState.showPhaseComparison,
+          waveSpeedMPerS = uiState.waveSpeedMPerS,
+        )
+
+        WavePropagationTemporalCanvasCard(
+          controller = controller,
+          particleHistory = uiState.particleHistory,
+          comparisonHistory = uiState.comparisonHistory,
+          temporalWindowEndSeconds = uiState.temporalWindowEndSeconds,
+          amplitudeM = uiState.amplitudeM,
+          showPhaseComparison = uiState.showPhaseComparison,
+        )
+
+        WavePropagationMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WavePropagationControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onDirectionChange = { controller.applyParameters(direction = it) },
+          onAmplitudeChange = { controller.applyParameters(amplitudeM = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onPhaseDegChange = { controller.applyParameters(initialPhaseDeg = it) },
+          onSelectedXMChange = { controller.setSelectedXM(it) },
+          onComparisonXMChange = { controller.setComparisonXM(it) },
+          onTogglePhaseComparison = { controller.setShowPhaseComparison(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WavePropagationEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveTypesContent(
+  controller: WaveTypesController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w22_wave_types_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveTypesSelectorCard(
+          selectedType = uiState.waveType,
+          onSelectType = { controller.selectWaveType(it) },
+        )
+
+        WaveTypesMediumCanvasCard(
+          controller = controller,
+          waveType = uiState.waveType,
+          direction = uiState.direction,
+          waveSpeedMPerS = uiState.waveSpeedMPerS,
+          selectedXM = uiState.selectedXM,
+          isSmallAmplitudeValid = uiState.isSmallAmplitudeValid,
+        )
+
+        WaveTypesOrbitCard(
+          controller = controller,
+          orbit = uiState.selectedOrbit,
+          trajectoryKind = uiState.trajectoryKind,
+          longitudinalAmplitudeM = uiState.longitudinalAmplitudeM,
+          transverseAmplitudeM = uiState.transverseAmplitudeM,
+          selectedXM = uiState.selectedXM,
+        )
+
+        WaveTypesMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveTypesControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onDirectionChange = { controller.applyParameters(direction = it) },
+          onAmplitudeChange = { controller.applyParameters(amplitudeM = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onMixedRatioChange = { controller.applyParameters(mixedLongitudinalRatio = it) },
+          onMixedPhaseDegChange = { controller.applyParameters(mixedPhaseDiffDeg = it) },
+          onSelectedXMChange = { controller.setSelectedXM(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveTypesEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveEquationContent(
+  controller: WaveEquationController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w23_wave_equation_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveEquationCanvasCard(
+          controller = controller,
+          snapshot = uiState.snapshot,
+          boundary = uiState.boundary,
+          domainLengthM = controller.engine.config.domainLengthM,
+          amplitudeScaleM = controller.engine.config.amplitudeM,
+          courantNumber = uiState.courantNumber,
+          isCflStable = uiState.isCflStable,
+          showAnalyticalOverlay = uiState.showAnalyticalOverlay,
+          showGridPoints = uiState.showGridPoints,
+          showInitialProfile = uiState.showInitialProfile,
+        )
+
+        WaveEquationErrorCard(
+          snapshot = uiState.snapshot,
+          domainLengthM = controller.engine.config.domainLengthM,
+        )
+
+        WaveEquationTelemetryCard(
+          uiState = uiState,
+        )
+
+        WaveEquationControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onSelectProfile = { controller.setProfile(it) },
+          onSelectBoundary = { controller.setBoundary(it) },
+          onToggleAnalytical = { controller.toggleAnalyticalOverlay() },
+          onToggleGrid = { controller.toggleGridPoints() },
+          onToggleInitial = { controller.toggleInitialProfile() },
+          onWaveSpeedChange = { controller.setWaveSpeed(it) },
+          onGridSegmentsChange = { controller.setGridSegments(it) },
+          onCflFactorChange = { controller.setCflFactor(it) },
+          onPlaybackSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveEquationEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveDisplacementPhaseContent(
+  controller: WaveDisplacementPhaseController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w24_wave_phase_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WavePhaseSpatialCanvasCard(
+          controller = controller,
+          selectedX1M = uiState.selectedX1M,
+          selectedX2M = uiState.selectedX2M,
+          showTwoWaveComparison = uiState.showTwoWaveComparison,
+          direction = uiState.direction,
+          waveSpeedMPerS = uiState.waveSpeedMPerS,
+          wavePhaseRelation = uiState.wavePhaseRelation,
+        )
+
+        WavePhaseCircleCard(
+          controller = controller,
+          selectedX1M = uiState.selectedX1M,
+          selectedX2M = uiState.selectedX2M,
+          showTwoWaveComparison = uiState.showTwoWaveComparison,
+        )
+
+        WavePhaseMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WavePhaseControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onDirectionChange = { controller.applyParameters(direction = it) },
+          onToggleTwoWave = { controller.toggleTwoWaveComparison() },
+          onAmplitude1Change = { controller.applyParameters(amplitude1M = it) },
+          onAmplitude2Change = { controller.applyParameters(amplitude2M = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onPhase1DegChange = { controller.applyParameters(phase1Deg = it) },
+          onPhase2DegChange = { controller.applyParameters(phase2Deg = it) },
+          onX1Change = { controller.setSelectedX1M(it) },
+          onX2Change = { controller.setSelectedX2M(it) },
+          onTimeOffsetChange = { controller.setTimeOffsetSeconds(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WavePhaseEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveEnergyPowerContent(
+  controller: WaveEnergyPowerController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w25_wave_energy_power_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveEnergyStringCanvasCard(
+          controller = controller,
+          mode = uiState.mode,
+          direction = uiState.direction,
+          waveSpeedMPerS = uiState.waveSpeedMPerS,
+          selectedXM = uiState.selectedXM,
+          isSmallSlopeValid = uiState.isSmallSlopeValid,
+        )
+
+        WaveEnergyDensityCanvasCard(
+          controller = controller,
+          selectedXM = uiState.selectedXM,
+          averageEnergyDensityJPerM = uiState.averageEnergyDensityJPerM,
+        )
+
+        WaveEnergyMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveEnergyControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onModeChange = { controller.applyParameters(mode = it) },
+          onDirectionChange = { controller.applyParameters(direction = it) },
+          onAmplitudeChange = { controller.applyParameters(amplitudeM = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onMuChange = { controller.applyParameters(linearMassDensityKgPerM = it) },
+          onTensionChange = { controller.applyParameters(tensionNewtons = it) },
+          onSelectedXMChange = { controller.setSelectedXM(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveEnergyEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveIntensityContent(
+  controller: WaveIntensityController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w26_wave_intensity_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveIntensitySourceCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveIntensityGraphCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveIntensityDistinctionAndScalingCard(
+          uiState = uiState,
+        )
+
+        WaveIntensityMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveIntensityControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onSpreadingModelChange = { controller.applyParameters(spreadingModel = it) },
+          onTransportModeChange = { controller.applyParameters(transportMode = it) },
+          onPowerChange = { controller.applyParameters(sourcePowerWatts = it) },
+          onDistance1Change = { controller.setDistance1M(it) },
+          onDistance2Change = { controller.setDistance2M(it) },
+          onPlaneAreaChange = { controller.applyParameters(planeAreaM2 = it) },
+          onCylinderLengthChange = { controller.applyParameters(cylinderAxialLengthM = it) },
+          onAttenuationChange = { controller.applyParameters(intensityAttenuationPerM = it) },
+          onDensityChange = { controller.applyParameters(mediumDensityKgPerM3 = it) },
+          onWaveSpeedChange = { controller.applyParameters(waveSpeedMPerS = it) },
+          onAmplitudeUmChange = { controller.applyParameters(amplitudeM = it * 1e-6) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onTimeChange = { controller.applyParameters(observationTimeSeconds = it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveIntensityEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveSuperpositionContent(
+  controller: WaveSuperpositionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w27_wave_superposition_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveSuperpositionMainCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveSuperpositionReadoutCard(
+          uiState = uiState,
+        )
+
+        WaveSuperpositionControlsCard(
+          uiState = uiState,
+          onSubModeChange = { controller.setSubMode(it) },
+          onWavePreset = { controller.applyWavePreset(it) },
+          onPulsePreset = { controller.applyPulsePreset(it) },
+          onUpdateWave = { idx, amp, lambda, freq, phase, dir ->
+            controller.updateWave(idx, amp, lambda, freq, phase, dir)
+          },
+          onToggleThirdWave = { controller.toggleThirdWave() },
+          onUpdatePulse = { idx, sAmp, spd, dir ->
+            controller.updatePulse(idx, sAmp, spd, dir)
+          },
+          onJumpToPulseOverlap = { controller.jumpToPulseOverlap() },
+          onUpdateCoherent = { sep, lambda, relPhase, ox, oy ->
+            controller.updateCoherent(
+              sourceSeparationM = sep ?: uiState.coherent.sourceSeparationM,
+              wavelengthM = lambda ?: uiState.coherent.wavelengthM,
+              relativePhaseRad = relPhase ?: uiState.coherent.relativePhaseRad,
+              observationXM = ox ?: uiState.coherent.observationXM,
+              observationYM = oy ?: uiState.coherent.observationYM,
+            )
+          },
+          onProbeXMChange = { controller.setProbeXM(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveSuperpositionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveReflectionContent(
+  controller: WaveReflectionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w28_wave_reflection_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveReflectionCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveReflectionMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveReflectionControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onBoundaryChange = { controller.applyParameters(boundary = it) },
+          onViewModeChange = { controller.applyParameters(viewMode = it) },
+          onJumpToStage = { controller.jumpToStage(it) },
+          onAmplitudeChange = { controller.applyParameters(incidentAmplitudeM = it) },
+          onWidthChange = { controller.applyParameters(pulseWidthSigmaM = it) },
+          onTensionChange = { controller.applyParameters(tensionNewtons = it) },
+          onDensity1Change = { controller.applyParameters(density1KgPerM = it) },
+          onDensity2Change = { controller.applyParameters(density2KgPerM = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveReflectionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveTransmissionContent(
+  controller: WaveTransmissionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w29_wave_transmission_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveTransmissionCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveTransmissionAmplitudeVsEnergyCard(
+          uiState = uiState,
+        )
+
+        WaveTransmissionMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveTransmissionControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onViewModeChange = { controller.applyParameters(viewMode = it) },
+          onTensionChange = { controller.applyParameters(tensionNewtons = it) },
+          onDensity1Change = { controller.applyParameters(density1KgPerM = it) },
+          onDensity2Change = { controller.applyParameters(density2KgPerM = it) },
+          onAmplitudeChange = { controller.applyParameters(incidentAmplitudeM = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onJunctionChange = { controller.applyParameters(junctionXM = it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveTransmissionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveDiffractionContent(
+  controller: WaveDiffractionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w30_wave_diffraction_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveDiffractionWavefrontCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveDiffractionPatternCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveDiffractionMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveDiffractionControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onGeometryChange = { controller.applyParameters(geometry = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onFeatureWidthChange = { controller.applyParameters(featureWidthM = it) },
+          onSlitSeparationChange = { controller.applyParameters(slitSeparationM = it) },
+          onScreenDistanceChange = { controller.applyParameters(screenDistanceM = it) },
+          onSourceSeparationChange = { controller.applyParameters(sourceAngularSeparationDeg = it) },
+          onHuygensCountChange = { controller.applyParameters(huygensWaveletCount = it) },
+          onToggleComparison = { controller.setShowComparison(it) },
+          onReferenceOptionChange = { controller.setReferenceOption(it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveDiffractionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveRefractionContent(
+  controller: WaveRefractionController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w31_wave_refraction_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveRefractionCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveRefractionInvariantCard(
+          uiState = uiState,
+        )
+
+        WaveRefractionMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveRefractionControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onSpeed1Change = { controller.applyParameters(speed1MPerS = it) },
+          onSpeed2Change = { controller.applyParameters(speed2MPerS = it) },
+          onAngleChange = { controller.applyParameters(incidentAngleDeg = it) },
+          onFrequencyChange = { controller.applyParameters(frequencyHz = it) },
+          onPlaybackSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveRefractionEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WaveInterferenceLabContent(
+  controller: WaveInterferenceLabController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w32_wave_interference_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WaveInterferenceLabWavefrontCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveInterferenceLabPatternCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WaveInterferenceLabMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WaveInterferenceLabControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onSeparationChange = { controller.applyParameters(sourceSeparationM = it) },
+          onPhaseChange = { controller.applyParameters(relativePhaseDeg = it, driftPhaseOverTime = false) },
+          onAmplitude1Change = { controller.applyParameters(amplitude1M = it) },
+          onAmplitude2Change = { controller.applyParameters(amplitude2M = it) },
+          onProbeYChange = { controller.applyParameters(observationYM = it) },
+          onToggleCoherent = { controller.applyParameters(isCoherent = !uiState.isCoherent) },
+          onToggleComparison = { controller.setShowSpacingComparison(!uiState.showSpacingComparison) },
+          onPlaybackSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WaveInterferenceLabEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun ConstructiveInterferenceContent(
+  controller: ConstructiveInterferenceController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w33_constructive_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        ConstructiveAlignmentCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        ConstructiveWavefrontCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        ConstructivePatternAndResponseCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        ConstructiveMeasurementsCard(
+          uiState = uiState,
+        )
+
+        ConstructiveControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onPhaseErrorChange = { controller.applyParameters(phaseErrorDeg = it) },
+          onOrderChange = { controller.applyParameters(targetOrderM = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onSeparationChange = { controller.applyParameters(sourceSeparationM = it) },
+          onDistanceChange = { controller.applyParameters(screenDistanceM = it) },
+          onAmplitude1Change = { controller.applyParameters(amplitude1M = it) },
+          onAmplitude2Change = { controller.applyParameters(amplitude2M = it) },
+          onToggleCoherent = { controller.applyParameters(isCoherent = !uiState.isCoherent) },
+          onToggleComparison = { controller.setShowComparison(!uiState.showComparison) },
+          onPlaybackSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        ConstructiveEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun DestructiveInterferenceContent(
+  controller: DestructiveInterferenceController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w34_destructive_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        DestructiveOppositionCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        DestructiveWavefrontCanvasCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        DestructivePatternAndResponseCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        DestructiveMeasurementsCard(
+          uiState = uiState,
+        )
+
+        DestructiveControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onPhaseDeviationChange = { controller.applyParameters(phaseDeviationDeg = it) },
+          onOrderChange = { controller.applyParameters(targetOrderM = it) },
+          onWavelengthChange = { controller.applyParameters(wavelengthM = it) },
+          onSeparationChange = { controller.applyParameters(sourceSeparationM = it) },
+          onDistanceChange = { controller.applyParameters(screenDistanceM = it) },
+          onAmplitude1Change = { controller.applyParameters(amplitude1M = it) },
+          onAmplitude2Change = { controller.applyParameters(amplitude2M = it) },
+          onToggleCoherent = { controller.applyParameters(isCoherent = !uiState.isCoherent) },
+          onToggleComparison = { controller.setShowEqualComparison(!uiState.showEqualComparison) },
+          onPlaybackSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        DestructiveEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
         )
       }
     }

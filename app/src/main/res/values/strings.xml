@@ -229,4 +229,592 @@
     <string name="layered_td_probe_panel_title">Acoustic Probes</string>
     <string name="cd_layered_td_probe_panel_expand">Expand Acoustic Probes panel</string>
     <string name="cd_layered_td_probe_panel_collapse">Collapse Acoustic Probes panel</string>
+    <string name="osc_mode_pendulum">Simple Pendulum</string>
+    <string name="pendulum_section_visual">Simple Pendulum</string>
+    <string name="pendulum_section_phase">Phase-Space Portrait</string>
+    <string name="pendulum_section_period">Period Comparison (SHM vs Nonlinear)</string>
+    <string name="pendulum_section_measurements">Measurements</string>
+    <string name="pendulum_section_parameters">Parameters</string>
+    <string name="pendulum_section_equations">Equations &amp; Assumptions</string>
+    <string name="pendulum_period_status_limit">SMALL-ANGLE LIMIT</string>
+    <string name="pendulum_period_status_quad">NUMERICAL QUADRATURE</string>
+    <string name="pendulum_period_status_rotation">OVER-THE-TOP ENERGY</string>
+    <string name="pendulum_period_status_unavailable">UNAVAILABLE</string>
+    <string name="pendulum_metric_t0">SMALL-ANGLE T₀</string>
+    <string name="pendulum_metric_t_nonlinear">NONLINEAR T(θ₀)</string>
+    <string name="pendulum_metric_ratio">RATIO T / T₀</string>
+    <string name="pendulum_metric_diff">DIFFERENCE</string>
+    <string name="pendulum_period_quadrature_note">T(θ₀) is evaluated numerically with adaptive Simpson quadrature of the complete elliptic integral K(k); it is a numerical approximation, not an elementary closed form.</string>
+    <string name="pendulum_metric_time">TIME (t)</string>
+    <string name="pendulum_metric_theta">ANGLE (θ, rad)</string>
+    <string name="pendulum_metric_omega">ANG. VEL (ω)</string>
+    <string name="pendulum_metric_tension">ROD TENSION (T)</string>
+    <string name="pendulum_metric_compression">COMPRESSION (T)</string>
+    <string name="pendulum_param_length">Rod length (L)</string>
+    <string name="pendulum_param_gravity">Gravity (g)</string>
+    <string name="pendulum_param_mass">Bob mass (m)</string>
+    <string name="pendulum_param_angle">Initial angle (θ₀)</string>
+    <string name="pendulum_preset_earth">Earth</string>
+    <string name="pendulum_preset_moon">Moon</string>
+    <string name="pendulum_preset_jupiter">Jupiter</string>
+    <string name="pendulum_mass_independence_note">Trajectory and period are independent of mass m; kinetic energy, potential energy, and rod tension scale linearly with m.</string>
+    <string name="pendulum_toggle_shm_ghost">SHM Ghost Bob</string>
+    <string name="pendulum_toggle_phase_trail">Phase-Space Trail</string>
+    <string name="pendulum_legend_nonlinear">Nonlinear</string>
+    <string name="pendulum_legend_shm_ghost">SHM ghost</string>
+    <string name="pendulum_legend_initial_angle">θ₀ ref</string>
+    <string name="pendulum_legend_compression">Compression</string>
+    <string name="pendulum_eq_nonlinear_label">Nonlinear equation of motion</string>
+    <string name="pendulum_eq_shm_label">Small-angle SHM approximation</string>
+    <string name="pendulum_eq_period_label">Large-angle period (complete elliptic integral K(k))</string>
+    <string name="pendulum_eq_energy_label">Mechanical energy (zero PE at θ = 0)</string>
+    <string name="pendulum_eq_tension_label">Rigid-rod tension</string>
+    <string name="pendulum_assumptions_body">Assumptions: ideal point-mass bob, rigid massless rod, frictionless pivot, uniform gravity, zero air drag, and initial angle |θ₀| &lt; 180°. Because the rod is rigid, T_rod may become negative (compression) near inverted angles—unlike a flexible string, which goes slack. Simulation uses substepped Velocity Verlet integration; nonlinear period uses numerical quadrature.</string>
+    <string name="cd_pendulum_canvas">Interactive simple pendulum visualization with rigid rod, equilibrium line, initial-angle arc, and optional small-angle SHM ghost bob</string>
+    <string name="cd_pendulum_phase_graph">Phase-space portrait plotting angular velocity versus angle</string>
+    <string name="cd_pendulum_equations_expand">Expand Equations and Assumptions panel</string>
+    <string name="cd_pendulum_equations_collapse">Collapse Equations and Assumptions panel</string>
+    <string name="osc_mode_physical_pendulum">Physical Pendulum</string>
+    <string name="physical_section_visual">Physical Pendulum (Rigid Body)</string>
+    <string name="physical_presets_title">Mass-Distribution Examples</string>
+    <string name="physical_preset_rod">Uniform Rod</string>
+    <string name="physical_preset_disk">Solid Disk</string>
+    <string name="physical_preset_ring">Thin Ring</string>
+    <string name="physical_preset_point">Point Mass</string>
+    <string name="physical_param_mass">Body mass (m)</string>
+    <string name="physical_param_com_distance">COM distance (d)</string>
+    <string name="physical_param_inertia">Inertia about pivot (I)</string>
+    <string name="physical_parallel_axis_note">Parallel-axis constraint: I = I_cm + m·d² ≥ %1$.3f kg·m² (minimum is the point-mass limit).</string>
+    <string name="physical_metric_torque">TORQUE (τ)</string>
+    <string name="physical_metric_ang_momentum">ANG. MOM (L)</string>
+    <string name="physical_metric_leq">EQUIV. LENGTH L_eq</string>
+    <string name="physical_legend_com">COM (d)</string>
+    <string name="physical_legend_leq">L_eq</string>
+    <string name="physical_legend_gravity">g</string>
+    <string name="physical_legend_shm">SHM ghost</string>
+    <string name="physical_eq_eom_label">Nonlinear rigid-body equation of motion</string>
+    <string name="physical_eq_shm_label">Small-angle SHM frequency and period</string>
+    <string name="physical_eq_leq_label">Equivalent simple-pendulum length &amp; parallel-axis theorem</string>
+    <string name="physical_eq_period_label">Large-angle period (numerical elliptic integral K(k))</string>
+    <string name="physical_eq_dynamics_label">Torque, angular momentum, and mechanical energy</string>
+    <string name="physical_assumptions_body">Assumptions: rigid body of fixed mass distribution, frictionless pivot, uniform gravity, zero air resistance, and |θ₀| &lt; 180°. The body oscillates identically to a simple pendulum of length L_eq = I / (m·d); the hollow ring marker shows this center of oscillation. Uniform rod (end pivot): L_eq = 2L/3. Solid disk (rim): L_eq = 3R/2. Thin ring (rim): L_eq = 2R. Nonlinear period uses adaptive Simpson quadrature of K(k), not an elementary closed form.</string>
+    <string name="cd_physical_pendulum_canvas">Interactive physical pendulum rigid-body visualization showing pivot, body shape, center of mass, equivalent length marker, gravity vector, and optional small-angle SHM comparison</string>
+    <string name="cd_physical_pendulum_phase_graph">Phase-space portrait plotting angular velocity versus angle for the physical pendulum</string>
+    <string name="cd_physical_equations_expand">Expand Physical Pendulum Equations and Assumptions panel</string>
+    <string name="cd_physical_equations_collapse">Collapse Physical Pendulum Equations and Assumptions panel</string>
+    <string name="osc_mode_torsional_pendulum">Torsional Pendulum</string>
+    <string name="torsional_section_visual">Torsional Pendulum (Wire &amp; Top View)</string>
+    <string name="torsional_section_plots">Angle θ(t) &amp; Angular Velocity ω(t)</string>
+    <string name="torsional_section_equations">Equations, Assumptions &amp; Applications</string>
+    <string name="torsional_linear_badge">LINEAR FOR ALL θ</string>
+    <string name="torsional_presets_title">Rigid-Body Geometry Examples</string>
+    <string name="torsional_preset_disk">Solid Disk</string>
+    <string name="torsional_preset_ring">Thin Ring</string>
+    <string name="torsional_preset_rod">Uniform Rod</string>
+    <string name="torsional_preset_custom">Custom Body</string>
+    <string name="torsional_param_inertia">Moment of inertia (I)</string>
+    <string name="torsional_param_kappa">Torsional constant (κ)</string>
+    <string name="torsional_param_angle">Initial angle (θ₀)</string>
+    <string name="torsional_param_omega0">Initial angular velocity (ω₀)</string>
+    <string name="torsional_toggle_trail">Rotation Trail</string>
+    <string name="torsional_toggle_plots">θ(t) &amp; ω(t) Plots</string>
+    <string name="torsional_legend_body">Rotor</string>
+    <string name="torsional_legend_pointer">Orientation</string>
+    <string name="torsional_legend_twist">Twist θ</string>
+    <string name="torsional_eq_eom_label">Linear rotational equation of motion</string>
+    <string name="torsional_eq_freq_label">Amplitude-independent frequency &amp; period</string>
+    <string name="torsional_eq_energy_label">Rotational kinetic &amp; torsional potential energy</string>
+    <string name="torsional_eq_extrema_label">Peak displacement &amp; angular velocity from energy</string>
+    <string name="torsional_eq_torque_label">Restoring torque &amp; angular momentum</string>
+    <string name="torsional_assumptions_body">Assumptions: massless linear elastic wire obeying τ = −κθ, rigid body suspended through its axis, zero damping, and deformations within the wire\'s elastic limit. Unlike gravitational pendulums, there is NO sin(θ) term—the ideal torsional pendulum is strictly linear and isochronous (period independent of amplitude) for all θ. Applications: Cavendish torsion balance, mechanical watch balance wheels, analog galvanometers, and shear-modulus measurements.</string>
+    <string name="cd_torsional_canvas">Interactive torsional pendulum visualization showing fixed overhead support, twisting torsion wire, top-down rotating rigid body, equilibrium axis, twist arc, and optional rotation trail</string>
+    <string name="cd_torsional_time_plot">Live dual-trace graph of torsional angular displacement theta and angular velocity omega versus time</string>
+    <string name="cd_torsional_equations_expand">Expand Torsional Pendulum Equations and Applications panel</string>
+    <string name="cd_torsional_equations_collapse">Collapse Torsional Pendulum Equations and Applications panel</string>
+    <string name="osc_mode_coupled_w16">Coupled Lab</string>
+    <string name="w16_section_visual">Coupled Two-Mass System (k₁–m₁–k₂–m₂–k₃)</string>
+    <string name="w16_legend_mode1">Mode 1</string>
+    <string name="w16_legend_mode2">Mode 2</string>
+    <string name="w16_section_modes">Normal Modes &amp; Decomposition</string>
+    <string name="w16_relative_phase_single_mode">Single pure mode active (Δφ undefined)</string>
+    <string name="w16_mode_in_phase">In-phase</string>
+    <string name="w16_mode_out_of_phase">Out-of-phase</string>
+    <string name="w16_mode_independent">Uncoupled</string>
+    <string name="w16_preset_equal">Equal Masses</string>
+    <string name="w16_preset_asymmetric">Asymmetric</string>
+    <string name="w16_preset_mode1">Pure Mode 1</string>
+    <string name="w16_preset_mode2">Pure Mode 2</string>
+    <string name="w16_toggle_mode_overlay">Mode Overlay</string>
+    <string name="w16_section_equations">Equations &amp; Assumptions</string>
+    <string name="w16_eq_eom_label">Coupled equations of motion</string>
+    <string name="w16_eq_eigen_label">Generalized normal-mode eigenproblem</string>
+    <string name="w16_eq_equal_label">Equal-mass symmetric &amp; antisymmetric modes</string>
+    <string name="w16_eq_super_label">General superposition solution</string>
+    <string name="w16_assumptions_body">Assumptions: frictionless horizontal motion, rigid walls, ideal massless linear springs (k₁, k₂, k₃) obeying Hooke\'s law, and point masses (m₁, m₂). Normal coordinates (q₁, q₂) decouple the system into independent harmonic oscillators whose frequencies satisfy det(K − ω²M) = 0. When m₁ = m₂ = m and k₁ = k₃ = k, Mode 1 oscillates in phase (ω₁ = √(k/m)) with k₂ unstretched, and Mode 2 oscillates out of phase (ω₂ = √((k + 2k₂)/m)). Exciting one mass creates beats that periodically transfer energy across k₂.</string>
+    <string name="cd_w16_apparatus_canvas">Interactive coupled two-mass three-spring apparatus showing walls, springs k1 k2 k3, masses m1 m2, equilibrium markers, and optional live normal mode overlay</string>
+    <string name="cd_w16_displacement_graph">Live dual-trace displacement graph of coupled masses x1 and x2 versus time</string>
+    <string name="cd_w16_equations_expand">Expand Coupled Oscillators Equations and Assumptions panel</string>
+    <string name="cd_w16_equations_collapse">Collapse Coupled Oscillators Equations and Assumptions panel</string>
+    <string name="osc_mode_coupled_pendulums">Coupled Pendulums</string>
+    <string name="w17_section_visual">Coupled Pendulums (Small-Angle Model)</string>
+    <string name="w17_legend_mode1">Mode 1</string>
+    <string name="w17_legend_mode2">Mode 2</string>
+    <string name="w17_section_graph">Angles θ₁(t) &amp; θ₂(t)</string>
+    <string name="w17_section_modes">Normal Modes (Small-Angle)</string>
+    <string name="w17_status_degenerate_uncoupled">Uncoupled · Degenerate</string>
+    <string name="w17_status_uncoupled">Uncoupled (k = 0)</string>
+    <string name="w17_relative_phase_degenerate">Degenerate eigenfrequencies (ω₁ = ω₂; relative phase arbitrary)</string>
+    <string name="w17_relative_phase_single_mode">Single pure mode active (Δα undefined)</string>
+    <string name="w17_mode_degenerate">Degenerate</string>
+    <string name="w17_mode_independent">Uncoupled</string>
+    <string name="w17_mode_in_phase">In-phase</string>
+    <string name="w17_mode_out_of_phase">Out-of-phase</string>
+    <string name="w17_small_angle_warning">Beyond small-angle range (|θ| &gt; 15°): linearized equations xᵢ ≈ Lᵢθᵢ omit sin(θ) nonlinearity.</string>
+    <string name="w17_toggle_mode_overlay">Mode Overlay</string>
+    <string name="w17_preset_symmetric">Symmetric</string>
+    <string name="w17_preset_asymmetric">Asymmetric</string>
+    <string name="w17_preset_in_phase">In-Phase Mode</string>
+    <string name="w17_preset_out_of_phase">Out-of-Phase Mode</string>
+    <string name="w17_section_equations">Equations &amp; Small-Angle Assumptions</string>
+    <string name="w17_eq_eom_label">Linearized coupled pendulum equations</string>
+    <string name="w17_eq_matrices_label">Mass matrix, stiffness matrix &amp; eigenproblem</string>
+    <string name="w17_eq_symmetric_label">Symmetric pendulums (m₁ = m₂ = m, L₁ = L₂ = L)</string>
+    <string name="w17_eq_energy_label">Small-angle kinetic &amp; potential energies</string>
+    <string name="w17_assumptions_body">Setup: two point-mass pendulums (m₁, L₁) and (m₂, L₂) hang from frictionless pivots under uniform gravity g, connected between their bobs by a horizontal linear spring k. Angles θ₁, θ₂ are measured from the downward vertical (positive rightward/counterclockwise). Assumptions: massless rigid rods, no damping, and small angles (sin θ ≈ θ, horizontal deflection xᵢ ≈ Lᵢθᵢ). This module intentionally teaches the linearized small-angle analytical model—not an exact large-angle nonlinear solution. When m₁ = m₂ and L₁ = L₂, Mode 1 swings in phase at ω₁ = √(g/L) without stretching k; Mode 2 swings out of phase at ω₂ = √(g/L + 2k/m). Displacing one bob creates beats that periodically transfer energy through the spring.</string>
+    <string name="cd_w17_apparatus_canvas">Interactive coupled pendulums canvas showing overhead beam, two pivots, rods of lengths L1 and L2, bobs m1 and m2, horizontal coupling spring k, vertical equilibrium guides, and optional normal-mode ghost overlays</string>
+    <string name="cd_w17_angle_graph">Live dual-trace graph of coupled pendulum angles theta 1 and theta 2 versus time</string>
+    <string name="cd_w17_equations_expand">Expand Coupled Pendulums Equations and Small-Angle Assumptions panel</string>
+    <string name="cd_w17_equations_collapse">Collapse Coupled Pendulums Equations and Small-Angle Assumptions panel</string>
+    <string name="osc_mode_superposition">Superposition</string>
+    <string name="w18_section_visual">Perpendicular SHM &amp; Lissajous</string>
+    <string name="w18_legend_resultant">Resultant</string>
+    <string name="w18_legend_trace">Trace</string>
+    <string name="w18_section_components">Component Motions &amp; Resultant r(t)</string>
+    <string name="w18_shape_point">Point</string>
+    <string name="w18_shape_axis_x">1D x-axis</string>
+    <string name="w18_shape_axis_y">1D y-axis</string>
+    <string name="w18_shape_line">Line</string>
+    <string name="w18_shape_circle">Circle</string>
+    <string name="w18_shape_ellipse">Ellipse</string>
+    <string name="w18_shape_fig8">Figure-8</string>
+    <string name="w18_shape_lissajous">Lissajous</string>
+    <string name="w18_shape_open">Open Path</string>
+    <string name="w18_period_open">Non-closing</string>
+    <string name="w18_period_static">Static</string>
+    <string name="w18_label_periodicity">Period T</string>
+    <string name="w18_phase_in_phase">Equal frequencies in phase (Δφ = 0°): straight line with positive slope.</string>
+    <string name="w18_phase_opposite">Equal frequencies in opposite phase (Δφ = ±180°): straight line with negative slope.</string>
+    <string name="w18_phase_quadrature">Quadrature (Δφ = ±90°): circle if Aₓ = Aᵧ, axis-aligned ellipse otherwise.</string>
+    <string name="w18_phase_general">Equal frequencies with general phase shift: tilted elliptical trajectory.</string>
+    <string name="w18_period_note_closed">Rational frequency ratio ωₓ/ωᵧ: trajectory repeats periodically and closes cleanly.</string>
+    <string name="w18_period_note_open">Irrational/high-order ratio: quasiperiodic path never closes and fills the amplitude box.</string>
+    <string name="w18_toggle_trace">Trace</string>
+    <string name="w18_toggle_components">Components</string>
+    <string name="w18_preset_line">Line</string>
+    <string name="w18_preset_circle">Circle</string>
+    <string name="w18_preset_ellipse">Ellipse</string>
+    <string name="w18_preset_fig8">Figure-8</string>
+    <string name="w18_preset_1_2">1:2 Lissajous</string>
+    <string name="w18_preset_2_3">2:3 Lissajous</string>
+    <string name="w18_section_equations">Equations &amp; Concepts</string>
+    <string name="w18_eq_components_label">Mutually perpendicular SHM components</string>
+    <string name="w18_eq_equal_label">Equal frequencies (ωₓ = ωᵧ)</string>
+    <string name="w18_eq_lissajous_label">Frequency ratio &amp; periodicity</string>
+    <string name="w18_concepts_body">1) Collinear superposition adds SHMs along the same line (creating amplitude modulation/beats when ω₁ ≈ ω₂). 2) Perpendicular superposition combines independent orthogonal motions x(t) and y(t) into 2D trajectories—lines, circles, ellipses, and Lissajous figures—without requiring physical coupling between axes (unlike coupled oscillators). 3) Rational ωₓ/ωᵧ yields closed periodic figures; irrational ratios yield dense, non-closing curves. Practical examples: oscilloscope phase/frequency comparison, circular/elliptical polarization of light, and dual-axis laser galvanometer scanning.</string>
+    <string name="cd_w18_trajectory_canvas">Interactive 2D x-y Lissajous trajectory canvas showing bounding amplitude box, analytical curve, optional live particle trace, and optional x(t) and y(t) projection guides</string>
+    <string name="cd_w18_component_graphs">Stacked time-series graphs showing x(t), y(t), and combined displacement magnitude r(t)</string>
+    <string name="cd_w18_equations_expand">Expand Superposition of Oscillations Equations and Concepts panel</string>
+    <string name="cd_w18_equations_collapse">Collapse Superposition of Oscillations Equations and Concepts panel</string>
+    <string name="osc_mode_beats">Beats</string>
+    <string name="w19_section_resultant">Resultant Waveform &amp; Envelope</string>
+    <string name="w19_badge_no_beats">No Beats (f₁ = f₂)</string>
+    <string name="w19_legend_signed">Signed 2A cos</string>
+    <string name="w19_section_components">Component Waves x₁(t) &amp; x₂(t)</string>
+    <string name="w19_state_no_beats">Steady Amplitude</string>
+    <string name="w19_state_zero">Zero Signal</string>
+    <string name="w19_state_single">Single Tone</string>
+    <string name="w19_state_constructive">Constructive</string>
+    <string name="w19_state_destructive">Destructive</string>
+    <string name="w19_state_intermediate">Intermediate</string>
+    <string name="w19_compare_equal">Equal amplitudes (A₁ = A₂): exact factorization x(t) = 2A cos((Δωt+Δφ)/2) cos(ω_avg t+φ_avg) applies. Loudness maxima repeat at f_beat = |f₁ − f₂|.</string>
+    <string name="w19_compare_unequal">Unequal amplitudes (A₁ ≠ A₂): simple 2A cos factorization does NOT apply unchanged. Use general envelope A_env(t) = √(A₁²+A₂²+2A₁A₂ cos(Δωt+Δφ)).</string>
+    <string name="w19_toggle_env">Envelope</string>
+    <string name="w19_toggle_signed">Signed cos</string>
+    <string name="w19_preset_slow">Slow Beats</string>
+    <string name="w19_preset_fast">Fast Beats</string>
+    <string name="w19_preset_unequal">Unequal Amp</string>
+    <string name="w19_preset_identical">Same Freq</string>
+    <string name="w19_preset_near">Near Freq</string>
+    <string name="w19_preset_destructive">Destructive φ</string>
+    <string name="w19_section_equations">Equations, Derivation &amp; Applications</string>
+    <string name="w19_eq_equal_label">Equal-amplitude carrier-envelope factorization</string>
+    <string name="w19_eq_general_label">General amplitude envelope (any A₁, A₂)</string>
+    <string name="w19_eq_depth_label">Modulation depth &amp; beat period</string>
+    <string name="w19_applications_body">Derivation (equal A): cos α + cos β = 2 cos((α−β)/2) cos((α+β)/2). Because the absolute amplitude |2A cos((Δωt+Δφ)/2)| peaks twice per signed cosine cycle, loudness maxima occur at f_beat = |f₁ − f₂| rather than |Δω|/2 rad/s. Modulation depth m reaches 100% only when A₁ = A₂; unequal amplitudes prevent complete cancellation. Applications: acoustic instrument tuning (slowing beats to zero), ultrasonic Doppler beat detection, and heterodyne radio receivers.</string>
+    <string name="cd_w19_resultant_canvas">Interactive beats waveform canvas showing resultant displacement x(t), upper and lower amplitude envelopes, optional signed cosine modulation factor, beat-period markers, and moving time cursor</string>
+    <string name="cd_w19_components_canvas">Stacked component waveform canvas showing x1(t) and x2(t) aligned to the same moving time cursor</string>
+    <string name="cd_w19_equations_expand">Expand Beats Equations, Derivation and Applications panel</string>
+    <string name="cd_w19_equations_collapse">Collapse Beats Equations, Derivation and Applications panel</string>
+    <string name="osc_mode_lissajous">Lissajous Figures</string>
+    <string name="w20_legend_curve">Curve</string>
+    <string name="w20_legend_trace">Trace</string>
+    <string name="w20_legend_lobes">Lobes</string>
+    <string name="w20_legend_crossings">Crossings</string>
+    <string name="w20_section_components">Component Signals x(t) &amp; y(t)</string>
+    <string name="w20_section_measurements">Geometry Measurements</string>
+    <string name="w20_symmetry_none">None detected</string>
+    <string name="w20_section_controls">Ratio &amp; Phase Lab</string>
+    <string name="w20_toggle_trace">Trace</string>
+    <string name="w20_toggle_guides">Guides</string>
+    <string name="w20_label_speed">Speed</string>
+    <string name="w20_preset_circle">Circle</string>
+    <string name="w20_preset_ellipse">Ellipse</string>
+    <string name="w20_preset_line">Line</string>
+    <string name="w20_preset_fig8">Fig-8</string>
+    <string name="w20_preset_1_2_retrace">1:2 Arc</string>
+    <string name="w20_preset_2_3">2:3</string>
+    <string name="w20_preset_3_4">3:4 δ=45°</string>
+    <string name="w20_preset_3_5">3:5 δ=30°</string>
+    <string name="w20_section_equations">Closure, Symmetry &amp; Applications</string>
+    <string name="w20_eq_param_label">Integer-ratio parametric form</string>
+    <string name="w20_eq_retrace_label">Open-arc retracing condition</string>
+    <string name="w20_concepts_body">Rational ratios a/b = p/q close cleanly in T = 2π/gcd(a,b) because both sine components complete integer cycle counts simultaneously; irrational ratios never close and densely fill [−A, A] × [−B, B]. For 1:1, phase δ sweeps from a straight line (0°, 180°) through tilted ellipses to a circle (90°, when A = B). Scaling A or B changes aspect ratio and bounds without changing crossings or topology. For general coprime p:q, lobes and crossings are measured directly from the closed curve here rather than assuming a single unverified formula. Applications: oscilloscope X-Y frequency/phase calibration, audio stereo phase meters, and precision laser scanning.</string>
+    <string name="cd_w20_figure_canvas">Interactive Lissajous figure canvas displaying closed x-y curve, symmetry guides, marked lobes, detected crossings, optional rolling trace, and moving particle</string>
+    <string name="cd_w20_components_canvas">Compact synchronized component waveform graph showing x(t) and y(t)</string>
+    <string name="cd_w20_equations_expand">Expand Lissajous Figures Closure, Symmetry and Applications panel</string>
+    <string name="cd_w20_equations_collapse">Collapse Lissajous Figures Closure, Symmetry and Applications panel</string>
+
+    <!-- W21: Wave Motion and Wave Propagation -->
+    <string name="osc_mode_wave_propagation">Wave Motion</string>
+    <string name="w21_section_spatial">Spatial Wave Profile y(x, t)</string>
+    <string name="w21_legend_wave">y(x, t)</string>
+    <string name="w21_legend_crest">Crest (v)</string>
+    <string name="w21_medium_note">Medium particles oscillate vertically in SHM while the wave profile and energy travel horizontally.</string>
+    <string name="w21_section_temporal">Particle History y(x₁, t) &amp; y(x₂, t)</string>
+    <string name="w21_toggle_phase_pair">Phase Pair</string>
+    <string name="w21_preset_long_lambda">Long λ</string>
+    <string name="w21_preset_short_lambda">Short λ</string>
+    <string name="w21_preset_low_freq">Low f</string>
+    <string name="w21_preset_high_freq">High f</string>
+    <string name="w21_preset_right">+x Right</string>
+    <string name="w21_preset_left">−x Left</string>
+    <string name="w21_section_equations">Equations &amp; Wave Concepts</string>
+    <string name="w21_eq_wave_label">Traveling-wave equations (+x and −x)</string>
+    <string name="w21_eq_speed_label">Wave speed vs. max transverse particle speed</string>
+    <string name="w21_eq_phase_label">Wave number, angular frequency, and phase difference</string>
+    <string name="w21_concepts_body">A traveling wave transports shape and energy through a medium without net transport of matter: each particle executes simple harmonic motion perpendicular to propagation with velocity v_y = ∂y/∂t and maximum speed Aω, while a point of constant phase (such as a crest) advances at speed v = fλ = ω/k. Replacing (kx − ωt) with (kx + ωt) reverses propagation from +x to −x. Two particles separated by Δx = λ oscillate in phase (Δφ = 2π), whereas separation λ/2 puts them strictly out of phase (Δφ = π). Wavelength λ measures spatial periodicity at fixed time, while period T = 1/f measures temporal periodicity at fixed position.</string>
+    <string name="cd_w21_spatial_canvas">Interactive spatial traveling-wave canvas showing the 1D wave profile, equilibrium line, vertically oscillating medium particles, tracked crest arrow, selected particle x₁, and optional comparison particle x₂</string>
+    <string name="cd_w21_temporal_canvas">Synchronized temporal waveform graph showing vertical displacement y(t) for particle x₁ and optional comparison particle x₂ with moving time cursor</string>
+    <string name="cd_w21_equations_expand">Expand Wave Motion equations and concepts panel</string>
+    <string name="cd_w21_equations_collapse">Collapse Wave Motion equations and concepts panel</string>
+
+    <!-- W22: Types of Waves -->
+    <string name="osc_mode_wave_types">Wave Types</string>
+    <string name="w22_type_transverse">Transverse</string>
+    <string name="w22_type_longitudinal">Longitudinal</string>
+    <string name="w22_type_mixed">Mixed</string>
+    <string name="w22_title_transverse">Transverse Wave (⊥ to propagation)</string>
+    <string name="w22_title_longitudinal">Longitudinal Wave (∥ to propagation)</string>
+    <string name="w22_title_mixed">Mixed Two-Component Wave (∥ + ⊥)</string>
+    <string name="w22_legend_prop">Propagation (v)</string>
+    <string name="w22_legend_particle">Particle x₁</string>
+    <string name="w22_legend_perp">Transverse (η)</string>
+    <string name="w22_legend_comp">Compression</string>
+    <string name="w22_legend_rare">Rarefaction</string>
+    <string name="w22_note_transverse">Displacements are perpendicular (90°) to wave travel.</string>
+    <string name="w22_note_longitudinal">Particles oscillate parallel to travel; lower curve shows Δρ/ρ₀.</string>
+    <string name="w22_note_mixed">Example model (e.g., water surface waves), not universal.</string>
+    <string name="w22_small_amp_warning">Note: k·Aₓ ≥ 1 exceeds the small-amplitude linear model (particles may cross).</string>
+    <string name="w22_section_orbit">Particle Trajectory (ξ vs η)</string>
+    <string name="w22_preset_transverse">String (⊥)</string>
+    <string name="w22_preset_longitudinal">Sound (∥)</string>
+    <string name="w22_preset_mixed_circular">Circle +90°</string>
+    <string name="w22_preset_mixed_elliptical">Ellipse 0.6</string>
+    <string name="w22_preset_mixed_linear">Linear 0°</string>
+    <string name="w22_preset_mixed_retrograde">Circle −90°</string>
+    <string name="w22_section_equations">Compare Wave Types &amp; Equations</string>
+    <string name="w22_eq_transverse_label">Transverse (perpendicular particle motion)</string>
+    <string name="w22_eq_longitudinal_label">Longitudinal (parallel motion &amp; density variation)</string>
+    <string name="w22_eq_mixed_label">Mixed / elliptical particle motion (phase-dependent)</string>
+    <string name="w22_concepts_body">Waves are classified by the orientation of medium-particle displacement relative to wave propagation. In transverse waves (e.g., vibrations on a taut string or electromagnetic fields), displacement η is perpendicular to v. In longitudinal waves (e.g., sound in air), displacement ξ is parallel to v, creating alternating compressions (Δρ/ρ₀ &gt; 0, spacing reduced) and rarefactions (Δρ/ρ₀ &lt; 0, spacing increased). Mixed motion combines parallel and perpendicular components — seen in specific coupled media such as surface water waves or Rayleigh waves, rather than every medium. Adjusting the phase difference δ shifts a particle\'s path between straight diagonal lines (0°, 180°), ellipses, and circles (±90° with Aₓ = Aᵧ).</string>
+    <string name="cd_w22_medium_canvas">Interactive comparative wave canvas showing transverse string displacement, longitudinal compression and rarefaction with density curve, or mixed two-component wave motion with highlighted particle vectors</string>
+    <string name="cd_w22_orbit_canvas">Closed particle trajectory plot showing longitudinal displacement ξ versus transverse displacement η at selected position x₁</string>
+    <string name="cd_w22_equations_expand">Expand Wave Types comparison and equations panel</string>
+    <string name="cd_w22_equations_collapse">Collapse Wave Types comparison and equations panel</string>
+
+    <!-- W23: The Wave Equation -->
+    <string name="osc_mode_wave_equation">Wave Equation</string>
+    <string name="w23_section_profile">1D Wave Equation: u(x, t)</string>
+    <string name="w23_legend_numerical">Numerical FD</string>
+    <string name="w23_legend_analytical">Exact u(x,t)</string>
+    <string name="w23_legend_initial">Initial u(x,0)</string>
+    <string name="w23_bc_note_fixed">Fixed ends: u(0, t) = u(L, t) = 0</string>
+    <string name="w23_bc_note_periodic">Periodic wrap: u(x + L, t) = u(x, t)</string>
+    <string name="w23_section_error">Numerical Error (u_num − u_exact)</string>
+    <string name="w23_error_unavailable">No exact ref for this BC</string>
+    <string name="w23_error_exact_note">At r = 1.00, 1D CTCS eliminates phase dispersion (exact to machine precision for standing waves started from rest).</string>
+    <string name="w23_error_dispersion_note">Small discrepancies reflect finite-difference phase dispersion and truncation error O(Δx², Δt²).</string>
+    <string name="w23_error_mismatch_note">Analytical overlay is disabled because the selected traveling sine wave does not satisfy fixed-end boundary conditions u(0,t)=u(L,t)=0 without reflection.</string>
+    <string name="w23_preset_gaussian">Gaussian Pulse</string>
+    <string name="w23_preset_sine">Traveling Sine</string>
+    <string name="w23_preset_standing">Standing Wave</string>
+    <string name="w23_preset_fixed_end">Fixed-End String</string>
+    <string name="w23_preset_periodic">Periodic F+G</string>
+    <string name="w23_bc_fixed">Fixed (u = 0)</string>
+    <string name="w23_bc_periodic">Periodic</string>
+    <string name="w23_toggle_exact">Exact</string>
+    <string name="w23_toggle_grid">Grid Nodes</string>
+    <string name="w23_toggle_initial">Initial</string>
+    <string name="w23_section_equations">Wave PDE, Discretization &amp; CFL Stability</string>
+    <string name="w23_eq_pde_label">Classical 1D wave PDE &amp; d\'Alembert solution</string>
+    <string name="w23_eq_fd_label">Explicit CTCS finite-difference stencil &amp; CFL limit</string>
+    <string name="w23_concepts_body">The classical wave equation relates local acceleration (∂²u/∂t²) to spatial curvature (∂²u/∂x²) through wave speed c. Conceptually, a curved segment experiences a restoring force proportional to its curvature, driving displacement back toward equilibrium and launching disturbances at speed c in both directions: u(x,t) = F(x−ct) + G(x+ct). Computers solve this continuous PDE approximately on a discrete grid of spacing Δx and time step Δt using central finite differences. The Courant–Friedrichs–Lewy (CFL) condition r = c·Δt/Δx ≤ 1 ensures numerical information travels at least as fast as the physical wave; if r &gt; 1, errors amplify exponentially, so this solver explicitly rejects unstable steps. Fixed boundaries (u=0) invert and reflect waves; periodic boundaries wrap disturbances seamlessly across the domain. Because the discrete stencil approximates derivatives to second order, r &lt; 1 introduces slight numerical dispersion that shrinks as the grid is refined, while r = 1 recovers exact nodal values in uniform 1D.</string>
+    <string name="cd_w23_main_canvas">Interactive 1D wave equation canvas showing numerical finite-difference wave profile, grid points, optional analytical overlay, initial profile, and boundary condition anchors</string>
+    <string name="cd_w23_error_canvas">Numerical minus analytical error curve across the spatial domain</string>
+    <string name="cd_w23_equations_expand">Expand Wave Equation PDE, finite-difference, and CFL stability panel</string>
+    <string name="cd_w23_equations_collapse">Collapse Wave Equation PDE, finite-difference, and CFL stability panel</string>
+
+    <!-- W24: Wave Displacement and Phase -->
+    <string name="osc_mode_wave_phase">Phase Lab</string>
+    <string name="w24_section_spatial">Wave Displacement &amp; Two-Wave Phase</string>
+    <string name="w24_section_circle">Phase Circle (Phasor Projection)</string>
+    <string name="w24_circle_hint">y = A sin(θ) · vertical projection</string>
+    <string name="w24_toggle_two_wave">2-Wave Sum</string>
+    <string name="w24_preset_in_phase">In Phase</string>
+    <string name="w24_preset_opposite">Opposite</string>
+    <string name="w24_preset_quadrature">Quadrature</string>
+    <string name="w24_preset_intermediate">120° Mix</string>
+    <string name="w24_preset_left">−x Left</string>
+    <string name="w24_preset_half_lambda">Δx = λ/2</string>
+    <string name="w24_section_equations">Equations, Phase Relations &amp; Worked Example</string>
+    <string name="w24_eq_disp_label">Displacement and traveling-wave phase</string>
+    <string name="w24_eq_diff_label">Spatial vs. temporal phase difference</string>
+    <string name="w24_eq_sum_label">Resultant amplitude of two same-frequency waves</string>
+    <string name="w24_concepts_body">Phase θ = kx ∓ ωt + φ₀ identifies a particle\'s position in its oscillation cycle; phases differing by integer multiples of 2π (360°) produce identical displacement and velocity. Spatial phase difference compares two locations at the same instant (Δφₓ = k·Δx = 2π·Δx/λ), whereas temporal phase difference compares two instants at the same location (Δφₜ = ∓ω·Δt = ∓2π·Δt/T). Worked example: for λ = 4.0 m and f = 0.50 Hz (T = 2.0 s, v = 2.0 m/s), points x₁ = 1.0 m and x₂ = 3.0 m have path difference Δx = 2.0 m = λ/2, giving Δφₓ = π (opposite phase). Meanwhile, over Δt = 0.50 s = T/4 at fixed x, a +x wave shifts phase by Δφₜ = −π/2 (quadrature). Superposing two equal-amplitude waves gives 2A in phase (Δφ = 0), √2 A in quadrature (90°), and complete cancellation at opposite phase (180°).</string>
+    <string name="cd_w24_spatial_canvas">Interactive spatial wave canvas showing Wave 1, optional Wave 2 and resultant sum, phase marker beads at x₁ and x₂, path-difference bracket Δx, and propagation arrow</string>
+    <string name="cd_w24_phase_circle">Interactive phase circle showing rotating phasors for Wave 1 at x₁, spatial phase offset to x₂, optional Wave 2 and resultant phasor, and vertical sine projection axis</string>
+    <string name="cd_w24_equations_expand">Expand Wave Displacement and Phase equations and worked example panel</string>
+    <string name="cd_w24_equations_collapse">Collapse Wave Displacement and Phase equations and worked example panel</string>
+
+    <!-- W25: Energy and Power of Waves -->
+    <string name="osc_mode_wave_energy_power">Power Lab</string>
+    <string name="w25_title_traveling">Traveling String Wave · Energy Transport</string>
+    <string name="w25_title_standing">Standing String Wave · Local Energy Sloshing</string>
+    <string name="w25_legend_segment">Segment x₁ (v_y)</string>
+    <string name="w25_small_slope_warning">Note: max slope k·A &gt; 0.35 exceeds the small-displacement stretched-string approximation.</string>
+    <string name="w25_section_density">Energy Density Distribution (J/m)</string>
+    <string name="w25_flow_traveling_label">Net energy propagates at v = √(T/μ)</string>
+    <string name="w25_flow_standing_label">Local flux oscillates · P̄ = 0</string>
+    <string name="w25_mode_traveling">Traveling</string>
+    <string name="w25_mode_standing">Standing</string>
+    <string name="w25_preset_base">Baseline</string>
+    <string name="w25_preset_left">−x Left</string>
+    <string name="w25_preset_high_amp">2× A (4×P)</string>
+    <string name="w25_preset_high_freq">2× f (4×P)</string>
+    <string name="w25_preset_heavy">4× μ (2×P)</string>
+    <string name="w25_preset_standing">Standing</string>
+    <string name="w25_section_equations">Equations, Assumptions &amp; Worked Example</string>
+    <string name="w25_eq_density_label">Energy density on an ideal uniform string</string>
+    <string name="w25_eq_power_label">Instantaneous &amp; cycle-averaged power</string>
+    <string name="w25_concepts_body">Assumptions: ideal uniform stretched string with linear mass density μ (kg/m), constant tension T (N), zero damping, and small transverse slope |∂y/∂x| ≪ 1 so v = √(T/μ). Particles move only vertically while energy travels horizontally: in a traveling sinusoidal wave, kinetic density u_K and potential density u_P are equal everywhere (equipartition) and propagate together so P(x,t) = ±v·u_tot(x,t). Doubling A or f quadruples power (P̄ ∝ ω²A²). Note that P̄ = ±½μvω²A² applies specifically to single-frequency sinusoidal traveling waves in a uniform nondispersive string — NOT arbitrary waveforms. In a standing wave y = A sin(kx)cos(ωt), energy alternates between kinetic (antinodes) and potential (nodes), causing local instantaneous flux P(x,t) to oscillate at 2ω with strictly zero net average transport (P̄ = 0). Worked example: A = 0.05 m, f = 2.0 Hz (ω = 4π rad/s), μ = 0.04 kg/m, T = 16 N → v = 20 m/s, λ = 10 m, ē = ½(0.04)(4π)²(0.05)² ≈ 0.0079 J/m, and P̄ = ē·v ≈ 0.16 W.</string>
+    <string name="cd_w25_string_canvas">Animated transverse stretched string showing highlighted oscillating segment at x₁, vertical particle velocity arrow, signed horizontal energy-flow arrow, and wave propagation direction</string>
+    <string name="cd_w25_density_canvas">Spatial energy density chart displaying kinetic u_K, potential u_P, total u_tot, and cycle-averaged energy density along the string</string>
+    <string name="cd_w25_equations_expand">Expand Energy and Power of Waves equations and worked example panel</string>
+    <string name="cd_w25_equations_collapse">Collapse Energy and Power of Waves equations and worked example panel</string>
+
+    <!-- W26: Wave Intensity -->
+    <string name="osc_mode_wave_intensity">Intensity Lab</string>
+    <string name="w26_source_title_plane">Plane Wave · Constant Cross-Section A</string>
+    <string name="w26_source_title_cylindrical">Cylindrical Wave · Line Source Spreading</string>
+    <string name="w26_source_title_spherical">Spherical Wave · Point Source Spreading</string>
+    <string name="w26_section_graph">Intensity vs. Distance I(r)</string>
+    <string name="w26_section_distinction">Power vs. Intensity vs. Energy Density</string>
+    <string name="w26_section_scaling">Plane-Wave Scaling: I ∝ A² f²</string>
+    <string name="w26_section_plane_medium">Plane-Wave Medium &amp; Wave Properties</string>
+    <string name="w26_preset_spherical">Spherical</string>
+    <string name="w26_preset_cylindrical">Cylindrical</string>
+    <string name="w26_preset_plane">Lossless Plane</string>
+    <string name="w26_preset_attenuated">Attenuated</string>
+    <string name="w26_preset_water">Water Medium</string>
+    <string name="w26_preset_standing">Standing</string>
+    <string name="w26_section_equations">Equations, Assumptions &amp; W25 Distinction</string>
+    <string name="w26_eq_def_label">Intensity, geometric spreading &amp; energy transfer</string>
+    <string name="w26_eq_plane_label">Sinusoidal mechanical plane wave &amp; Beer–Lambert attenuation</string>
+    <string name="w26_concepts_body" formatted="false">Intensity I = P/A (W/m²) measures average power transmitted per unit area perpendicular to wave propagation, distinct from total source power P (W) and energy density ⟨u⟩ (J/m³), related for traveling waves by I = ⟨u⟩v. For an isotropic point source in a lossless uniform medium, the same power P crosses spheres of area A = 4πr², giving the inverse-square law I = P/(4πr²) (doubling r quarters I, −75%). A long line source of length L spreads across A = 2πrL (I ∝ 1/r), while an ideal collimated plane wave maintains constant I across fixed area A. Absorption introduces exponential decay I(r) = I_geom(r)·e^(−α_I r), where α_I (m⁻¹) is the intensity attenuation coefficient (α_I = 2α_amp in Np/m). Standing waves store nonzero average energy density ⟨u⟩ = ¼ρω²A² with oscillating local flux, yet net time-averaged outward intensity is strictly 0 W/m². Important distinction from W25: a 1D stretched string transmits line power in watts (W), not area intensity (W/m²); converting line power to intensity requires an explicitly justified effective cross-sectional area. Worked example: a 100 W isotropic source at r₁ = 2.0 m gives I₁ = 100/(4π·4) ≈ 1.99 W/m²; at r₂ = 4.0 m, I₂ ≈ 0.50 W/m² (¼×, −75%). Across a 1 m² patch for Δt = 2 s at r₁, energy transferred is E = I₁·A·Δt ≈ 3.98 J.</string>
+    <string name="cd_w26_source_canvas">Interactive wave-source canvas visualizing plane, cylindrical, or spherical wavefront spreading with attenuation fade, solid-angle cone, and observation markers r₁ and r₂</string>
+    <string name="cd_w26_graph_canvas">Intensity versus distance plot comparing lossless geometric spreading curve and active attenuated intensity curve with markers at r₁ and r₂</string>
+    <string name="cd_w26_equations_expand">Expand Wave Intensity equations, assumptions, and W25 distinction panel</string>
+    <string name="cd_w26_equations_collapse">Collapse Wave Intensity equations, assumptions, and W25 distinction panel</string>
+
+    <!-- W27: Superposition Principle -->
+    <string name="osc_mode_wave_superposition">Superpos. Lab</string>
+    <string name="w27_title_waves">Traveling Waves · Algebraic Sum</string>
+    <string name="w27_title_sources">Two Coherent Sources · Interference Map</string>
+    <string name="w27_title_pulses">Pulse Overlap &amp; Post-Collision</string>
+    <string name="w27_preset_constructive">Constructive</string>
+    <string name="w27_preset_destructive">Destructive</string>
+    <string name="w27_preset_unequal">Unequal Mix</string>
+    <string name="w27_preset_diff_freq">Diff. Freq</string>
+    <string name="w27_preset_multi">3-Wave Stack</string>
+    <string name="w27_preset_opposite">Opposite Dir.</string>
+    <string name="w27_section_equations">Superposition Principle, Conditions &amp; Limits</string>
+    <string name="w27_eq_sum_label">Algebraic displacement &amp; resultant amplitude</string>
+    <string name="w27_eq_source_label">Two coherent sources &amp; path-difference conditions</string>
+    <string name="w27_concepts_body" formatted="false">In any linear medium (where restoring forces are proportional to displacement), overlapping waves combine strictly by algebraic addition of instantaneous displacements: y_R(x,t) = Σ y_i(x,t). Note the key distinction: instantaneous displacements add algebraically at every point, whereas amplitudes do NOT simply add unless the waves share the same frequency, wavelength, direction, and phase. For two coherent equal-frequency waves, the resultant amplitude is A_R = √(A₁² + A₂² + 2A₁A₂cos(Δφ)): in phase (Δφ = 0) gives A₁ + A₂ (constructive); opposite phase (Δφ = π) gives |A₁ − A₂| (destructive — complete cancellation only when A₁ = A₂). Two coherent point sources separated by d produce spatial fringes governed by path difference Δr = r₂ − r₁ and phase difference Δφ = (2π/λ)Δr + (φ₂ − φ₁). Pulses overlapping in a linear medium add transiently during collision and emerge completely unaltered afterward. Limitations: in nonlinear media (large amplitudes, shock waves, intense optics), superposition breaks down and harmonics or wave-wave coupling appear. Worked example: A₁ = 0.80 m, A₂ = 0.50 m, Δφ = 60° → A_R = √(0.64 + 0.25 + 2·0.80·0.50·0.5) = √1.29 ≈ 1.14 m (partial constructive).</string>
+    <string name="cd_w27_main_canvas">Interactive superposition canvas showing individual waves or pulses and their algebraic resultant, or a 2D two-source coherent interference pattern with path rays r₁ and r₂</string>
+    <string name="cd_w27_equations_expand">Expand Superposition Principle equations, conditions, and worked example panel</string>
+    <string name="cd_w27_equations_collapse">Collapse Superposition Principle equations, conditions, and worked example panel</string>
+
+    <!-- W28: Reflection of Waves -->
+    <string name="osc_mode_wave_reflection">Reflect Lab</string>
+    <string name="w28_title_fixed">Fixed End · Phase Inversion (π)</string>
+    <string name="w28_title_free">Free End · Upright Reflection (0°)</string>
+    <string name="w28_title_junction">1D String Junction · Partial Reflection</string>
+    <string name="w28_title_standing">Standing Wave · Incident + Reflected</string>
+    <string name="w28_preset_fixed">Fixed End</string>
+    <string name="w28_preset_free">Free End</string>
+    <string name="w28_preset_light_heavy">Light→Heavy</string>
+    <string name="w28_preset_heavy_light">Heavy→Light</string>
+    <string name="w28_preset_matched">Matched Z₁=Z₂</string>
+    <string name="w28_preset_standing">Standing SW</string>
+    <string name="w28_section_equations">Reflection Laws, Boundaries &amp; Worked Examples</string>
+    <string name="w28_eq_coeff_label">Amplitude reflection &amp; non-negative energy reflectance</string>
+    <string name="w28_eq_bc_label">Ideal fixed and free boundary conditions</string>
+    <string name="w28_concepts_body" formatted="false">When a wave reaches a boundary or change in medium impedance Z = √(Tμ), part or all of it reflects back. At an ideal fixed end (y = 0 at x_B), the wall exerts an opposing reaction force that flips the pulse upside-down: r = −1 (π phase shift). At an ideal massless free end (∂y/∂x = 0 at x_B), the ring moves freely with twice the incident height during reflection and reflects upright: r = +1 (0° shift). At a junction between two strings under shared tension T, r = (Z₁ − Z₂)/(Z₁ + Z₂): going from light to heavy (Z₂ &gt; Z₁) inverts the reflected wave (r &lt; 0); going from heavy to light (Z₂ &lt; Z₁) reflects upright (r &gt; 0); matched impedances (Z₁ = Z₂) eliminate reflection completely. Crucially, a negative amplitude reflection coefficient r signals phase inversion — NOT negative reflected energy. Energy reflectance R = |r|² is always ≥ 0, and ideal lossless junctions conserve energy strictly: R + T_E = 1. Real boundaries deviate slightly due to wall compliance, ring mass, and damping. Worked example: T = 16 N, μ₁ = 1 kg/m (Z₁ = 4), μ₂ = 9 kg/m (Z₂ = 12) → r = (4 − 12)/(4 + 12) = −0.50 (inverted), R = (−0.50)² = 25%, T_E = 75%.</string>
+    <string name="cd_w28_canvas">Interactive wave reflection canvas displaying incident, reflected, optional transmitted, and resultant curves, boundary anchor or sliding ring indicator, and standing-wave nodes and antinodes</string>
+    <string name="cd_w28_equations_expand">Expand Reflection of Waves equations, boundary conditions, and worked examples panel</string>
+    <string name="cd_w28_equations_collapse">Collapse Reflection of Waves equations, boundary conditions, and worked examples panel</string>
+
+    <!-- W29: Transmission of Waves -->
+    <string name="osc_mode_wave_transmission">Transmit Lab</string>
+    <string name="w29_title_sine">Steady-State Transmission · Fixed f</string>
+    <string name="w29_title_pulse">Localized Pulse Crossing Junction</string>
+    <string name="w29_section_amp_vs_energy">Amplitude t vs. Energy Transmission T_E</string>
+    <string name="w29_preset_matched">Matched</string>
+    <string name="w29_preset_light_heavy">Light→Heavy</string>
+    <string name="w29_preset_heavy_light">Heavy→Light</string>
+    <string name="w29_preset_extreme">Extreme</string>
+    <string name="w29_preset_pulse_lh">Pulse L→H</string>
+    <string name="w29_preset_pulse_hl">Pulse H→L</string>
+    <string name="w29_section_equations">Transmission Equations, Flux &amp; Worked Example</string>
+    <string name="w29_eq_amp_label">Wave speed, impedance &amp; amplitude coefficients</string>
+    <string name="w29_eq_energy_label">Energy conservation &amp; frequency continuity</string>
+    <string name="w29_concepts_body" formatted="false">At a junction between two ideal uniform strings sharing tension T, wave speed changes as v_i = √(T/μ_i) and mechanical impedance is Z_i = √(Tμ_i) = T/v_i. Because the strings stay tied together at x_J, displacement is continuous (1 + r = t) and the oscillation frequency MUST remain unchanged across the boundary (f₁ = f₂ = f). Consequently, wavelength adjusts proportionally to speed: λ₂/λ₁ = v₂/v₁ = √(μ₁/μ₂). Crucially, transmitted energy fraction is NOT t² whenever Z₁ ≠ Z₂! Because power flux scales with impedance (P = ½ Z ω² A²), the true energy transmission coefficient is T_E = (Z₂/Z₁)·t² = 4Z₁Z₂/(Z₁ + Z₂)², conserving energy strictly with R = r² so that R + T_E = 1. Worked example (Heavy → Light): T = 16 N, μ₁ = 9 kg/m (Z₁ = 12, v₁ = 1.33 m/s), μ₂ = 1 kg/m (Z₂ = 4, v₂ = 4 m/s) → r = +0.50 (upright), t = 1.50 (&gt; 1!), naive t² = 2.25 (wrong for energy!), true T_E = (4/12)·2.25 = 75%, R = 25%, and λ₂ = 3λ₁.</string>
+    <string name="cd_w29_canvas">Interactive two-medium wave transmission canvas showing incident, reflected, resultant, and transmitted waves crossing an adjustable junction with thickness proportional to string density</string>
+    <string name="cd_w29_equations_expand">Expand Transmission of Waves equations, flux, and worked example panel</string>
+    <string name="cd_w29_equations_collapse">Collapse Transmission of Waves equations, flux, and worked example panel</string>
+
+    <!-- W30: Diffraction of Waves -->
+    <string name="osc_mode_wave_diffraction">Diffract Lab</string>
+    <string name="w30_title_single_slit">Single-Slit Diffraction · 2D Wavefronts</string>
+    <string name="w30_title_obstacle">Obstacle Diffraction · Shadow Bending</string>
+    <string name="w30_title_huygens">Huygens–Fresnel · Secondary Wavelets</string>
+    <string name="w30_section_fraunhofer">Far-Field Fraunhofer Pattern · I(θ)/I₀</string>
+    <string name="w30_obstacle_fraunhofer_note">Reference curve shows the complementary single-slit Fraunhofer pattern for width w (Babinet’s principle away from θ = 0°).</string>
+    <string name="w30_preset_narrow">Narrow λ≈a</string>
+    <string name="w30_preset_comparable">λ = a/2</string>
+    <string name="w30_preset_wide">Wide λ≪a</string>
+    <string name="w30_preset_obstacle">Obstacle</string>
+    <string name="w30_preset_huygens">Huygens</string>
+    <string name="w30_preset_compare">Compare</string>
+    <string name="w30_section_equations">Diffraction Laws, Regimes &amp; Worked Example</string>
+    <string name="w30_eq_fraunhofer_label">Far-field single-slit intensity (sinc² envelope)</string>
+    <string name="w30_eq_minima_label">Destructive minima &amp; Fresnel far-field criterion</string>
+    <string name="w30_concepts_body" formatted="false">Diffraction is the bending and spreading of waves when they pass through an aperture or around an obstacle. Spreading depends on the ratio λ/a: when the opening is narrow (λ ≥ a), wavefronts radiate across nearly the entire forward hemisphere with no accessible minima; when wide (λ ≪ a), the central beam stays narrow and casts a sharp geometric shadow. Huygens–Fresnel principle explains this qualitatively by treating every point along an open wavefront as a coherent secondary emitter radiating circular wavelets that superpose constructively and destructively downstream. Quantitatively, in the far field (Fraunhofer regime, Fresnel number N_F = a²/(λL) ≪ 1), single-slit intensity follows I(θ) = I₀ [sin(β)/β]² with β = π a sin(θ)/λ, central maximum at θ = 0°, and minima at a sin(θ_m) = mλ (m = ±1, ±2, …). Limitations: when N_F ≳ 1 (near-field Fresnel regime), curved wavefronts invalidate the simple sinc² formula. For an obstacle of width w, Babinet’s principle links its off-axis diffraction pattern to a slit of width w, while waves bend into the geometric shadow behind the barrier. Worked example: λ = 0.60 m, a = 1.20 m (λ/a = 0.50), L = 20 m → sin(θ₁) = 0.50 → θ₁ = 30.0°, central full width = 60.0°, screen width W = 2L tan(30°) ≈ 23.1 m, and N_F = 1.44/12 = 0.12 (near far-field threshold).</string>
+    <string name="cd_w30_wavefront_canvas">Animated 2D wave tank showing incident plane waves diffracting through a single slit, around a central obstacle, or radiating as discrete Huygens–Fresnel secondary wavelets</string>
+    <string name="cd_w30_pattern_canvas">Far-field Fraunhofer single-slit intensity graph versus angle from −85 to +85 degrees, marking the central maximum, accessible minima, and optional reference comparison curve</string>
+    <string name="cd_w30_equations_expand">Expand Diffraction of Waves equations, regimes, and worked example panel</string>
+    <string name="cd_w30_equations_collapse">Collapse Diffraction of Waves equations, regimes, and worked example panel</string>
+    <string name="w35_title_double_slit">Double-Slit Diffraction · 2D Wavefronts</string>
+    <string name="w35_title_circular">Circular Aperture · Airy Disc &amp; Rayleigh Pair</string>
+    <string name="w35_section_double_slit_pattern">Double-Slit Pattern · cos²(α) sinc²(β)</string>
+    <string name="w35_section_airy_pattern">Circular Airy Pattern · [2 J₁(x)/x]²</string>
+    <string name="w35_preset_double_slit">2-Slit</string>
+    <string name="w35_preset_missing_order">Missing</string>
+    <string name="w35_preset_airy">Airy</string>
+    <string name="w35_preset_rayleigh">Rayleigh</string>
+    <string name="w35_fresnel_caution">Near-field (Fresnel, N_F &gt; 1): curved wavefronts invalidate far-field Fraunhofer sinc² and Airy formulas. Increase L or reduce aperture size for quantitative accuracy.</string>
+    <string name="w35_eq_double_slit_label">Finite-width double-slit &amp; missing-order condition</string>
+    <string name="w35_eq_airy_label">Circular Airy pattern &amp; Rayleigh criterion</string>
+    <string name="w35_concepts_body" formatted="false">Diffraction bends and spreads waves through apertures or past obstacles. Single slit (far field, N_F = a²/(λL) ≪ 1): I(θ) = I₀ sinc²(β) with β = π a sin(θ)/λ and minima at a sin(θ_m) = mλ (m = ±1, ±2, …). Finite-width double slit: narrow-slit interference cos²(α) (α = π d sin(θ)/λ) is modulated by the single-slit envelope sinc²(β), giving I(θ) = I₀ cos²(α) sinc²(β). Whenever an interference maximum aligns with an envelope minimum (m_int / m_env = d / a, with d/a an integer), that interference order disappears (“missing order”). Circular aperture of diameter D: yields the azimuthally symmetric Airy disc I(θ) = I₀ [2 J₁(x)/x]², x = π D sin(θ)/λ, with first dark ring at x₁ ≈ 3.8317 (sin θ₁ ≈ 1.22 λ/D) and screen diameter 2 L tan(θ₁). Rayleigh’s resolution criterion treats two equal-brightness incoherent point sources as just resolved when one source’s central Airy peak sits on the other’s first dark ring (θ_R = arcsin(1.22 λ/D) ≈ 1.22 λ/D for small angles, leaving a ≈ 26.5% central intensity dip; Mid/Peak ≈ 73.5%). Regime validity: Fraunhofer sinc² and Airy laws require N_F ≪ 1 (for double slits, also check array Fresnel number d²/(λL)). When N_F &gt; 1 (Fresnel near field), wavefront curvature breaks the far-field formulas.</string>
+
+    <!-- W31: Refraction of Waves -->
+    <string name="osc_mode_wave_refraction">Refract Lab</string>
+    <string name="w31_preset_toward">Toward N</string>
+    <string name="w31_preset_away">Away N</string>
+    <string name="w31_preset_normal">Normal 0°</string>
+    <string name="w31_preset_critical">Critical θ_c</string>
+    <string name="w31_preset_tir">TIR</string>
+    <string name="w31_preset_matched">Matched</string>
+    <string name="w31_section_equations">Snell’s Law, Conditions &amp; Worked Example</string>
+    <string name="w31_eq_snell_label">Snell’s law &amp; conserved frequency across the boundary</string>
+    <string name="w31_eq_tir_label">Critical angle &amp; total internal reflection condition</string>
+    <string name="w31_concepts_body" formatted="false">Refraction is the change in propagation direction when a wave crosses a stationary boundary into a medium with a different wave speed v. All angles (θ₁, θ₂, θ_r) are measured from the boundary normal. Because wavefronts must stay continuous across the boundary without piling up or tearing, the frequency MUST remain identical in both media (f₁ = f₂ = f). Consequently, wavelength changes proportionally to speed: λ₁ = v₁/f and λ₂ = v₂/f. Matching the tangential phase along the boundary (k₁ sin θ₁ = k₂ sin θ₂) yields Snell’s law: sin(θ₁)/v₁ = sin(θ₂)/v₂. When a wave slows down (v₂ &lt; v₁), it bends toward the normal (θ₂ &lt; θ₁) and its wavelength shortens. When it speeds up (v₂ &gt; v₁), it bends away from the normal (θ₂ &gt; θ₁) and its wavelength stretches. At normal incidence (θ₁ = 0°), there is no bending, yet wavelength still changes with speed. Total internal reflection (TIR) can occur only when traveling from a slower medium into a faster medium (v₂ &gt; v₁) and θ₁ exceeds the critical angle θ_c = arcsin(v₁/v₂); at θ₁ = θ_c the refracted ray grazes the boundary (θ₂ = 90°), and for θ₁ &gt; θ_c no propagating refracted wave exists (only a localized evanescent field decays exponentially away from the boundary while 100% reflects at θ_r = θ₁). Distinction: reflection redirects part of the wave back into Medium 1 (θ_r = θ₁); transmission refers to the energy entering Medium 2; refraction specifically describes the directional bending of the transmitted wavefronts due to speed change. Assumptions: planar stationary boundary, homogeneous isotropic media, linear non-dispersive single frequency. Worked example: v₁ = 1.5 m/s, v₂ = 3.0 m/s, f = 1.0 Hz → λ₁ = 1.5 m, λ₂ = 3.0 m (doubles), θ_c = arcsin(1.5/3.0) = 30.0° (grazing at θ₂ = 90°); at θ₁ = 50.0° &gt; θ_c, TIR occurs.</string>
+    <string name="cd_w31_canvas">Interactive 2D wave refraction canvas showing phase-continuous wavefronts crossing a stationary boundary between two media, the dashed boundary normal, labelled incident, reflected, and refracted rays with angle arcs, critical-angle grazing ray, or total internal reflection with evanescent decay band</string>
+    <string name="cd_w31_equations_expand">Expand Refraction of Waves equations, conditions, and worked example panel</string>
+    <string name="cd_w31_equations_collapse">Collapse Refraction of Waves equations, conditions, and worked example panel</string>
+
+    <!-- W32: Interference of Waves -->
+    <string name="osc_mode_wave_interference">Interference</string>
+    <string name="w32_title_two_source">Two-Source Interference · 2D Wavefronts</string>
+    <string name="w32_section_fringe_graph">Far-Field Intensity &amp; Fringes · I(θ)/I_max</string>
+    <string name="w32_preset_constructive">Constructive</string>
+    <string name="w32_preset_destructive">Destructive</string>
+    <string name="w32_preset_unequal">Unequal A</string>
+    <string name="w32_preset_drift">Drift φ(t)</string>
+    <string name="w32_preset_incoherent">Incoherent</string>
+    <string name="w32_preset_wide">Wide Δy</string>
+    <string name="w32_section_equations">Interference Laws, Coherence &amp; Worked Example</string>
+    <string name="w32_eq_phase_amp_label">Path-to-phase relation &amp; resultant amplitude</string>
+    <string name="w32_eq_intensity_label">Coherent intensity vs. incoherent sum I₁ + I₂</string>
+    <string name="w32_eq_fringe_label">Far-field maxima, minima &amp; small-angle spacing</string>
+    <string name="w32_concepts_body" formatted="false">When two coherent waves overlap in a linear medium, their instantaneous displacements add algebraically (y = y₁ + y₂), producing stable spatial constructive and destructive fringes governed by the path difference Δr = r₂ − r₁ and relative source phase φ₀: Δφ = 2πΔr/λ + φ₀. Constructive maxima occur where Δφ = 2πm (Δr = mλ when φ₀ = 0), yielding A_max = A₁ + A₂. Destructive minima occur where Δφ = (2m + 1)π (Δr = (m + ½)λ when φ₀ = 0), yielding A_min = |A₁ − A₂|. Crucially, destructive interference produces ZERO amplitude and ZERO intensity ONLY when A₁ = A₂; for unequal amplitudes, I_min = (A₁ − A₂)² &gt; 0 and fringe visibility V = (I_max − I_min)/(I_max + I_min) &lt; 1. Distinguish amplitude from intensity: I ∝ A², so coherent intensity is I = I₁ + I₂ + 2√(I₁I₂)cosΔφ (equal A: I = 4I₀cos²(Δφ/2)). Coherence requires equal frequency and a stable phase relationship: if phase fluctuates randomly or waves are incoherent, the cross term averages to zero and intensities add uniformly (I_inc = I₁ + I₂, no fringes). Time-dependent drifting phase φ(t) sweeps fringes laterally across space. Far-field small-angle fringe spacing Δy ≈ λL/d assumes L ≫ d and small angles (sin θ ≈ tan θ ≈ y/L); increasing λ or decreasing d spreads fringes farther apart. Worked example: λ = 0.80 m, d = 2.40 m, L = 16 m → Δy ≈ 5.33 m; with A₁ = 0.90 m, A₂ = 0.35 m at Δφ = π, A_min = 0.55 m and I_min = 0.30 (not zero!).</string>
+    <string name="cd_w32_wavefront_canvas">Animated 2D two-source interference canvas displaying expanding wavefront rings from S₁ and S₂, live constructive and destructive regions, and probe path rays r₁ and r₂</string>
+    <string name="cd_w32_pattern_canvas">Far-field two-source intensity graph from −75 to +75 degrees marking maxima, minima, incoherent baseline I₁+I₂, and optional reference spacing curve</string>
+    <string name="cd_w32_equations_expand">Expand Interference of Waves equations, coherence explanation, and worked example panel</string>
+    <string name="cd_w32_equations_collapse">Collapse Interference of Waves equations, coherence explanation, and worked example panel</string>
+
+    <!-- W33: Constructive Interference -->
+    <string name="osc_mode_constructive_interference">Constructive</string>
+    <string name="w33_title_alignment">In-Phase Crest Alignment · y₁ + y₂</string>
+    <string name="w33_title_wavefronts">Reinforced Bright-Fringe Wavefronts</string>
+    <string name="w33_section_bright_graph">Bright-Fringe Pattern · Marked Maxima mλ</string>
+    <string name="w33_section_phase_response">Intensity vs. Phase Deviation δφ</string>
+    <string name="w33_preset_perfect">Exact 2A</string>
+    <string name="w33_preset_partial">Partial 45°</string>
+    <string name="w33_preset_unequal">Unequal A</string>
+    <string name="w33_preset_order1">Order m=1</string>
+    <string name="w33_preset_wide">Wide Δy</string>
+    <string name="w33_preset_incoherent">Incoherent</string>
+    <string name="w33_section_equations">Constructive Conditions, 4I₀ Boost &amp; Worked Example</string>
+    <string name="w33_eq_condition_label">Exact phase &amp; path-difference reinforcement</string>
+    <string name="w33_eq_intensity_label">Intensity enhancement &amp; bright-fringe spacing</string>
+    <string name="w33_concepts_body" formatted="false">Constructive interference occurs when two coherent waves arrive in phase (Δφ = 2mπ, equivalent to path difference Δr = mλ when the sources start in phase). Because crests align with crests and troughs align with troughs simultaneously at every instant, algebraic addition reaches its absolute maximum possible displacement: Aᵣ = A₁ + A₂. For equal amplitudes (A₁ = A₂ = A), Aᵣ = 2A and intensity (which scales as A²) reaches 4I₀ — double the incoherent sum 2I₀ (energy is redistributed from dark fringes into bright fringes, never created). Perfect constructive interference requires exact alignment (δφ = 0 mod 2π); any small phase slip δφ gives partial constructive interference (0 &lt; |δφ| &lt; 90°) with Aᵣ = √(A₁² + A₂² + 2A₁A₂cosδφ) &lt; A₁ + A₂, while |δφ| ≥ 90° provides no net boost above I₁ + I₂. Coherence requires equal frequency and a stable phase relationship: without coherence, bright maxima wash out into the flat baseline I₁ + I₂. In the far field (L ≫ d, small θ), bright maxima occur at d sin(θ_m) = mλ with uniform spacing Δy ≈ λL/d. Worked example: A₁ = A₂ = 0.65 m (I₀ = 0.4225), λ = 0.80 m, d = 2.40 m, L = 16 m → at δφ = 0°, Aᵣ = 1.30 m, I = 1.69 = 4I₀, and m = 1 sits at θ₁ = arcsin(0.80/2.40) ≈ 19.5° (y₁ ≈ 5.66 m; small-angle Δy ≈ 5.33 m). At δφ = 45°, Aᵣ drops to 1.20 m (partial constructive).</string>
+    <string name="cd_w33_alignment_canvas">Animated waveform alignment plot showing Wave 1, Wave 2, and their reinforced sum approaching the maximum envelope ±(A₁+A₂)</string>
+    <string name="cd_w33_wavefront_canvas">Animated two-source wavefront field highlighting constructive bright bands and the selected order m maximum ray</string>
+    <string name="cd_w33_pattern_canvas">Far-field bright-fringe intensity graph marking integer maxima mλ, incoherent baseline, and optional reference spacing curve</string>
+    <string name="cd_w33_equations_expand">Expand Constructive Interference equations, coherence explanation, and worked example panel</string>
+    <string name="cd_w33_equations_collapse">Collapse Constructive Interference equations, coherence explanation, and worked example panel</string>
+
+    <!-- W34: Destructive Interference -->
+    <string name="osc_mode_destructive_interference">Destructive</string>
+    <string name="w34_title_opposition">Opposite-Phase Cancellation · y₁ + y₂</string>
+    <string name="w34_title_wavefronts">Nodal Dark-Fringe Wavefronts</string>
+    <string name="w34_section_dark_graph">Far-Field Intensity · Marked Minima &amp; Residual Floor</string>
+    <string name="w34_section_phase_response">Intensity vs. Deviation δφ from Opposition (π)</string>
+    <string name="w34_preset_complete">Complete 0</string>
+    <string name="w34_preset_unequal">Unequal A</string>
+    <string name="w34_preset_partial">Partial 35°</string>
+    <string name="w34_preset_order1">Dark m=1</string>
+    <string name="w34_preset_wide">Wide Δy</string>
+    <string name="w34_preset_incoherent">Incoherent</string>
+    <string name="w34_section_equations">Destructive Conditions, Energy &amp; Worked Example</string>
+    <string name="w34_eq_condition_label">Opposite-phase &amp; half-wavelength cancellation</string>
+    <string name="w34_eq_intensity_label">Residual intensity floor &amp; dark-fringe spacing</string>
+    <string name="w34_concepts_body" formatted="false">Destructive interference occurs when two coherent waves arrive in opposite phase (Δφ = (2m + 1)π, equivalent to path difference Δr = (m + ½)λ when sources start in phase). Crests meet troughs simultaneously, giving the minimum possible resultant amplitude Aᵣ = |A₁ − A₂|. Complete cancellation (Aᵣ = 0 and I = 0) occurs ONLY when both amplitudes are strictly equal (A₁ = A₂) AND phase opposition is exact (δφ = 0). Unequal amplitudes can NEVER cancel completely: at exact opposite phase, a residual wave of amplitude |A₁ − A₂| and intensity (A₁ − A₂)² remains. Any phase deviation δφ from π yields partial destructive interference (0 &lt; |δφ| &lt; 90°), raising Aᵣ = √(A₁² + A₂² + 2A₁A₂cos(π + δφ)) while keeping intensity below the incoherent sum I₁ + I₂. Energy interpretation: wave energy does NOT vanish during destructive interference! Local cancellation at dark fringes simply redistributes energy into neighboring bright constructive fringes so total energy across the pattern is strictly conserved. Coherence requires equal frequency and a stable phase relationship; incoherent waves wash out dark fringes into the uniform baseline I₁ + I₂. In the far field (L ≫ d, small θ), dark minima occur at d sin(θ_m) = (m + ½)λ with spacing Δy ≈ λL/d. Worked example: A₁ = 0.90 m, A₂ = 0.40 m, λ = 0.80 m, d = 2.40 m, L = 16 m → at Δφ = π, residual Aᵣ = 0.50 m and I_min = 0.25 (not zero!), and m = 1 sits at Δr = 1.5λ = 1.20 m (θ₁ = 30.0°).</string>
+    <string name="cd_w34_opposition_canvas">Animated crest-trough opposition waveform plot showing Wave 1, Wave 2, and their residual sum approaching zero or ±|A₁−A₂|</string>
+    <string name="cd_w34_wavefront_canvas">Animated two-source wavefront field highlighting dark nodal cancellation bands and the selected order m minimum ray</string>
+    <string name="cd_w34_pattern_canvas">Far-field intensity graph marking destructive minima, residual intensity floor, and optional equal-amplitude complete-null comparison curve</string>
+    <string name="cd_w34_equations_expand">Expand Destructive Interference equations, energy interpretation, and worked example panel</string>
+    <string name="cd_w34_equations_collapse">Collapse Destructive Interference equations, energy interpretation, and worked example panel</string>
 </resources>
