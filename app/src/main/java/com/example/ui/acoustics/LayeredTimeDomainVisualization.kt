@@ -48,6 +48,8 @@ import com.example.physics.acoustics.LayeredRelaxationRegionMetadata
 import com.example.physics.acoustics.LayeredRelaxationSnapshot
 import com.example.physics.acoustics.RelaxationAcousticBoundaryConditions
 import com.example.physics.acoustics.RelaxationEndCondition
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBlue
 import com.example.ui.theme.LabBorderFocused
@@ -57,7 +59,6 @@ import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
@@ -626,7 +627,7 @@ private fun HeaderStatusStrip(
         Text(
           text = "t = ${formatSiValue(simulationTimeSeconds, "s", decimals = 5)}",
           style = MonoReadoutStyle.copy(fontSize = 11.sp),
-          color = LabCyan,
+          color = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS),
         )
         Text(
           text = String.format(Locale.US, "gain %.2f× (visual only)", displayGain),
@@ -732,9 +733,9 @@ fun LayeredTimeDomainDuctCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_td_duct_card"),
@@ -1294,9 +1295,9 @@ fun LayeredTimeDomainPressurePlotCard(
     "Pressure perturbation p′(x) plot in Pascals versus position x in meters. $peakText. Vertical display scale $scaleText using gain ${String.format(Locale.US, "%.2f", safeDisplayGain)}x visual only."
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_td_pressure_card"),
@@ -1431,9 +1432,9 @@ fun LayeredTimeDomainVelocityPlotCard(
     "Particle velocity u(x) plot in meters per second versus position x in meters on staggered faces. $peakText. Vertical display scale $scaleText using gain ${String.format(Locale.US, "%.2f", safeDisplayGain)}x visual only."
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_td_velocity_card"),
@@ -1597,9 +1598,9 @@ fun LayeredTimeDomainEnergyFluxCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .semantics { contentDescription = fluxDesc }

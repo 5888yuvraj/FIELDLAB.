@@ -60,17 +60,16 @@ import com.example.physics.acoustics.AcousticProbeConfig
 import com.example.physics.acoustics.AcousticProbeTrace
 import com.example.physics.acoustics.AcousticRecordStatus
 import com.example.physics.acoustics.AcousticRecorderState
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
-import com.example.ui.theme.LabBorderFocused
 import com.example.ui.theme.LabBorderSubtle
 import com.example.ui.theme.LabCanvasBg
 import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabOnAccent
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
@@ -80,6 +79,12 @@ import java.math.BigDecimal
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
+
+private val probeAccent: Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val probeAccentContainer: Color
+  @Composable get() = probeAccent.copy(alpha = 0.16f)
 
 private const val MAX_PLOT_POINTS: Int = 512
 private const val MIN_PRESSURE_FLOOR_PA: Double = 1e-6
@@ -258,7 +263,7 @@ fun LayeredTimeDomainProbePanelContent(
         Text(
           text = "Retrying analysis for stale probe data (recording state unchanged).",
           style = MonoReadoutStyle.copy(fontSize = 9.sp),
-          color = LabCyan,
+          color = probeAccent,
           modifier = Modifier.testTag("probe_retry_status"),
         )
       }
@@ -280,9 +285,9 @@ fun LayeredTimeDomainProbePanelContent(
 
     // 2. Probe management section.
     Surface(
-      color = LabSurface,
-      shape = RoundedCornerShape(14.dp),
-      border = BorderStroke(1.dp, LabBorderSubtle),
+      color = LabTokens.colors.surface,
+      shape = LabTokens.shapes.card,
+      border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
       modifier = Modifier
         .fillMaxWidth()
         .testTag("probe_list_section"),
@@ -325,7 +330,7 @@ fun LayeredTimeDomainProbePanelContent(
               }
               showAddForm = !showAddForm
             },
-            border = BorderStroke(1.dp, LabCyan.copy(alpha = 0.65f)),
+            border = BorderStroke(1.dp, probeAccent.copy(alpha = 0.65f)),
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
             modifier = Modifier
               .heightIn(min = 48.dp)
@@ -337,7 +342,7 @@ fun LayeredTimeDomainProbePanelContent(
             Text(
               text = if (showAddForm) "Close" else "+ Add Probe",
               style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-              color = LabCyan,
+              color = probeAccent,
               maxLines = 1,
             )
           }
@@ -565,9 +570,9 @@ private fun ProbeRecordingTransportCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = Modifier
       .fillMaxWidth()
       .testTag("probe_recording_card"),
@@ -579,7 +584,7 @@ private fun ProbeRecordingTransportCard(
       val processing = uiState.processingStatus
       val workerAccent = when (processing.workerState) {
         LayeredTimeDomainProbeWorkerState.IDLE -> LabTextSecondary
-        LayeredTimeDomainProbeWorkerState.PROCESSING -> LabCyan
+        LayeredTimeDomainProbeWorkerState.PROCESSING -> probeAccent
         LayeredTimeDomainProbeWorkerState.OVERLOADED -> LabDanger
         LayeredTimeDomainProbeWorkerState.FAILED -> LabDanger
         LayeredTimeDomainProbeWorkerState.SHUTDOWN -> LabTextMuted
@@ -662,7 +667,7 @@ private fun ProbeRecordingTransportCard(
         CompactTransportButton(
           label = "Resume",
           enabled = uiState.canResume,
-          containerColor = LabCyan,
+          containerColor = probeAccent,
           contentColor = LabOnAccent,
           contentDescription = "Resume recording probe samples",
           onClick = onResume,
@@ -837,7 +842,7 @@ private fun AddProbeInlineForm(
   Surface(
     color = LabSurfaceElevated,
     shape = RoundedCornerShape(10.dp),
-    border = BorderStroke(1.dp, LabBorderFocused.copy(alpha = 0.5f)),
+    border = BorderStroke(1.dp, probeAccent.copy(alpha = 0.5f)),
     modifier = Modifier
       .fillMaxWidth()
       .testTag("probe_add_form"),
@@ -849,7 +854,7 @@ private fun AddProbeInlineForm(
       Text(
         text = "Add Acoustic Probe",
         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-        color = LabCyan,
+        color = probeAccent,
       )
       ProbeTextField(
         value = idText,
@@ -887,7 +892,7 @@ private fun AddProbeInlineForm(
         Button(
           onClick = onConfirm,
           colors = ButtonDefaults.buttonColors(
-            containerColor = LabCyan,
+            containerColor = probeAccent,
             contentColor = LabOnAccent,
           ),
           modifier = Modifier
@@ -935,10 +940,10 @@ private fun ProbeEntryCard(
 ) {
   val borderColor = when {
     !entry.isResolved -> LabDanger.copy(alpha = 0.7f)
-    isSelected -> LabBorderFocused
-    else -> LabBorderSubtle
+    isSelected -> probeAccent
+    else -> LabTokens.colors.borderSubtle
   }
-  val bgColor = if (isSelected) LabCyanContainer.copy(alpha = 0.35f) else LabSurfaceElevated
+  val bgColor = if (isSelected) probeAccentContainer.copy(alpha = 0.45f) else LabTokens.colors.surfaceElevated
   val loc = entry.location
 
   Surface(
@@ -1000,7 +1005,7 @@ private fun ProbeEntryCard(
           Text(
             text = "x = ${formatExactMeters(entry.positionMeters)} m • ${entry.sampleCount} samples",
             style = MonoReadoutStyle.copy(fontSize = 10.sp),
-            color = LabCyan,
+            color = probeAccent,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
@@ -1021,8 +1026,8 @@ private fun ProbeEntryCard(
       ) {
         ProbePill(
           text = if (entry.config.enabled) "ENABLED" else "DISABLED",
-          accent = if (entry.config.enabled) LabCyan else LabTextMuted,
-          backgroundColor = (if (entry.config.enabled) LabCyan else LabTextMuted).copy(alpha = 0.14f),
+          accent = if (entry.config.enabled) probeAccent else LabTextMuted,
+          backgroundColor = (if (entry.config.enabled) probeAccent else LabTextMuted).copy(alpha = 0.14f),
           contentDescription = if (entry.config.enabled) "Probe enabled" else "Probe disabled",
         )
         if (entry.isReboundDisabled) {
@@ -1059,8 +1064,8 @@ private fun ProbeEntryCard(
           if (loc.isAtMaterialInterface) {
             ProbePill(
               text = "Interface #${loc.interfaceIndex ?: "?"}",
-              accent = LabCyan,
-              backgroundColor = LabCyanContainer,
+              accent = probeAccent,
+              backgroundColor = probeAccentContainer,
               contentDescription = "Exact material interface index ${loc.interfaceIndex}",
             )
           }
@@ -1111,7 +1116,7 @@ private fun ProbeEntryCard(
           enabled = entry.isResolved,
           border = BorderStroke(
             1.dp,
-            if (entry.isResolved) LabCyan.copy(alpha = 0.6f) else LabBorderSubtle,
+            if (entry.isResolved) probeAccent.copy(alpha = 0.6f) else LabTokens.colors.borderSubtle,
           ),
           contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
           modifier = Modifier
@@ -1122,7 +1127,7 @@ private fun ProbeEntryCard(
           Text(
             text = if (entry.config.enabled) "Disable" else "Enable",
             fontSize = 10.sp,
-            color = if (entry.isResolved) LabCyan else LabTextMuted,
+            color = if (entry.isResolved) probeAccent else LabTextMuted,
             maxLines = 1,
           )
         }
@@ -1195,7 +1200,7 @@ private fun ProbeEntryCard(
         Surface(
           color = LabCanvasBg,
           shape = RoundedCornerShape(8.dp),
-          border = BorderStroke(1.dp, LabBorderFocused.copy(alpha = 0.5f)),
+          border = BorderStroke(1.dp, probeAccent.copy(alpha = 0.5f)),
           modifier = Modifier
             .fillMaxWidth()
             .testTag("probe_edit_form"),
@@ -1238,7 +1243,7 @@ private fun ProbeEntryCard(
               Button(
                 onClick = onSaveEdit,
                 colors = ButtonDefaults.buttonColors(
-                  containerColor = LabCyan,
+                  containerColor = probeAccent,
                   contentColor = LabOnAccent,
                 ),
                 modifier = Modifier
@@ -1380,9 +1385,9 @@ private fun ProbeTimeSeriesPlotCard(
   val dash = remember { PathEffect.dashPathEffect(floatArrayOf(6f, 6f)) }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag(cardTestTag),
@@ -1620,9 +1625,9 @@ fun LayeredTimeDomainProbeStatisticsCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("probe_stats_card"),
@@ -1644,7 +1649,7 @@ fun LayeredTimeDomainProbeStatisticsCard(
         Text(
           text = probe?.let { "${it.label} (${it.id})" } ?: "None",
           style = MonoReadoutStyle.copy(fontSize = 9.sp),
-          color = LabCyan,
+          color = probeAccent,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           modifier = Modifier.testTag("probe_stats_probe_header"),
@@ -1701,7 +1706,7 @@ fun LayeredTimeDomainProbeStatisticsCard(
             Text(
               text = "Zero-valued physical measurement across ${s.sampleCount} recorded sample(s).",
               style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-              color = LabCyan,
+              color = probeAccent,
               modifier = Modifier.testTag("probe_stats_zero_note"),
             )
           }
@@ -1934,7 +1939,7 @@ private fun MinSampleIntervalControl(
       Text(
         text = effectiveSummary,
         style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-        color = LabCyan,
+        color = probeAccent,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier
@@ -1999,7 +2004,7 @@ private fun MinSampleIntervalControl(
         },
         enabled = enabled,
         colors = ButtonDefaults.buttonColors(
-          containerColor = LabCyan,
+          containerColor = probeAccent,
           contentColor = LabOnAccent,
           disabledContainerColor = LabSurfaceElevated,
           disabledContentColor = LabTextMuted,
@@ -2086,11 +2091,11 @@ private fun ProbeTextField(
     textStyle = MonoReadoutStyle.copy(fontSize = 11.sp, color = LabTextPrimary),
     keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
     colors = OutlinedTextFieldDefaults.colors(
-      focusedBorderColor = LabBorderFocused,
-      unfocusedBorderColor = LabBorderSubtle,
+      focusedBorderColor = probeAccent,
+      unfocusedBorderColor = LabTokens.colors.borderSubtle,
       focusedTextColor = LabTextPrimary,
       unfocusedTextColor = LabTextPrimary,
-      focusedLabelColor = LabCyan,
+      focusedLabelColor = probeAccent,
       unfocusedLabelColor = LabTextSecondary,
       errorBorderColor = LabDanger,
       errorLabelColor = LabDanger,

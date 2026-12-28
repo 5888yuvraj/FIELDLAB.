@@ -35,20 +35,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBorderSubtle
-import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabOnAccent
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
 import com.example.ui.theme.LabTextSecondary
 import com.example.ui.theme.MonoReadoutStyle
 import java.util.Locale
+
+private val tdAccent: Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val tdAccentContainer: Color
+  @Composable get() = tdAccent.copy(alpha = 0.16f)
 
 /**
  * Controller-connected playback controls card for the Layered Time-Domain Laboratory.
@@ -119,9 +124,9 @@ fun LayeredTimeDomainPlaybackControls(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_td_controls_card"),
@@ -159,12 +164,12 @@ fun LayeredTimeDomainPlaybackControls(
           StatusPill(
             label = state.label,
             accent = when (state) {
-              LayeredTimeDomainPlaybackState.READY -> LabCyan
+              LayeredTimeDomainPlaybackState.READY -> tdAccent
               LayeredTimeDomainPlaybackState.RUNNING -> LabEmerald
               LayeredTimeDomainPlaybackState.PAUSED -> LabAmber
             },
             containerColor = when (state) {
-              LayeredTimeDomainPlaybackState.READY -> LabCyanContainer
+              LayeredTimeDomainPlaybackState.READY -> tdAccentContainer
               LayeredTimeDomainPlaybackState.RUNNING -> LabEmerald.copy(alpha = 0.16f)
               LayeredTimeDomainPlaybackState.PAUSED -> LabAmber.copy(alpha = 0.16f)
             },
@@ -182,7 +187,7 @@ fun LayeredTimeDomainPlaybackControls(
         TransportButton(
           label = "Play",
           enabled = canPlay,
-          containerColor = LabCyan,
+          containerColor = tdAccent,
           contentColor = LabOnAccent,
           contentDescription = "Start playback from ready state",
           onClick = onStart,
@@ -222,7 +227,7 @@ fun LayeredTimeDomainPlaybackControls(
         OutlinedButton(
           onClick = onStepSingle,
           enabled = canStep,
-          border = BorderStroke(1.dp, if (canStep) LabCyan.copy(alpha = 0.65f) else LabBorderSubtle),
+          border = BorderStroke(1.dp, if (canStep) tdAccent.copy(alpha = 0.65f) else LabTokens.colors.borderSubtle),
           contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
           modifier = Modifier
             .weight(1f)
@@ -235,7 +240,7 @@ fun LayeredTimeDomainPlaybackControls(
           Text(
             text = "Step",
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = if (canStep) LabCyan else LabTextMuted,
+            color = if (canStep) tdAccent else LabTextMuted,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis,
@@ -294,7 +299,7 @@ fun LayeredTimeDomainPlaybackControls(
           Text(
             text = formatSpeedMultiplier(uiState.simulationSpeed.multiplier),
             style = MonoReadoutStyle.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
-            color = LabCyan,
+            color = tdAccent,
             modifier = Modifier
               .semantics {
                 contentDescription =
@@ -345,7 +350,7 @@ fun LayeredTimeDomainPlaybackControls(
         TelemetryChip(
           label = "Sim Time",
           value = formatSiValue(uiState.simulationTimeSeconds, "s", decimals = 5),
-          accent = LabCyan,
+          accent = tdAccent,
           modifier = Modifier.testTag("layered_td_ctrl_time"),
         )
         TelemetryChip(
@@ -473,17 +478,17 @@ private fun SpeedPresetChip(
   modifier: Modifier = Modifier,
 ) {
   val bg = when {
-    isSelected && enabled -> LabCyanContainer
-    isSelected -> LabSurfaceElevated
-    else -> LabSurfaceElevated.copy(alpha = 0.65f)
+    isSelected && enabled -> tdAccentContainer
+    isSelected -> LabTokens.colors.surfaceElevated
+    else -> LabTokens.colors.surfaceElevated.copy(alpha = 0.65f)
   }
   val border = when {
-    isSelected && enabled -> LabCyan
-    isSelected -> LabBorderSubtle
-    else -> LabBorderSubtle.copy(alpha = 0.7f)
+    isSelected && enabled -> tdAccent
+    isSelected -> LabTokens.colors.borderSubtle
+    else -> LabTokens.colors.borderSubtle.copy(alpha = 0.7f)
   }
   val textColor = when {
-    isSelected && enabled -> LabCyan
+    isSelected && enabled -> tdAccent
     enabled -> LabTextPrimary
     else -> LabTextMuted
   }
@@ -491,7 +496,7 @@ private fun SpeedPresetChip(
     onClick = onClick,
     enabled = enabled,
     color = bg,
-    shape = RoundedCornerShape(10.dp),
+    shape = LabTokens.shapes.control,
     border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, border),
     modifier = modifier
       .defaultMinSize(minWidth = 56.dp, minHeight = 48.dp)

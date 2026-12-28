@@ -1,22 +1,22 @@
 package com.example.ui.waves
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,24 +29,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.R
-import com.example.ui.theme.LabBorderSubtle
-import com.example.ui.theme.LabCanvasBg
-import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
-import com.example.ui.theme.LabSurface
-import com.example.ui.theme.LabSurfaceElevated
-import com.example.ui.theme.LabTextSecondary
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabPresetChip
+import com.example.ui.designsystem.LabTokens
 import kotlinx.coroutines.isActive
 
 /** Available motion modes inside the Oscillations module. */
@@ -78,6 +70,42 @@ enum class OscillationsMode {
   WAVE_INTERFERENCE,
   CONSTRUCTIVE_INTERFERENCE,
   DESTRUCTIVE_INTERFERENCE,
+  WAVE_POLARIZATION,
+  NODES_ANTINODES,
+  NORMAL_MODES,
+  HARMONICS,
+  WAVE_PACKETS,
+  GROUP_VELOCITY,
+  PHASE_VELOCITY,
+  DISPERSION,
+  SPEED_OF_SOUND,
+  SOUND_INTENSITY,
+  SOUND_PRESSURE,
+  DECIBEL_SCALE,
+  PITCH_FREQUENCY,
+  TIMBRE_HARMONICS,
+  DOPPLER_EFFECT,
+  MOVING_SOURCE_DOPPLER,
+  MOVING_OBSERVER_DOPPLER,
+  BOTH_MOVING_DOPPLER,
+  SONIC_BOOM,
+  ECHOES,
+  REVERBERATION,
+  AIR_COLUMN_RESONANCE,
+  ORGAN_PIPES,
+  MUSICAL_INSTRUMENTS,
+  ULTRASOUND,
+  INFRASOUND,
+  SOUND_INSULATION,
+  ARCHITECTURAL_ACOUSTICS,
+  GAS_SHOCK_WAVES,
+  FOURIER_ANALYSIS,
+  MULTI_D_SUPERPOSITION,
+  NONLINEAR_WAVES,
+  SOLITONS,
+  KDV_EQUATION,
+  WAVE_TURBULENCE,
+  COUPLED_WAVE_SYSTEMS,
 }
 
 /** Internal sub-experience selector inside the existing String Waves mode. */
@@ -97,389 +125,374 @@ enum class StringWaveSubMode {
  */
 @Composable
 fun OscillationsScreen(
-  controller: ShmController = viewModel<ShmViewModel>().controller,
-  dampedController: DampedOscillatorController = viewModel<DampedOscillatorViewModel>().controller,
-  forcedController: ForcedOscillatorController = viewModel<ForcedOscillatorViewModel>().controller,
-  frequencyResponseController: FrequencyResponseController = viewModel<FrequencyResponseViewModel>().controller,
-  coupledController: CoupledOscillatorController = viewModel<CoupledOscillatorViewModel>().controller,
-  waveController: WaveController = viewModel<WaveViewModel>().controller,
-  waveInterferenceController: WaveInterferenceController = viewModel<WaveInterferenceViewModel>().controller,
-  waveStandingController: WaveStandingModesController = viewModel<WaveStandingModesViewModel>().controller,
-  pendulumController: SimplePendulumController = viewModel<SimplePendulumViewModel>().controller,
-  physicalPendulumController: PhysicalPendulumController = viewModel<PhysicalPendulumViewModel>().controller,
-  torsionalPendulumController: TorsionalPendulumController = viewModel<TorsionalPendulumViewModel>().controller,
-  coupledOscillatorsController: CoupledOscillatorsController = viewModel<CoupledOscillatorsViewModel>().controller,
-  coupledPendulumsController: CoupledPendulumsController = viewModel<CoupledPendulumsViewModel>().controller,
-  superpositionController: OscillationSuperpositionController = viewModel<OscillationSuperpositionViewModel>().controller,
-  beatsController: BeatsController = viewModel<BeatsViewModel>().controller,
-  lissajousController: LissajousFiguresController = viewModel<LissajousFiguresViewModel>().controller,
-  wavePropagationController: WavePropagationController = viewModel<WavePropagationViewModel>().controller,
-  waveTypesController: WaveTypesController = viewModel<WaveTypesViewModel>().controller,
-  waveEquationController: WaveEquationController = viewModel<WaveEquationViewModel>().controller,
-  wavePhaseController: WaveDisplacementPhaseController = viewModel<WaveDisplacementPhaseViewModel>().controller,
-  waveEnergyPowerController: WaveEnergyPowerController = viewModel<WaveEnergyPowerViewModel>().controller,
-  waveIntensityController: WaveIntensityController = viewModel<WaveIntensityViewModel>().controller,
-  waveSuperpositionController: WaveSuperpositionController = viewModel<WaveSuperpositionViewModel>().controller,
-  waveReflectionController: WaveReflectionController = viewModel<WaveReflectionViewModel>().controller,
-  waveTransmissionController: WaveTransmissionController = viewModel<WaveTransmissionViewModel>().controller,
-  waveDiffractionController: WaveDiffractionController = viewModel<WaveDiffractionViewModel>().controller,
-  waveRefractionController: WaveRefractionController = viewModel<WaveRefractionViewModel>().controller,
-  waveInterferenceLabController: WaveInterferenceLabController = viewModel<WaveInterferenceLabViewModel>().controller,
-  constructiveController: ConstructiveInterferenceController = viewModel<ConstructiveInterferenceViewModel>().controller,
-  destructiveController: DestructiveInterferenceController = viewModel<DestructiveInterferenceViewModel>().controller,
+  controller: ShmController? = null,
+  dampedController: DampedOscillatorController? = null,
+  forcedController: ForcedOscillatorController? = null,
+  frequencyResponseController: FrequencyResponseController? = null,
+  coupledController: CoupledOscillatorController? = null,
+  waveController: WaveController? = null,
+  waveInterferenceController: WaveInterferenceController? = null,
+  waveStandingController: WaveStandingModesController? = null,
+  pendulumController: SimplePendulumController? = null,
+  physicalPendulumController: PhysicalPendulumController? = null,
+  torsionalPendulumController: TorsionalPendulumController? = null,
+  coupledOscillatorsController: CoupledOscillatorsController? = null,
+  coupledPendulumsController: CoupledPendulumsController? = null,
+  superpositionController: OscillationSuperpositionController? = null,
+  beatsController: BeatsController? = null,
+  lissajousController: LissajousFiguresController? = null,
+  wavePropagationController: WavePropagationController? = null,
+  waveTypesController: WaveTypesController? = null,
+  waveEquationController: WaveEquationController? = null,
+  wavePhaseController: WaveDisplacementPhaseController? = null,
+  waveEnergyPowerController: WaveEnergyPowerController? = null,
+  waveIntensityController: WaveIntensityController? = null,
+  waveSuperpositionController: WaveSuperpositionController? = null,
+  waveReflectionController: WaveReflectionController? = null,
+  waveTransmissionController: WaveTransmissionController? = null,
+  waveDiffractionController: WaveDiffractionController? = null,
+  waveRefractionController: WaveRefractionController? = null,
+  waveInterferenceLabController: WaveInterferenceLabController? = null,
+  constructiveController: ConstructiveInterferenceController? = null,
+  destructiveController: DestructiveInterferenceController? = null,
+  wavePolarizationController: WavePolarizationController? = null,
+  nodesAntinodesController: NodesAntinodesController? = null,
+  normalModesController: NormalModesController? = null,
+  harmonicsController: HarmonicsController? = null,
+  wavePacketsController: WavePacketsController? = null,
+  groupVelocityController: GroupVelocityController? = null,
+  phaseVelocityController: PhaseVelocityController? = null,
+  dispersionController: DispersionController? = null,
+  speedOfSoundController: SpeedOfSoundController? = null,
+  soundIntensityController: SoundIntensityController? = null,
+  soundPressureController: SoundPressureController? = null,
+  decibelScaleController: DecibelScaleController? = null,
+  pitchFrequencyController: PitchFrequencyController? = null,
+  timbreHarmonicsController: TimbreHarmonicsController? = null,
+  dopplerEffectController: DopplerEffectController? = null,
+  movingSourceDopplerController: MovingSourceDopplerController? = null,
+  movingObserverDopplerController: MovingObserverDopplerController? = null,
+  bothMovingDopplerController: BothMovingDopplerController? = null,
+  sonicBoomController: SonicBoomController? = null,
+  echoesController: EchoesController? = null,
+  reverberationController: ReverberationController? = null,
+  airColumnResonanceController: AirColumnResonanceController? = null,
+  organPipesController: OrganPipesController? = null,
+  musicalInstrumentsController: MusicalInstrumentsController? = null,
+  ultrasoundController: UltrasoundController? = null,
+  infrasoundController: InfrasoundController? = null,
+  soundInsulationController: SoundInsulationController? = null,
+  architecturalAcousticsController: ArchitecturalAcousticsController? = null,
+  gasShockWavesController: GasShockWavesController? = null,
+  fourierAnalysisController: FourierAnalysisController? = null,
+  multiDSuperpositionController: MultiDSuperpositionController? = null,
+  nonlinearWavesController: NonlinearWavesController? = null,
+  solitonsController: SolitonsController? = null,
+  kdvEquationController: KdvEquationController? = null,
+  waveTurbulenceController: WaveTurbulenceController? = null,
+  coupledWaveSystemsController: CoupledWaveSystemsController? = null,
   initialMode: OscillationsMode = OscillationsMode.SHM,
   initialWaveSubMode: StringWaveSubMode = StringWaveSubMode.SINGLE_WAVE,
+  launchKey: String? = null,
   modifier: Modifier = Modifier,
 ) {
   var activeMode by rememberSaveable { mutableStateOf(initialMode) }
+  var activeWaveSubMode by rememberSaveable { mutableStateOf(initialWaveSubMode) }
+  var appliedLaunchKey by rememberSaveable { mutableStateOf<String?>(null) }
+  var showModeBrowser by rememberSaveable { mutableStateOf(false) }
+  var showInspectorSheet by rememberSaveable { mutableStateOf(false) }
+  var activeInspectorTab by rememberSaveable { mutableStateOf(OscillationsInspectorTab.THEORY) }
 
-  Column(
+  LaunchedEffect(launchKey, initialMode, initialWaveSubMode) {
+    if (launchKey != null && launchKey != appliedLaunchKey) {
+      appliedLaunchKey = launchKey
+      activeMode = initialMode
+      if (initialMode == OscillationsMode.STRING_WAVES) {
+        activeWaveSubMode = initialWaveSubMode
+      }
+    }
+  }
+
+  val colors = LabTokens.colors
+
+  BoxWithConstraints(
     modifier = modifier
       .fillMaxSize()
-      .background(LabCanvasBg)
+      .background(colors.canvasBg)
       .testTag("oscillations_screen"),
   ) {
-    MotionModeSelectorBar(
-      activeMode = activeMode,
-      onSelectMode = { activeMode = it },
-    )
+    val isWideLayout = maxWidth >= 720.dp
+    val inspectorWidth = (maxWidth * 0.34f).coerceIn(290.dp, 340.dp)
 
-    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-      when (activeMode) {
-        OscillationsMode.SHM -> ShmOscillatorContent(controller = controller)
-        OscillationsMode.DAMPED -> DampedOscillatorContent(controller = dampedController)
-        OscillationsMode.FORCED -> ForcedOscillatorContent(
-          controller = forcedController,
-          frequencyResponseController = frequencyResponseController,
-        )
-        OscillationsMode.COUPLED -> CoupledOscillatorContent(controller = coupledController)
-        OscillationsMode.STRING_WAVES -> WaveOscillatorContent(
-          controller = waveController,
-          interferenceController = waveInterferenceController,
-          standingController = waveStandingController,
-          initialSubMode = initialWaveSubMode,
-        )
-        OscillationsMode.PENDULUM -> SimplePendulumContent(controller = pendulumController)
-        OscillationsMode.PHYSICAL_PENDULUM -> PhysicalPendulumContent(controller = physicalPendulumController)
-        OscillationsMode.TORSIONAL_PENDULUM -> TorsionalPendulumContent(controller = torsionalPendulumController)
-        OscillationsMode.COUPLED_OSCILLATORS -> CoupledOscillatorsContent(controller = coupledOscillatorsController)
-        OscillationsMode.COUPLED_PENDULUMS -> CoupledPendulumsContent(controller = coupledPendulumsController)
-        OscillationsMode.SUPERPOSITION -> OscillationSuperpositionContent(controller = superpositionController)
-        OscillationsMode.BEATS -> BeatsContent(controller = beatsController)
-        OscillationsMode.LISSAJOUS_FIGURES -> LissajousFiguresContent(controller = lissajousController)
-        OscillationsMode.WAVE_PROPAGATION -> WavePropagationContent(controller = wavePropagationController)
-        OscillationsMode.WAVE_TYPES -> WaveTypesContent(controller = waveTypesController)
-        OscillationsMode.WAVE_EQUATION -> WaveEquationContent(controller = waveEquationController)
-        OscillationsMode.WAVE_DISPLACEMENT_PHASE -> WaveDisplacementPhaseContent(controller = wavePhaseController)
-        OscillationsMode.WAVE_ENERGY_POWER -> WaveEnergyPowerContent(controller = waveEnergyPowerController)
-        OscillationsMode.WAVE_INTENSITY -> WaveIntensityContent(controller = waveIntensityController)
-        OscillationsMode.WAVE_SUPERPOSITION -> WaveSuperpositionContent(controller = waveSuperpositionController)
-        OscillationsMode.WAVE_REFLECTION -> WaveReflectionContent(controller = waveReflectionController)
-        OscillationsMode.WAVE_TRANSMISSION -> WaveTransmissionContent(controller = waveTransmissionController)
-        OscillationsMode.WAVE_DIFFRACTION -> WaveDiffractionContent(controller = waveDiffractionController)
-        OscillationsMode.WAVE_REFRACTION -> WaveRefractionContent(controller = waveRefractionController)
-        OscillationsMode.WAVE_INTERFERENCE -> WaveInterferenceLabContent(controller = waveInterferenceLabController)
-        OscillationsMode.CONSTRUCTIVE_INTERFERENCE -> ConstructiveInterferenceContent(controller = constructiveController)
-        OscillationsMode.DESTRUCTIVE_INTERFERENCE -> DestructiveInterferenceContent(controller = destructiveController)
+    val openInspector: (OscillationsInspectorTab) -> Unit = { tab ->
+      activeInspectorTab = tab
+      if (!isWideLayout) {
+        showInspectorSheet = true
       }
     }
-  }
-}
 
-@Composable
-private fun MotionModeSelectorBar(
-  activeMode: OscillationsMode,
-  onSelectMode: (OscillationsMode) -> Unit,
-) {
-  Surface(
-    color = LabSurface,
-    border = BorderStroke(1.dp, LabBorderSubtle),
-    modifier = Modifier
-      .fillMaxWidth()
-      .testTag("oscillations_mode_selector"),
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 10.dp, vertical = 4.dp),
-      verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Row(modifier = Modifier.fillMaxSize()) {
+      Column(
+        modifier = Modifier
+          .weight(1f)
+          .fillMaxHeight()
+          .background(colors.canvasBg),
       ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_shm),
-          selected = activeMode == OscillationsMode.SHM,
-          onClick = { onSelectMode(OscillationsMode.SHM) },
-          testTag = "oscillations_mode_shm_tab",
-          modifier = Modifier.weight(1f),
+        OscillationsWorkspaceHeader(
+          activeMode = activeMode,
+          onOpenModeBrowser = { showModeBrowser = true },
+          onOpenTheory = { openInspector(OscillationsInspectorTab.THEORY) },
+          onOpenInspector = { openInspector(OscillationsInspectorTab.CONTROLS) },
+          showInspectorAction = !isWideLayout,
         )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_damped),
-          selected = activeMode == OscillationsMode.DAMPED,
-          onClick = { onSelectMode(OscillationsMode.DAMPED) },
-          testTag = "oscillations_mode_damped_tab",
-          modifier = Modifier.weight(1f),
+
+        OscillationsQuickModeStrip(
+          activeMode = activeMode,
+          onSelectMode = { activeMode = it },
+          onOpenAllModes = { showModeBrowser = true },
         )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_forced),
-          selected = activeMode == OscillationsMode.FORCED,
-          onClick = { onSelectMode(OscillationsMode.FORCED) },
-          testTag = "oscillations_mode_forced_tab",
-          modifier = Modifier.weight(1f),
-        )
+
+        // Lazily resolve only the active mode's ViewModel so inactive modes never initialize eagerly
+        // while preserving ViewModelStoreOwner retention across mode switches.
+        Box(
+          modifier = Modifier
+            .weight(1f)
+            .fillMaxWidth(),
+        ) {
+          when (activeMode) {
+            OscillationsMode.SHM -> ShmOscillatorContent(
+              controller = controller ?: viewModel<ShmViewModel>().controller,
+            )
+            OscillationsMode.DAMPED -> DampedOscillatorContent(
+              controller = dampedController ?: viewModel<DampedOscillatorViewModel>().controller,
+            )
+            OscillationsMode.FORCED -> ForcedOscillatorContent(
+              controller = forcedController ?: viewModel<ForcedOscillatorViewModel>().controller,
+              frequencyResponseController = frequencyResponseController ?: viewModel<FrequencyResponseViewModel>().controller,
+            )
+            OscillationsMode.COUPLED -> CoupledOscillatorContent(
+              controller = coupledController ?: viewModel<CoupledOscillatorViewModel>().controller,
+            )
+            OscillationsMode.STRING_WAVES -> WaveOscillatorContent(
+              controller = waveController ?: viewModel<WaveViewModel>().controller,
+              interferenceController = waveInterferenceController ?: viewModel<WaveInterferenceViewModel>().controller,
+              standingController = waveStandingController ?: viewModel<WaveStandingModesViewModel>().controller,
+              subMode = activeWaveSubMode,
+              onSelectSubMode = { activeWaveSubMode = it },
+            )
+            OscillationsMode.PENDULUM -> SimplePendulumContent(
+              controller = pendulumController ?: viewModel<SimplePendulumViewModel>().controller,
+            )
+            OscillationsMode.PHYSICAL_PENDULUM -> PhysicalPendulumContent(
+              controller = physicalPendulumController ?: viewModel<PhysicalPendulumViewModel>().controller,
+            )
+            OscillationsMode.TORSIONAL_PENDULUM -> TorsionalPendulumContent(
+              controller = torsionalPendulumController ?: viewModel<TorsionalPendulumViewModel>().controller,
+            )
+            OscillationsMode.COUPLED_OSCILLATORS -> CoupledOscillatorsContent(
+              controller = coupledOscillatorsController ?: viewModel<CoupledOscillatorsViewModel>().controller,
+            )
+            OscillationsMode.COUPLED_PENDULUMS -> CoupledPendulumsContent(
+              controller = coupledPendulumsController ?: viewModel<CoupledPendulumsViewModel>().controller,
+            )
+            OscillationsMode.SUPERPOSITION -> OscillationSuperpositionContent(
+              controller = superpositionController ?: viewModel<OscillationSuperpositionViewModel>().controller,
+            )
+            OscillationsMode.BEATS -> BeatsContent(
+              controller = beatsController ?: viewModel<BeatsViewModel>().controller,
+            )
+            OscillationsMode.LISSAJOUS_FIGURES -> LissajousFiguresContent(
+              controller = lissajousController ?: viewModel<LissajousFiguresViewModel>().controller,
+            )
+            OscillationsMode.WAVE_PROPAGATION -> WavePropagationContent(
+              controller = wavePropagationController ?: viewModel<WavePropagationViewModel>().controller,
+            )
+            OscillationsMode.WAVE_TYPES -> WaveTypesContent(
+              controller = waveTypesController ?: viewModel<WaveTypesViewModel>().controller,
+            )
+            OscillationsMode.WAVE_EQUATION -> WaveEquationContent(
+              controller = waveEquationController ?: viewModel<WaveEquationViewModel>().controller,
+            )
+            OscillationsMode.WAVE_DISPLACEMENT_PHASE -> WaveDisplacementPhaseContent(
+              controller = wavePhaseController ?: viewModel<WaveDisplacementPhaseViewModel>().controller,
+            )
+            OscillationsMode.WAVE_ENERGY_POWER -> WaveEnergyPowerContent(
+              controller = waveEnergyPowerController ?: viewModel<WaveEnergyPowerViewModel>().controller,
+            )
+            OscillationsMode.WAVE_INTENSITY -> WaveIntensityContent(
+              controller = waveIntensityController ?: viewModel<WaveIntensityViewModel>().controller,
+            )
+            OscillationsMode.WAVE_SUPERPOSITION -> WaveSuperpositionContent(
+              controller = waveSuperpositionController ?: viewModel<WaveSuperpositionViewModel>().controller,
+            )
+            OscillationsMode.WAVE_REFLECTION -> WaveReflectionContent(
+              controller = waveReflectionController ?: viewModel<WaveReflectionViewModel>().controller,
+            )
+            OscillationsMode.WAVE_TRANSMISSION -> WaveTransmissionContent(
+              controller = waveTransmissionController ?: viewModel<WaveTransmissionViewModel>().controller,
+            )
+            OscillationsMode.WAVE_DIFFRACTION -> WaveDiffractionContent(
+              controller = waveDiffractionController ?: viewModel<WaveDiffractionViewModel>().controller,
+            )
+            OscillationsMode.WAVE_REFRACTION -> WaveRefractionContent(
+              controller = waveRefractionController ?: viewModel<WaveRefractionViewModel>().controller,
+            )
+            OscillationsMode.WAVE_INTERFERENCE -> WaveInterferenceLabContent(
+              controller = waveInterferenceLabController ?: viewModel<WaveInterferenceLabViewModel>().controller,
+            )
+            OscillationsMode.CONSTRUCTIVE_INTERFERENCE -> ConstructiveInterferenceContent(
+              controller = constructiveController ?: viewModel<ConstructiveInterferenceViewModel>().controller,
+            )
+            OscillationsMode.DESTRUCTIVE_INTERFERENCE -> DestructiveInterferenceContent(
+              controller = destructiveController ?: viewModel<DestructiveInterferenceViewModel>().controller,
+            )
+            OscillationsMode.WAVE_POLARIZATION -> WavePolarizationContent(
+              controller = wavePolarizationController ?: viewModel<WavePolarizationViewModel>().controller,
+            )
+            OscillationsMode.NODES_ANTINODES -> NodesAntinodesContent(
+              controller = nodesAntinodesController ?: viewModel<NodesAntinodesViewModel>().controller,
+            )
+            OscillationsMode.NORMAL_MODES -> NormalModesContent(
+              controller = normalModesController ?: viewModel<NormalModesViewModel>().controller,
+            )
+            OscillationsMode.HARMONICS -> HarmonicsContent(
+              controller = harmonicsController ?: viewModel<HarmonicsViewModel>().controller,
+            )
+            OscillationsMode.WAVE_PACKETS -> WavePacketsContent(
+              controller = wavePacketsController ?: viewModel<WavePacketsViewModel>().controller,
+            )
+            OscillationsMode.GROUP_VELOCITY -> GroupVelocityContent(
+              controller = groupVelocityController ?: viewModel<GroupVelocityViewModel>().controller,
+            )
+            OscillationsMode.PHASE_VELOCITY -> PhaseVelocityContent(
+              controller = phaseVelocityController ?: viewModel<PhaseVelocityViewModel>().controller,
+            )
+            OscillationsMode.DISPERSION -> DispersionContent(
+              controller = dispersionController ?: viewModel<DispersionViewModel>().controller,
+            )
+            OscillationsMode.SPEED_OF_SOUND -> SpeedOfSoundContent(
+              controller = speedOfSoundController ?: viewModel<SpeedOfSoundViewModel>().controller,
+            )
+            OscillationsMode.SOUND_INTENSITY -> SoundIntensityContent(
+              controller = soundIntensityController ?: viewModel<SoundIntensityViewModel>().controller,
+            )
+            OscillationsMode.SOUND_PRESSURE -> SoundPressureContent(
+              controller = soundPressureController ?: viewModel<SoundPressureViewModel>().controller,
+            )
+            OscillationsMode.DECIBEL_SCALE -> DecibelScaleContent(
+              controller = decibelScaleController ?: viewModel<DecibelScaleViewModel>().controller,
+            )
+            OscillationsMode.PITCH_FREQUENCY -> PitchFrequencyContent(
+              controller = pitchFrequencyController ?: viewModel<PitchFrequencyViewModel>().controller,
+            )
+            OscillationsMode.TIMBRE_HARMONICS -> TimbreHarmonicsContent(
+              controller = timbreHarmonicsController ?: viewModel<TimbreHarmonicsViewModel>().controller,
+            )
+            OscillationsMode.DOPPLER_EFFECT -> DopplerEffectContent(
+              controller = dopplerEffectController ?: viewModel<DopplerEffectViewModel>().controller,
+            )
+            OscillationsMode.MOVING_SOURCE_DOPPLER -> MovingSourceDopplerContent(
+              controller = movingSourceDopplerController ?: viewModel<MovingSourceDopplerViewModel>().controller,
+            )
+            OscillationsMode.MOVING_OBSERVER_DOPPLER -> MovingObserverDopplerContent(
+              controller = movingObserverDopplerController ?: viewModel<MovingObserverDopplerViewModel>().controller,
+            )
+            OscillationsMode.BOTH_MOVING_DOPPLER -> BothMovingDopplerContent(
+              controller = bothMovingDopplerController ?: viewModel<BothMovingDopplerViewModel>().controller,
+            )
+            OscillationsMode.SONIC_BOOM -> SonicBoomContent(
+              controller = sonicBoomController ?: viewModel<SonicBoomViewModel>().controller,
+            )
+            OscillationsMode.ECHOES -> EchoesContent(
+              controller = echoesController ?: viewModel<EchoesViewModel>().controller,
+            )
+            OscillationsMode.REVERBERATION -> ReverberationContent(
+              controller = reverberationController ?: viewModel<ReverberationViewModel>().controller,
+            )
+            OscillationsMode.AIR_COLUMN_RESONANCE -> AirColumnResonanceContent(
+              controller = airColumnResonanceController ?: viewModel<AirColumnResonanceViewModel>().controller,
+            )
+            OscillationsMode.ORGAN_PIPES -> OrganPipesContent(
+              controller = organPipesController ?: viewModel<OrganPipesViewModel>().controller,
+            )
+            OscillationsMode.MUSICAL_INSTRUMENTS -> MusicalInstrumentsContent(
+              controller = musicalInstrumentsController ?: viewModel<MusicalInstrumentsViewModel>().controller,
+            )
+            OscillationsMode.ULTRASOUND -> UltrasoundContent(
+              controller = ultrasoundController ?: viewModel<UltrasoundViewModel>().controller,
+            )
+            OscillationsMode.INFRASOUND -> InfrasoundContent(
+              controller = infrasoundController ?: viewModel<InfrasoundViewModel>().controller,
+            )
+            OscillationsMode.SOUND_INSULATION -> SoundInsulationContent(
+              controller = soundInsulationController ?: viewModel<SoundInsulationViewModel>().controller,
+            )
+            OscillationsMode.ARCHITECTURAL_ACOUSTICS -> ArchitecturalAcousticsContent(
+              controller = architecturalAcousticsController ?: viewModel<ArchitecturalAcousticsViewModel>().controller,
+            )
+            OscillationsMode.GAS_SHOCK_WAVES -> GasShockWavesContent(
+              controller = gasShockWavesController ?: viewModel<GasShockWavesViewModel>().controller,
+            )
+            OscillationsMode.FOURIER_ANALYSIS -> FourierAnalysisContent(
+              controller = fourierAnalysisController ?: viewModel<FourierAnalysisViewModel>().controller,
+            )
+            OscillationsMode.MULTI_D_SUPERPOSITION -> MultiDSuperpositionContent(
+              controller = multiDSuperpositionController ?: viewModel<MultiDSuperpositionViewModel>().controller,
+            )
+            OscillationsMode.NONLINEAR_WAVES -> NonlinearWavesContent(
+              controller = nonlinearWavesController ?: viewModel<NonlinearWavesViewModel>().controller,
+            )
+            OscillationsMode.SOLITONS -> SolitonsContent(
+              controller = solitonsController ?: viewModel<SolitonsViewModel>().controller,
+            )
+            OscillationsMode.KDV_EQUATION -> KdvEquationContent(
+              controller = kdvEquationController ?: viewModel<KdvEquationViewModel>().controller,
+            )
+            OscillationsMode.WAVE_TURBULENCE -> WaveTurbulenceContent(
+              controller = waveTurbulenceController ?: viewModel<WaveTurbulenceViewModel>().controller,
+            )
+            OscillationsMode.COUPLED_WAVE_SYSTEMS -> CoupledWaveSystemsContent(
+              controller = coupledWaveSystemsController ?: viewModel<CoupledWaveSystemsViewModel>().controller,
+            )
+          }
+        }
       }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_coupled),
-          selected = activeMode == OscillationsMode.COUPLED,
-          onClick = { onSelectMode(OscillationsMode.COUPLED) },
-          testTag = "oscillations_mode_coupled_tab",
-          modifier = Modifier.weight(1f),
+
+      if (isWideLayout) {
+        VerticalDivider(
+          thickness = LabTokens.shapes.dividerThickness,
+          color = colors.divider,
         )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_string_waves),
-          selected = activeMode == OscillationsMode.STRING_WAVES,
-          onClick = { onSelectMode(OscillationsMode.STRING_WAVES) },
-          testTag = "oscillations_mode_wave_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_coupled_w16),
-          selected = activeMode == OscillationsMode.COUPLED_OSCILLATORS,
-          onClick = { onSelectMode(OscillationsMode.COUPLED_OSCILLATORS) },
-          testTag = "oscillations_mode_coupled_w16_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_pendulum),
-          selected = activeMode == OscillationsMode.PENDULUM,
-          onClick = { onSelectMode(OscillationsMode.PENDULUM) },
-          testTag = "oscillations_mode_pendulum_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_physical_pendulum),
-          selected = activeMode == OscillationsMode.PHYSICAL_PENDULUM,
-          onClick = { onSelectMode(OscillationsMode.PHYSICAL_PENDULUM) },
-          testTag = "oscillations_mode_physical_pendulum_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_torsional_pendulum),
-          selected = activeMode == OscillationsMode.TORSIONAL_PENDULUM,
-          onClick = { onSelectMode(OscillationsMode.TORSIONAL_PENDULUM) },
-          testTag = "oscillations_mode_torsional_pendulum_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_coupled_pendulums),
-          selected = activeMode == OscillationsMode.COUPLED_PENDULUMS,
-          onClick = { onSelectMode(OscillationsMode.COUPLED_PENDULUMS) },
-          testTag = "oscillations_mode_coupled_pendulums_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_superposition),
-          selected = activeMode == OscillationsMode.SUPERPOSITION,
-          onClick = { onSelectMode(OscillationsMode.SUPERPOSITION) },
-          testTag = "oscillations_mode_superposition_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_beats),
-          selected = activeMode == OscillationsMode.BEATS,
-          onClick = { onSelectMode(OscillationsMode.BEATS) },
-          testTag = "oscillations_mode_beats_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_lissajous),
-          selected = activeMode == OscillationsMode.LISSAJOUS_FIGURES,
-          onClick = { onSelectMode(OscillationsMode.LISSAJOUS_FIGURES) },
-          testTag = "oscillations_mode_lissajous_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_propagation),
-          selected = activeMode == OscillationsMode.WAVE_PROPAGATION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_PROPAGATION) },
-          testTag = "oscillations_mode_wave_propagation_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_types),
-          selected = activeMode == OscillationsMode.WAVE_TYPES,
-          onClick = { onSelectMode(OscillationsMode.WAVE_TYPES) },
-          testTag = "oscillations_mode_wave_types_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_equation),
-          selected = activeMode == OscillationsMode.WAVE_EQUATION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_EQUATION) },
-          testTag = "oscillations_mode_wave_equation_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_phase),
-          selected = activeMode == OscillationsMode.WAVE_DISPLACEMENT_PHASE,
-          onClick = { onSelectMode(OscillationsMode.WAVE_DISPLACEMENT_PHASE) },
-          testTag = "oscillations_mode_wave_phase_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_energy_power),
-          selected = activeMode == OscillationsMode.WAVE_ENERGY_POWER,
-          onClick = { onSelectMode(OscillationsMode.WAVE_ENERGY_POWER) },
-          testTag = "oscillations_mode_wave_energy_power_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_intensity),
-          selected = activeMode == OscillationsMode.WAVE_INTENSITY,
-          onClick = { onSelectMode(OscillationsMode.WAVE_INTENSITY) },
-          testTag = "oscillations_mode_wave_intensity_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_superposition),
-          selected = activeMode == OscillationsMode.WAVE_SUPERPOSITION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_SUPERPOSITION) },
-          testTag = "oscillations_mode_wave_superposition_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_reflection),
-          selected = activeMode == OscillationsMode.WAVE_REFLECTION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_REFLECTION) },
-          testTag = "oscillations_mode_wave_reflection_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_transmission),
-          selected = activeMode == OscillationsMode.WAVE_TRANSMISSION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_TRANSMISSION) },
-          testTag = "oscillations_mode_wave_transmission_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_diffraction),
-          selected = activeMode == OscillationsMode.WAVE_DIFFRACTION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_DIFFRACTION) },
-          testTag = "oscillations_mode_wave_diffraction_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_refraction),
-          selected = activeMode == OscillationsMode.WAVE_REFRACTION,
-          onClick = { onSelectMode(OscillationsMode.WAVE_REFRACTION) },
-          testTag = "oscillations_mode_wave_refraction_tab",
-          modifier = Modifier.weight(1f),
-        )
-      }
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_wave_interference),
-          selected = activeMode == OscillationsMode.WAVE_INTERFERENCE,
-          onClick = { onSelectMode(OscillationsMode.WAVE_INTERFERENCE) },
-          testTag = "oscillations_mode_wave_interference_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_constructive_interference),
-          selected = activeMode == OscillationsMode.CONSTRUCTIVE_INTERFERENCE,
-          onClick = { onSelectMode(OscillationsMode.CONSTRUCTIVE_INTERFERENCE) },
-          testTag = "oscillations_mode_constructive_interference_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.osc_mode_destructive_interference),
-          selected = activeMode == OscillationsMode.DESTRUCTIVE_INTERFERENCE,
-          onClick = { onSelectMode(OscillationsMode.DESTRUCTIVE_INTERFERENCE) },
-          testTag = "oscillations_mode_destructive_interference_tab",
-          modifier = Modifier.weight(1f),
+        OscillationsInspectorPanel(
+          activeMode = activeMode,
+          activeTab = activeInspectorTab,
+          onSelectTab = { activeInspectorTab = it },
+          onOpenModeBrowser = { showModeBrowser = true },
+          modifier = Modifier
+            .width(inspectorWidth)
+            .fillMaxHeight(),
         )
       }
     }
-  }
-}
 
-@Composable
-private fun MotionModeTab(
-  label: String,
-  selected: Boolean,
-  onClick: () -> Unit,
-  testTag: String,
-  modifier: Modifier = Modifier,
-) {
-  Surface(
-    onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
-    modifier = modifier
-      .heightIn(min = 48.dp)
-      .testTag(testTag),
-  ) {
-    Box(
-      contentAlignment = Alignment.Center,
-      modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
-    ) {
-      Text(
-        text = label,
-        style = MaterialTheme.typography.titleSmall.copy(
-          fontSize = 10.sp,
-          lineHeight = 12.sp,
-          fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-        ),
-        color = if (selected) LabCyan else LabTextSecondary,
-        textAlign = TextAlign.Center,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
+    if (showModeBrowser) {
+      OscillationsModeBrowserSheet(
+        activeMode = activeMode,
+        onSelectMode = { activeMode = it },
+        onDismiss = { showModeBrowser = false },
+      )
+    }
+
+    if (!isWideLayout && showInspectorSheet) {
+      OscillationsInspectorSheet(
+        activeMode = activeMode,
+        activeTab = activeInspectorTab,
+        onSelectTab = { activeInspectorTab = it },
+        onOpenModeBrowser = {
+          showInspectorSheet = false
+          showModeBrowser = true
+        },
+        onDismiss = { showInspectorSheet = false },
       )
     }
   }
@@ -917,49 +930,57 @@ private fun WaveOscillatorContent(
   controller: WaveController,
   interferenceController: WaveInterferenceController,
   standingController: WaveStandingModesController,
-  initialSubMode: StringWaveSubMode = StringWaveSubMode.SINGLE_WAVE,
+  subMode: StringWaveSubMode,
+  onSelectSubMode: (StringWaveSubMode) -> Unit,
 ) {
-  var subMode by rememberSaveable { mutableStateOf(initialSubMode) }
 
   Column(
     modifier = Modifier
       .fillMaxSize()
       .testTag("wave_mode_content"),
   ) {
-    // Internal sub-mode selector: Single Wave (default), Superposition & Interference, Standing Waves
+    val wavesAccent = LabTokens.colors.branches.accentFor(LabBranchId.OSCILLATIONS_WAVES)
     Surface(
-      color = LabSurface,
-      border = BorderStroke(1.dp, LabBorderSubtle),
+      color = LabTokens.colors.surface,
       modifier = Modifier
         .fillMaxWidth()
         .testTag("wave_submode_selector"),
     ) {
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 10.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        MotionModeTab(
-          label = stringResource(R.string.wave_submode_single),
-          selected = subMode == StringWaveSubMode.SINGLE_WAVE,
-          onClick = { subMode = StringWaveSubMode.SINGLE_WAVE },
-          testTag = "wave_submode_single_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.wave_submode_interference),
-          selected = subMode == StringWaveSubMode.INTERFERENCE,
-          onClick = { subMode = StringWaveSubMode.INTERFERENCE },
-          testTag = "wave_submode_interference_tab",
-          modifier = Modifier.weight(1f),
-        )
-        MotionModeTab(
-          label = stringResource(R.string.wave_submode_standing),
-          selected = subMode == StringWaveSubMode.STANDING_WAVES,
-          onClick = { subMode = StringWaveSubMode.STANDING_WAVES },
-          testTag = "wave_submode_standing_tab",
-          modifier = Modifier.weight(1f),
+      Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = LabTokens.spacing.xs, vertical = LabTokens.spacing.xxs),
+          horizontalArrangement = Arrangement.spacedBy(LabTokens.spacing.xs),
+        ) {
+          LabPresetChip(
+            label = stringResource(R.string.wave_submode_single),
+            selected = subMode == StringWaveSubMode.SINGLE_WAVE,
+            accentColor = wavesAccent,
+            onClick = { onSelectSubMode(StringWaveSubMode.SINGLE_WAVE) },
+            testTag = "wave_submode_single_tab",
+            modifier = Modifier.weight(1f),
+          )
+          LabPresetChip(
+            label = stringResource(R.string.wave_submode_interference),
+            selected = subMode == StringWaveSubMode.INTERFERENCE,
+            accentColor = wavesAccent,
+            onClick = { onSelectSubMode(StringWaveSubMode.INTERFERENCE) },
+            testTag = "wave_submode_interference_tab",
+            modifier = Modifier.weight(1f),
+          )
+          LabPresetChip(
+            label = stringResource(R.string.wave_submode_standing),
+            selected = subMode == StringWaveSubMode.STANDING_WAVES,
+            accentColor = wavesAccent,
+            onClick = { onSelectSubMode(StringWaveSubMode.STANDING_WAVES) },
+            testTag = "wave_submode_standing_tab",
+            modifier = Modifier.weight(1f),
+          )
+        }
+        HorizontalDivider(
+          thickness = LabTokens.shapes.dividerThickness,
+          color = LabTokens.colors.divider,
         )
       }
     }
@@ -3546,6 +3567,108 @@ private fun DestructiveInterferenceContent(
         )
 
         DestructiveEquationsCard(
+          expanded = uiState.isEquationsExpanded,
+          onToggleExpanded = { controller.toggleEquationsExpanded() },
+        )
+      }
+    }
+
+    ShmPlaybackBar(
+      playbackState = uiState.playbackState,
+      onStart = { controller.start() },
+      onPause = { controller.pause() },
+      onResume = { controller.resume() },
+      onReset = { controller.reset() },
+    )
+  }
+}
+
+@Composable
+private fun WavePolarizationContent(
+  controller: WavePolarizationController,
+) {
+  val uiState by controller.uiState.collectAsStateWithLifecycle()
+  val lifecycleOwner = LocalLifecycleOwner.current
+
+  LaunchedEffect(controller) {
+    controller.onFrameLoopStarted()
+    try {
+      while (isActive) {
+        withFrameNanos { frameTimeNanos ->
+          controller.onAnimationFrame(frameTimeNanos)
+        }
+      }
+    } finally {
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  DisposableEffect(lifecycleOwner, controller) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+        controller.onVisibilityLost()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      controller.onFrameLoopStopped()
+    }
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .testTag("w36_wave_polarization_mode_content"),
+  ) {
+    Box(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth(),
+      contentAlignment = Alignment.TopCenter,
+    ) {
+      Column(
+        modifier = Modifier
+          .widthIn(max = 720.dp)
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        WavePolarization3DFieldCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WavePolarizationMalusCard(
+          controller = controller,
+          uiState = uiState,
+        )
+
+        WavePolarizationBrewsterCard(
+          uiState = uiState,
+        )
+
+        WavePolarizationMeasurementsCard(
+          uiState = uiState,
+        )
+
+        WavePolarizationControlsCard(
+          uiState = uiState,
+          onSelectPreset = { controller.applyPreset(it) },
+          onIncidentKindChange = { controller.applyParameters(incidentKind = it) },
+          onAmplitudeXChange = { controller.applyParameters(amplitudeX = it) },
+          onAmplitudeYChange = { controller.applyParameters(amplitudeY = it) },
+          onPhaseChange = { controller.applyParameters(phaseDiffDeg = it) },
+          onPolarizerAxisChange = { controller.applyParameters(polarizerAxisDeg = it) },
+          onAnalyzerAxisChange = { controller.applyParameters(analyzerAxisDeg = it) },
+          onN1Change = { controller.applyParameters(refractiveIndex1 = it) },
+          onN2Change = { controller.applyParameters(refractiveIndex2 = it) },
+          onIncidentAngleChange = { controller.applyParameters(incidentAngleDeg = it) },
+          onSpeedChange = { controller.setPlaybackSpeed(it) },
+        )
+
+        WavePolarizationEquationsCard(
           expanded = uiState.isEquationsExpanded,
           onToggleExpanded = { controller.toggleEquationsExpanded() },
         )

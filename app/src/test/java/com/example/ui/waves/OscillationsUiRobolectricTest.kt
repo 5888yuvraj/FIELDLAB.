@@ -1,11 +1,13 @@
 package com.example.ui.waves
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import com.example.FieldLabRoot
 import com.example.physics.waves.OscillatorIntegratorType
 import com.example.ui.theme.FieldLabTheme
@@ -36,21 +38,42 @@ class OscillationsUiRobolectricTest {
     }
     composeTestRule.mainClock.advanceTimeByFrame()
 
-    // Electromagnetism is active by default on launch.
+    // Home Dashboard is active by default on launch.
+    composeTestRule.onNodeWithTag("home_dashboard_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_electromagnetism").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
+
+    // Open Electromagnetism from Home Dashboard.
+    composeTestRule.onNodeWithTag("home_card_electromagnetism").performSemanticsAction(SemanticsActions.OnClick)
+    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNodeWithTag("electromagnetism_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("preset_cyclotron_button").assertIsDisplayed()
     composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
 
-    // Switch to Oscillations module.
-    composeTestRule.onNodeWithTag("module_oscillations_tab").performClick()
+    // Return Home and open Oscillations module.
+    composeTestRule.onNodeWithTag("app_shell_home_button").performSemanticsAction(SemanticsActions.OnClick)
+    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.onNodeWithTag("home_card_oscillations").performSemanticsAction(SemanticsActions.OnClick)
+    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNodeWithTag("oscillations_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("shm_oscillator_canvas").assertIsDisplayed()
     composeTestRule.onNodeWithTag("shm_displacement_graph").assertIsDisplayed()
     composeTestRule.onNodeWithTag("electromagnetism_screen").assertDoesNotExist()
 
-    // Switch back to Electromagnetism module and verify existing controls are restored.
-    composeTestRule.onNodeWithTag("module_electromagnetism_tab").performClick()
+    // Return Home and reopen Electromagnetism module to confirm existing controls are restored.
+    composeTestRule.onNodeWithTag("app_shell_home_button").performSemanticsAction(SemanticsActions.OnClick)
+    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.onNodeWithTag("home_card_electromagnetism").performSemanticsAction(SemanticsActions.OnClick)
+    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNodeWithTag("electromagnetism_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("preset_cyclotron_button").assertIsDisplayed()

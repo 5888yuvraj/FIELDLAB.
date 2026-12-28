@@ -41,13 +41,14 @@ import com.example.physics.acoustics.AcousticFrequencySpacing
 import com.example.physics.acoustics.AcousticFrequencySweepResult
 import com.example.physics.acoustics.AcousticLayer
 import com.example.physics.acoustics.AttenuatedAcousticFrequencySweepResult
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBorderSubtle
 import com.example.ui.theme.LabCanvasBg
 import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
 import com.example.ui.theme.LabEmerald
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
@@ -83,9 +84,9 @@ fun LayeredAcousticDuctVisualizationCard(
 ) {
   val cd = stringResource(R.string.cd_layered_duct_canvas)
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -105,7 +106,7 @@ fun LayeredAcousticDuctVisualizationCard(
         Text(
           text = String.format(Locale.US, "t = %.4f s • %s", simulationTime, boundaryConditions.label),
           style = MonoReadoutStyle.copy(fontSize = 11.sp),
-          color = LabCyan,
+          color = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS),
         )
       }
 
@@ -346,7 +347,10 @@ fun LayeredAcousticDuctVisualizationCard(
           value = displayGain.toFloat(),
           onValueChange = { onDisplayGainChange(it.toDouble()) },
           valueRange = 0.25f..5.0f,
-          colors = SliderDefaults.colors(thumbColor = LabCyan, activeTrackColor = LabCyan),
+          colors = SliderDefaults.colors(
+            thumbColor = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS),
+            activeTrackColor = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS),
+          ),
           modifier = Modifier
             .weight(1f)
             .testTag("layered_display_gain_slider"),
@@ -374,9 +378,9 @@ fun LayeredAcousticPressureGraphCard(
 ) {
   val cd = stringResource(R.string.cd_layered_pressure_graph)
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -473,9 +477,9 @@ fun LayeredAcousticVelocityGraphCard(
 ) {
   val cd = stringResource(R.string.cd_layered_velocity_graph)
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(

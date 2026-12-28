@@ -48,21 +48,27 @@ import com.example.physics.acoustics.AcousticFrequencySpacing
 import com.example.physics.acoustics.AcousticIncidenceDirection
 import com.example.physics.acoustics.AcousticLayer
 import com.example.physics.acoustics.AcousticPropagationDirection
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBorderSubtle
 import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabOnAccent
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
 import com.example.ui.theme.LabTextSecondary
 import com.example.ui.theme.MonoReadoutStyle
 import java.util.Locale
+
+private val layeredAccent: androidx.compose.ui.graphics.Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val layeredAccentContainer: androidx.compose.ui.graphics.Color
+  @Composable get() = layeredAccent.copy(alpha = 0.16f)
 
 @Composable
 fun LayeredAcousticPlaybackCard(
@@ -74,9 +80,9 @@ fun LayeredAcousticPlaybackCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -97,7 +103,7 @@ fun LayeredAcousticPlaybackCard(
           color = when (uiState.playbackState) {
             AcousticPlaybackState.RUNNING -> LabEmerald.copy(alpha = 0.16f)
             AcousticPlaybackState.PAUSED -> LabAmber.copy(alpha = 0.16f)
-            AcousticPlaybackState.READY -> LabCyanContainer
+            AcousticPlaybackState.READY -> layeredAccentContainer
           },
           shape = RoundedCornerShape(8.dp),
         ) {
@@ -107,7 +113,7 @@ fun LayeredAcousticPlaybackCard(
             color = when (uiState.playbackState) {
               AcousticPlaybackState.RUNNING -> LabEmerald
               AcousticPlaybackState.PAUSED -> LabAmber
-              AcousticPlaybackState.READY -> LabCyan
+              AcousticPlaybackState.READY -> layeredAccent
             },
             modifier = Modifier
               .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -124,7 +130,7 @@ fun LayeredAcousticPlaybackCard(
           AcousticPlaybackState.READY -> {
             Button(
               onClick = onStart,
-              colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+              colors = ButtonDefaults.buttonColors(containerColor = layeredAccent, contentColor = LabOnAccent),
               modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
@@ -225,17 +231,17 @@ fun LayeredAcousticInterfaceAnalysisCard(
     stringResource(R.string.cd_layered_interface_expand)
   }
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Surface(
         onClick = onToggle,
-        color = LabSurfaceElevated,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, if (expanded) LabCyan else LabBorderSubtle),
+        color = LabTokens.colors.surfaceElevated,
+        shape = LabTokens.shapes.control,
+        border = BorderStroke(1.dp, if (expanded) layeredAccent else LabTokens.colors.borderSubtle),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -250,12 +256,12 @@ fun LayeredAcousticInterfaceAnalysisCard(
           Text(
             text = stringResource(R.string.layered_interface_title),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = if (expanded) LabCyan else LabTextPrimary,
+            color = if (expanded) layeredAccent else LabTextPrimary,
           )
           Text(
             text = if (expanded) "Hide ▲" else "Show ▼",
             style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
+            color = layeredAccent,
           )
         }
       }
@@ -371,17 +377,17 @@ fun LayeredAcousticFrequencyResponseCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Surface(
         onClick = onToggle,
-        color = LabSurfaceElevated,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, if (expanded) LabCyan else LabBorderSubtle),
+        color = LabTokens.colors.surfaceElevated,
+        shape = LabTokens.shapes.control,
+        border = BorderStroke(1.dp, if (expanded) layeredAccent else LabTokens.colors.borderSubtle),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -395,12 +401,12 @@ fun LayeredAcousticFrequencyResponseCard(
           Text(
             text = stringResource(R.string.layered_freq_title),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = if (expanded) LabCyan else LabTextPrimary,
+            color = if (expanded) layeredAccent else LabTextPrimary,
           )
           Text(
             text = if (expanded) "Hide ▲" else "Show ▼",
             style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
+            color = layeredAccent,
           )
         }
       }
@@ -485,7 +491,7 @@ fun LayeredAcousticFrequencyResponseCard(
               }
             },
             enabled = !uiState.isSweepInProgress,
-            colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+            colors = ButtonDefaults.buttonColors(containerColor = layeredAccent, contentColor = LabOnAccent),
             modifier = Modifier
               .fillMaxWidth()
               .heightIn(min = 48.dp)
@@ -498,7 +504,7 @@ fun LayeredAcousticFrequencyResponseCard(
                 modifier = Modifier.testTag("layered_freq_loading_indicator"),
               ) {
                 CircularProgressIndicator(
-                  color = LabCyan,
+                  color = layeredAccent,
                   strokeWidth = 2.dp,
                   modifier = Modifier.size(16.dp),
                 )
@@ -578,13 +584,13 @@ fun LayeredAcousticFrequencyResponseCard(
                 Text(
                   text = String.format(Locale.US, "Inspect: %.1f Hz", sample.frequencyHz),
                   style = MonoReadoutStyle.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
-                  color = LabCyan,
+                  color = layeredAccent,
                 )
                 Slider(
                   value = safeIdx.toFloat(),
                   onValueChange = { inspectedIndex = it.toInt().coerceIn(attSweep.samples.indices) },
                   valueRange = 0f..attSweep.samples.lastIndex.toFloat(),
-                  colors = SliderDefaults.colors(thumbColor = LabCyan, activeTrackColor = LabCyan),
+                  colors = SliderDefaults.colors(thumbColor = layeredAccent, activeTrackColor = layeredAccent),
                   modifier = Modifier
                     .weight(1f)
                     .testTag("layered_freq_inspect_slider"),
@@ -592,11 +598,11 @@ fun LayeredAcousticFrequencyResponseCard(
               }
             }
 
-            HorizontalDivider(color = LabBorderSubtle)
+            HorizontalDivider(color = LabTokens.colors.borderSubtle)
             Text(
               text = "Pressure-Amplitude Coefficients (dimensionless, complex magnitude)",
               style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 10.sp),
-              color = LabCyan,
+              color = layeredAccent,
             )
             LayeredMetricRow(
               label = "Pressure reflection |Rₚ| (∠Rₚ)",
@@ -758,17 +764,17 @@ fun LayeredAcousticAttenuationCard(
   val anyLossy = uiState.layerAttenuations.any { it.referenceAttenuationNpPerM > 0.0 }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Surface(
         onClick = onToggle,
-        color = LabSurfaceElevated,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, if (expanded) LabCyan else LabBorderSubtle),
+        color = LabTokens.colors.surfaceElevated,
+        shape = LabTokens.shapes.control,
+        border = BorderStroke(1.dp, if (expanded) layeredAccent else LabTokens.colors.borderSubtle),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -784,7 +790,7 @@ fun LayeredAcousticAttenuationCard(
             Text(
               text = stringResource(R.string.layered_att_title),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-              color = if (expanded) LabCyan else LabTextPrimary,
+              color = if (expanded) layeredAccent else LabTextPrimary,
             )
             Text(
               text = if (anyLossy) "Active attenuation configured" else "Lossless defaults (α_ref = 0 Np/m)",
@@ -795,7 +801,7 @@ fun LayeredAcousticAttenuationCard(
           Text(
             text = if (expanded) "Hide ▲" else "Show ▼",
             style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
+            color = layeredAccent,
           )
         }
       }
@@ -860,7 +866,7 @@ fun LayeredAcousticAttenuationCard(
                   Text(
                     text = "Layer ${idx + 1} (${layer.displayLabel(idx)})",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = LabCyan,
+                    color = layeredAccent,
                   )
                   Text(
                     text = String.format(
@@ -928,7 +934,7 @@ fun LayeredAcousticAttenuationCard(
                         onApplyLayerAttenuation(idx, alpha, fRef, expN)
                       }
                     },
-                    border = BorderStroke(1.dp, LabCyan.copy(alpha = 0.65f)),
+                    border = BorderStroke(1.dp, layeredAccent.copy(alpha = 0.65f)),
                     modifier = Modifier
                       .fillMaxWidth()
                       .heightIn(min = 48.dp)
@@ -937,7 +943,7 @@ fun LayeredAcousticAttenuationCard(
                     Text(
                       text = stringResource(R.string.layered_att_apply, idx + 1),
                       style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                      color = LabCyan,
+                      color = layeredAccent,
                     )
                   }
                 }
@@ -996,9 +1002,9 @@ fun LayeredAcousticLayerConfigCard(
   val parsedSum = layerCells.sumOf { it.trim().toIntOrNull() ?: 0 }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1071,7 +1077,7 @@ fun LayeredAcousticLayerConfigCard(
             Text(
               text = "Layer ${idx + 1} (${layerLabels[idx]})",
               style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-              color = LabCyan,
+              color = layeredAccent,
             )
             Row(
               modifier = Modifier.fillMaxWidth(),
@@ -1133,7 +1139,7 @@ fun LayeredAcousticLayerConfigCard(
           }
           onApplyLayers(l, a, nTot, built)
         },
-        colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+        colors = ButtonDefaults.buttonColors(containerColor = layeredAccent, contentColor = LabOnAccent),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -1168,9 +1174,9 @@ fun LayeredAcousticPulseCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1238,7 +1244,7 @@ fun LayeredAcousticPulseCard(
             onApplyPulse(amp, ctr, wid, direction, sourceLayer)
           }
         },
-        colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+        colors = ButtonDefaults.buttonColors(containerColor = layeredAccent, contentColor = LabOnAccent),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -1259,9 +1265,9 @@ fun LayeredAcousticBoundaryCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1305,9 +1311,9 @@ fun LayeredAcousticMeasurementsCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1341,9 +1347,9 @@ private fun LayeredChip(
 ) {
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
+    shape = LabTokens.shapes.control,
+    color = if (selected) layeredAccentContainer else LabTokens.colors.surfaceElevated,
+    border = BorderStroke(1.dp, if (selected) layeredAccent else LabTokens.colors.borderSubtle),
     modifier = modifier
       .heightIn(min = 48.dp)
       .testTag(testTag),
@@ -1358,7 +1364,7 @@ private fun LayeredChip(
           fontSize = 10.sp,
           fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         ),
-        color = if (selected) LabCyan else LabTextSecondary,
+        color = if (selected) layeredAccent else LabTextSecondary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )

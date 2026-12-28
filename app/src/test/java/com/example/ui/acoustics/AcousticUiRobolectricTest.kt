@@ -42,6 +42,8 @@ class AcousticUiRobolectricTest {
 
   private fun clickTag(tag: String) {
     composeTestRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+    Snapshot.sendApplyNotifications()
+    composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.mainClock.advanceTimeByFrame()
   }
 
@@ -55,25 +57,24 @@ class AcousticUiRobolectricTest {
     }
     composeTestRule.mainClock.advanceTimeByFrame()
 
-    // 1. Electromagnetism remains the default launch module.
-    composeTestRule.onNodeWithTag("module_selector_bar").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("module_electromagnetism_tab").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("module_oscillations_tab").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("module_acoustics_tab").assertIsDisplayed()
+    // 1. Home Dashboard is the default launch destination with all three branch cards visible.
+    composeTestRule.onNodeWithTag("home_dashboard_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_electromagnetism").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_oscillations").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_acoustics").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustics_screen").assertDoesNotExist()
     composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
 
-    // 2. Oscillations remains functional after adding Acoustics (all 5 modes preserved).
-    composeTestRule.onNodeWithTag("module_oscillations_tab").performClick()
-    composeTestRule.mainClock.advanceTimeByFrame()
+    // 2. Oscillations remains functional after adding Acoustics.
+    clickTag("home_card_oscillations")
     composeTestRule.onNodeWithTag("oscillations_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("oscillations_mode_shm_tab").assertIsDisplayed()
     composeTestRule.onNodeWithTag("oscillations_mode_wave_tab").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustics_screen").assertDoesNotExist()
 
-    // 3. Acoustics opens from the top-level module selector.
-    composeTestRule.onNodeWithTag("module_acoustics_tab").performClick()
-    composeTestRule.mainClock.advanceTimeByFrame()
+    // 3. Returning Home and opening Acoustics shows Acoustics exclusively.
+    clickTag("app_shell_home_button")
+    clickTag("home_card_acoustics")
     composeTestRule.onNodeWithTag("acoustics_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustic_duct_canvas").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustic_pressure_graph").assertIsDisplayed()
@@ -81,14 +82,15 @@ class AcousticUiRobolectricTest {
     composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
 
     // 4. Returning from Acoustics to Electromagnetism works cleanly.
-    composeTestRule.onNodeWithTag("module_electromagnetism_tab").performClick()
-    composeTestRule.mainClock.advanceTimeByFrame()
+    clickTag("app_shell_back_button")
+    clickTag("home_card_electromagnetism")
+    composeTestRule.onNodeWithTag("electromagnetism_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustics_screen").assertDoesNotExist()
     composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
 
     // 5. Returning to Oscillations preserves existing behavior.
-    composeTestRule.onNodeWithTag("module_oscillations_tab").performClick()
-    composeTestRule.mainClock.advanceTimeByFrame()
+    clickTag("app_shell_home_button")
+    clickTag("home_card_oscillations")
     composeTestRule.onNodeWithTag("oscillations_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("shm_mode_content").assertIsDisplayed()
   }

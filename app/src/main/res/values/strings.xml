@@ -817,4 +817,371 @@
     <string name="cd_w34_pattern_canvas">Far-field intensity graph marking destructive minima, residual intensity floor, and optional equal-amplitude complete-null comparison curve</string>
     <string name="cd_w34_equations_expand">Expand Destructive Interference equations, energy interpretation, and worked example panel</string>
     <string name="cd_w34_equations_collapse">Collapse Destructive Interference equations, energy interpretation, and worked example panel</string>
+
+    <!-- W36: Polarization of Waves -->
+    <string name="osc_mode_wave_polarization">Polarization</string>
+    <string name="w36_title_field">3D Transverse E-Field &amp; x–y Trajectory</string>
+    <string name="w36_field_note">Propagation (+z) is perpendicular to the E-field oscillation plane (x–y). Ideal longitudinal waves oscillate parallel to propagation and cannot exhibit ordinary transverse polarization.</string>
+    <string name="w36_title_malus">Polarizer, Analyzer &amp; Malus’s Law</string>
+    <string name="w36_title_brewster">Brewster’s Law · Reflection Polarization</string>
+    <string name="w36_preset_horizontal">Horiz 0°</string>
+    <string name="w36_preset_vertical">Vert 90°</string>
+    <string name="w36_preset_diagonal">Diag 45°</string>
+    <string name="w36_preset_circular">Circular</string>
+    <string name="w36_preset_elliptical">Elliptical</string>
+    <string name="w36_preset_unpolarized">Unpol</string>
+    <string name="w36_preset_crossed">Crossed</string>
+    <string name="w36_preset_parallel">Parallel</string>
+    <string name="w36_preset_brewster">Brewster</string>
+    <string name="w36_section_equations">Polarization States, Malus’s Law &amp; Brewster’s Law</string>
+    <string name="w36_eq_components_label">Orthogonal transverse field components</string>
+    <string name="w36_eq_malus_label">Ideal linear polarizer &amp; Malus’s law</string>
+    <string name="w36_eq_brewster_label">Brewster’s law (non-magnetic dielectric boundary)</string>
+    <string name="w36_concepts_body" formatted="false">Polarization describes the geometric trajectory of the transverse oscillation vector (such as electric field E) in the plane perpendicular to wave propagation (+z). Not all electromagnetic waves are linearly polarized: resolving E into perpendicular components Eₓ = Aₓ cos(ωt) and Eᵧ = Aᵧ cos(ωt + δ) yields linear polarization when δ = 0 or π (or when one amplitude vanishes), circular polarization when Aₓ = Aᵧ and δ = ±π/2, and elliptical polarization otherwise. Handedness (CW/CCW) is viewed looking back toward the source (+x right, +y up, +z toward observer): sin(δ) &gt; 0 is CW, sin(δ) &lt; 0 is CCW. Unpolarized light contains rapidly varying random orientations with no fixed phase relation. Ideal longitudinal waves (like sound in air) oscillate along the propagation direction and therefore cannot undergo ordinary transverse polarization. Polarizer &amp; analyzer: unpolarized light passing through one ideal linear polarizer loses half its average intensity (I₁ = I₀/2) and emerges linearly polarized along θ₁. Passing polarized light of intensity I₁ through an analyzer at angle θ₂ transmits I₂ = I₁ cos²(θ₂ − θ₁) (Malus’s law). Parallel axes (0°) transmit 100% of I₁; crossed axes (90°) block it completely. Brewster’s law: for isotropic, lossless, non-magnetic dielectric media (μ₁ = μ₂ = μ₀), the p-polarized reflection coefficient vanishes strictly at tan(θ_B) = n₂/n₁, where θ_B + θ_t = 90°. At θ_i = θ_B the reflected beam is 100% s-polarized (perpendicular to the plane of incidence), while the transmitted beam remains partially p-enriched. Worked example (air n₁ = 1.00 → glass n₂ = 1.50): θ_B = arctan(1.50) ≈ 56.3°, θ_t ≈ 33.7°, R_p = 0%, and DoP_R = 100%.</string>
+    <string name="cd_w36_field_canvas">Animated oblique 3D transverse electric-field wave propagating along +z alongside its synchronized x–y polarization trajectory plane</string>
+    <string name="cd_w36_malus_canvas">Ideal linear polarizer and analyzer transmission axis diagram paired with a live Malus’s law intensity graph from 0 to 180 degrees</string>
+    <string name="cd_w36_brewster_canvas">Brewster-angle dielectric reflection schematic showing incident, s-polarized reflected, and transmitted rays with live Fresnel reflectance bars</string>
+    <string name="cd_w36_equations_expand">Expand Polarization of Waves equations, assumptions, and worked example panel</string>
+    <string name="cd_w36_equations_collapse">Collapse Polarization of Waves equations, assumptions, and worked example panel</string>
+
+    <!-- Batch 37 (W37–W41 / W56–W60): Standing Wave Modes & Dispersion -->
+    <string name="osc_mode_nodes_antinodes">Nodes &amp; Antinodes</string>
+    <string name="osc_mode_normal_modes">Normal Modes</string>
+    <string name="osc_mode_harmonics">Harmonics</string>
+    <string name="osc_mode_wave_packets">Wave Packets</string>
+    <string name="osc_mode_group_velocity">Group Velocity</string>
+
+    <!-- Batch 38 (W42–W46 / W61, W62, W64–W66): Dispersion & Acoustic Fundamentals -->
+    <string name="osc_mode_phase_velocity">Phase Velocity</string>
+    <string name="osc_mode_dispersion">Dispersion</string>
+    <string name="osc_mode_speed_of_sound">Speed of Sound</string>
+    <string name="osc_mode_sound_intensity">Sound Intensity</string>
+    <string name="osc_mode_sound_pressure">Sound Pressure</string>
+
+    <!-- Batch 39 (W47–W51 / W67–W69, W71, W72): Acoustics & Doppler Effect -->
+    <string name="osc_mode_decibel_scale">Decibel Scale</string>
+    <string name="osc_mode_pitch_frequency">Pitch &amp; Frequency</string>
+    <string name="osc_mode_timbre_harmonics">Timbre &amp; Harmonics</string>
+    <string name="osc_mode_doppler_effect">Doppler Effect</string>
+    <string name="osc_mode_moving_source_doppler">Moving Source</string>
+
+    <!-- Batch 40 (W52–W61 / W73–W79, W81–W83): Doppler, Room Acoustics, Air Columns & Beyond-Audible -->
+    <string name="osc_mode_moving_observer_doppler">Moving Observer</string>
+    <string name="osc_mode_both_moving_doppler">Both Moving</string>
+    <string name="osc_mode_sonic_boom">Sonic Boom</string>
+    <string name="osc_mode_echoes">Echoes</string>
+    <string name="osc_mode_reverberation">Reverberation</string>
+    <string name="osc_mode_air_column_resonance">Air Column Res.</string>
+    <string name="osc_mode_organ_pipes">Organ Pipes</string>
+    <string name="osc_mode_musical_instruments">Instruments</string>
+    <string name="osc_mode_ultrasound">Ultrasound</string>
+    <string name="osc_mode_infrasound">Infrasound</string>
+
+    <!-- Batch 41 (W62–W71 / W85–W94): Sound Engineering & Advanced Wave Systems -->
+    <string name="osc_mode_sound_insulation">Sound Insulation</string>
+    <string name="osc_mode_arch_acoustics">Arch. Acoustics</string>
+    <string name="osc_mode_gas_shock">Gas Shocks</string>
+    <string name="osc_mode_fourier_analysis">Fourier Analysis</string>
+    <string name="osc_mode_multi_d_superposition">2D Superposition</string>
+    <string name="osc_mode_nonlinear_waves">Nonlinear Waves</string>
+    <string name="osc_mode_solitons">Solitons</string>
+    <string name="osc_mode_kdv_equation">KdV Equation</string>
+    <string name="osc_mode_wave_turbulence">Wave Turbulence</string>
+    <string name="osc_mode_coupled_wave_systems">Coupled Waves</string>
+
+    <!-- UI-3: App Shell & Home Dashboard -->
+    <string name="nav_back">Back to previous screen</string>
+    <string name="nav_home">Return to Home Dashboard</string>
+    <string name="home_brand_wordmark">FIELDLAB</string>
+    <string name="home_brand_tagline">VIRTUAL PHYSICS BENCH</string>
+    <string name="home_badge_offline">OFFLINE LAB</string>
+    <string name="home_badge_ready">READY</string>
+    <string name="home_hero_title">Interactive Physics Laboratory</string>
+    <string name="home_hero_subtitle">Explore electromagnetic fields, wave phenomena, and acoustics with real-time deterministic solvers directly on your device.</string>
+    <string name="home_section_modules">Laboratories</string>
+    <string name="home_section_modules_subtitle">Select an active branch to open its workbench</string>
+    <string name="home_action_open_workbench">Open workbench</string>
+    <string name="home_mod_em_title">Electromagnetism</string>
+    <string name="home_mod_em_desc">Interactive charged particles, electric and magnetic field zones, Lorentz trajectories, and live kinematic telemetry.</string>
+    <string name="home_mod_em_topics">FIELDS · LORENTZ · ORBITS</string>
+    <string name="home_mod_osc_title">Oscillations &amp; Waves</string>
+    <string name="home_mod_osc_desc">Harmonic motion, mechanical waves, phase, superposition, boundary behavior, interference, diffraction, and polarization.</string>
+    <string name="home_mod_osc_topics">SHM · INTERFERENCE · POLARIZATION</string>
+    <string name="home_mod_acoustics_title">Acoustics</string>
+    <string name="home_mod_acoustics_desc">One-dimensional staggered-grid pressure waves, uniform and layered media, impedance boundaries, and time-domain analysis.</string>
+    <string name="home_mod_acoustics_topics">PRESSURE · LAYERS · IMPEDANCE</string>
+    <string name="home_section_approach">Laboratory Approach</string>
+    <string name="home_principle_deterministic_title">DETERMINISTIC SOLVERS</string>
+    <string name="home_principle_deterministic_desc">Physics engines compute locally with explicit SI units and transparent model assumptions.</string>
+    <string name="home_principle_interactive_title">REAL-TIME INSPECTION</string>
+    <string name="home_principle_interactive_desc">Adjust parameters directly and observe synchronized spatial visualizations and live readouts.</string>
+    <string name="home_principle_offline_title">STRICTLY OFFLINE</string>
+    <string name="home_principle_offline_desc">No accounts, cloud services, or network calls. Everything runs self-contained on device.</string>
+    <string name="cd_home_offline_badge">Offline laboratory status badge</string>
+    <string name="cd_home_open_electromagnetism">Open Electromagnetism workbench</string>
+    <string name="cd_home_open_oscillations">Open Oscillations and Waves workbench</string>
+    <string name="cd_home_open_acoustics">Open Acoustics workbench</string>
+
+    <!-- UI-4: Electromagnetism Workspace Redesign -->
+    <string name="em_action_theory">Open theory panel</string>
+    <string name="em_action_inspector">Open inspector panel</string>
+    <string name="em_inspector_title">Inspector</string>
+    <string name="em_inspector_tab_controls">Controls</string>
+    <string name="em_inspector_tab_measurements">Measurements</string>
+    <string name="em_inspector_tab_theory">Theory</string>
+    <string name="em_inspector_close">Close inspector</string>
+    <string name="em_badge_tool_prefix">TOOL</string>
+    <string name="em_badge_objects_suffix">OBJ</string>
+    <string name="em_strip_open_metrics">View measurements</string>
+    <string name="em_controls_section_integrator">Numerical Integrator</string>
+    <string name="em_controls_integrator_subtitle">Fixed step dt = 1/240 s with magnetic substepping</string>
+    <string name="em_controls_boris_title">Boris Pusher</string>
+    <string name="em_controls_boris_sub">EM Default</string>
+    <string name="em_controls_rk4_title">RK4</string>
+    <string name="em_controls_rk4_sub">4-Stage</string>
+    <string name="em_controls_section_overlays">Canvas Overlays</string>
+    <string name="em_controls_e_grid">Electric field vector grid</string>
+    <string name="em_controls_velocity">Velocity vectors (green)</string>
+    <string name="em_controls_force">Net Lorentz force vectors (amber)</string>
+    <string name="em_controls_grid_spacing">Vector Grid Spacing</string>
+    <string name="em_controls_trail_length">Trail Length</string>
+    <string name="em_controls_softening">Coulomb Softening (ε)</string>
+    <string name="em_controls_section_placement">Placement Defaults</string>
+    <string name="em_controls_launch_pos">Launch +q</string>
+    <string name="em_controls_launch_pos_sub">+1.0 µC</string>
+    <string name="em_controls_launch_neg">Launch −q</string>
+    <string name="em_controls_launch_neg_sub">−1.0 µC</string>
+    <string name="em_controls_b_out">B-Zone ⊙ Out</string>
+    <string name="em_controls_b_out_sub">+Bz (+z)</string>
+    <string name="em_controls_b_in">B-Zone × In</string>
+    <string name="em_controls_b_in_sub">−Bz (−z)</string>
+    <string name="em_controls_footer">100% offline SI physics engine (m, kg, C, V/m, T, J). Magnetic substeps enforce ω·Δt ≤ 0.1 rad.</string>
+    <string name="em_meas_section_sim">Simulation State</string>
+    <string name="em_meas_section_selected">Selected Object</string>
+    <string name="em_meas_time">TIME</string>
+    <string name="em_meas_steps">STEPS</string>
+    <string name="em_meas_active_particles">PARTICLES</string>
+    <string name="em_meas_total_objects">OBJECTS</string>
+    <string name="em_meas_fps">FPS</string>
+    <string name="em_meas_scale">TIME SCALE</string>
+    <string name="em_meas_integrator">INTEGRATOR</string>
+    <string name="em_meas_substeps">MAX SUBSTEPS</string>
+    <string name="em_meas_total_ke">TOTAL KE</string>
+    <string name="em_meas_selected_none">No dynamic particle selected. Tap a particle on the canvas with Select to inspect its kinematics.</string>
+    <string name="em_meas_sel_ke">KINETIC ENERGY</string>
+    <string name="em_meas_sel_speed">SPEED</string>
+    <string name="em_meas_sel_charge">CHARGE</string>
+    <string name="em_theory_section_preset">Active Preset</string>
+    <string name="em_theory_cyclotron_desc">A positively charged particle enters a uniform magnetic field (+Bz out of screen). Magnetic force stays perpendicular to velocity, bending the path into a circular orbit with constant speed and kinetic energy.</string>
+    <string name="em_theory_selector_desc">Crossed uniform electric (+Y) and magnetic (+Z) fields cancel only when v₀ = E/B (1.0 m/s). Slower charges deflect upward; faster charges deflect downward.</string>
+    <string name="em_theory_dipole_desc">A negative test particle passes through a fixed electric dipole (+50 pC / −50 pC). Softened Coulomb interaction prevents singularities during close approach while conserving energy trend.</string>
+    <string name="em_theory_section_equations">Core Equations</string>
+    <string name="em_theory_eq_lorentz_label">Lorentz Force Law</string>
+    <string name="em_theory_eq_lorentz_exp">Determines acceleration of charge q in combined electric (E) and magnetic (B) fields. Magnetic force performs zero mechanical work.</string>
+    <string name="em_theory_eq_lorentz_assump">Non-relativistic · 2D plane (x, y) · Bz along ±z</string>
+    <string name="em_theory_eq_cyclo_label">Cyclotron Gyroradius</string>
+    <string name="em_theory_eq_cyclo_exp">Equates magnetic Lorentz force to centripetal force. Default preset yields r = 0.10 m for q = 1.0 µC, m = 1.0e−8 kg, v = 2.0 m/s, B = 0.20 T.</string>
+    <string name="em_theory_eq_selector_label">Velocity Selector Condition</string>
+    <string name="em_theory_eq_selector_exp">Straight-line equilibrium occurs when qE balances qvB. Default preset uses E = 0.08 V/m and B = 0.08 T giving v₀ = 1.0 m/s.</string>
+    <string name="em_theory_eq_coulomb_label">Softened Coulomb Interaction</string>
+    <string name="em_theory_eq_coulomb_exp">Pairwise electrostatic force with smoothing length ε prevents divergence as particle separation r approaches zero.</string>
+    <string name="em_theory_section_tools">Interaction Guide</string>
+    <string name="em_theory_tools_body">Select drags particles, charges, or field zones. Launch uses a slingshot drag to set initial velocity. +Q / −Q place fixed point charges. E-Zone and B-Zone drag rectangular uniform field regions. Delete removes the tapped object.</string>
+    <string name="cd_em_telemetry_strip">Live simulation telemetry strip. Tap to open Measurements inspector.</string>
+
+    <!-- UI-5: Oscillations & Waves Workspace Redesign -->
+    <string name="osc_action_theory">Open theory panel</string>
+    <string name="osc_action_inspector">Open inspector panel</string>
+    <string name="osc_action_close_browser">Close mode browser</string>
+    <string name="osc_action_clear_search">Clear search</string>
+    <string name="cd_osc_open_mode_picker">Current mode %1$s. Tap to browse all 63 modes.</string>
+    <string name="osc_browser_title">Modes</string>
+    <string name="osc_browser_search_hint">Search modes, topics, or equations…</string>
+    <string name="osc_browser_empty">No modes match your search.</string>
+    <string name="osc_badge_active">ACTIVE</string>
+    <string name="osc_inspector_title">Inspector</string>
+    <string name="osc_inspector_close">Close inspector</string>
+    <string name="osc_inspector_switch_mode">Browse all modes</string>
+    <string name="osc_inspector_controls_note">Interactive parameters, presets, and playback controls remain docked inside the active simulation workspace so every mode preserves its dedicated physics instruments.</string>
+    <string name="osc_inspector_meas_title">Active Mode Context</string>
+    <string name="osc_meas_active_mode">MODE</string>
+    <string name="osc_meas_catalog_count">CATALOG</string>
+    <string name="osc_meas_category">CATEGORY</string>
+    <string name="osc_inspector_meas_note">Live SI numerical telemetry, graphs, and readouts are updated directly inside the active simulation cards and canvases.</string>
+    <string name="osc_theory_relation_label">Governing Relation</string>
+    <string name="osc_theory_footer_note">Expanded worked examples, assumptions, and interactive concept guides remain available inside each simulation mode where provided.</string>
+
+    <string name="osc_quick_shm">SHM</string>
+    <string name="osc_quick_damped">Damped</string>
+    <string name="osc_quick_forced">Forced</string>
+    <string name="osc_quick_coupled">Coupled</string>
+    <string name="osc_quick_strings">Strings</string>
+
+    <string name="osc_cat_all">All</string>
+    <string name="osc_cat_core">Core Oscillators</string>
+    <string name="osc_cat_core_short">Core</string>
+    <string name="osc_cat_pendulums">Pendulums &amp; Coupled Systems</string>
+    <string name="osc_cat_pendulums_short">Pendulums</string>
+    <string name="osc_cat_superposition">Superposition &amp; Beats</string>
+    <string name="osc_cat_superposition_short">Beats</string>
+    <string name="osc_cat_wave_fundamentals">Wave Fundamentals &amp; Energy</string>
+    <string name="osc_cat_wave_fundamentals_short">Waves</string>
+    <string name="osc_cat_boundaries">Boundaries &amp; Optics</string>
+    <string name="osc_cat_boundaries_short">Optics</string>
+    <string name="osc_cat_interference">Wave Superposition &amp; Interference</string>
+    <string name="osc_cat_interference_short">Interference</string>
+
+    <string name="osc_sum_shm">Spring-mass harmonic motion with live phase, displacement graph, and energy conservation.</string>
+    <string name="osc_sum_damped">Underdamped, critically damped, and overdamped spring-mass-damper dynamics.</string>
+    <string name="osc_sum_forced">Driven damped oscillator with transient decay, steady-state response, and frequency sweep.</string>
+    <string name="osc_sum_coupled">Two-mass coupled oscillator with normal mode excitation and energy transfer.</string>
+    <string name="osc_sum_pendulum">Nonlinear simple pendulum comparing large-angle motion with small-angle period.</string>
+    <string name="osc_sum_physical_pendulum">Extended rigid-body pendulum with moment of inertia and equivalent length.</string>
+    <string name="osc_sum_torsional_pendulum">Rotational harmonic oscillator driven by a linear torsional restoring torque.</string>
+    <string name="osc_sum_coupled_w16">Generalized asymmetric two-mass coupled oscillator and energy exchange lab.</string>
+    <string name="osc_sum_coupled_pendulums">Twin pendulums linked by a coupling spring exhibiting beat-like energy transfer.</string>
+    <string name="osc_sum_superposition">Collinear addition of two harmonic oscillations with amplitude and phase controls.</string>
+    <string name="osc_sum_beats">Two close frequencies generating periodic amplitude modulation and beat frequency.</string>
+    <string name="osc_sum_lissajous">Orthogonal harmonic motions tracing phase-dependent 2D Lissajous curves.</string>
+    <string name="osc_sum_string_waves">1D string wave simulator covering single waves, interference, and standing modes.</string>
+    <string name="osc_sum_wave_propagation">Traveling wave speed, wavelength, frequency, and medium particle motion.</string>
+    <string name="osc_sum_wave_types">Side-by-side comparison of transverse and longitudinal wave particle motion.</string>
+    <string name="osc_sum_wave_equation">Traveling sinusoidal wave equation connecting wavenumber k, ω, and phase.</string>
+    <string name="osc_sum_wave_phase">Spatial and temporal displacement relationships with phase-difference markers.</string>
+    <string name="osc_sum_wave_energy_power">Mechanical wave energy density and average power transported along a string.</string>
+    <string name="osc_sum_wave_intensity">Spherical spreading intensity and inverse-square attenuation with distance.</string>
+    <string name="osc_sum_wave_superposition">Linear pulse and wave superposition demonstrating algebraic displacement sums.</string>
+    <string name="osc_sum_wave_reflection">Fixed-end and free-end boundary reflections with phase-inversion behavior.</string>
+    <string name="osc_sum_wave_transmission">Impedance-matched and mismatched wave reflection and transmission coefficients.</string>
+    <string name="osc_sum_wave_diffraction">Single-slit, double-slit envelope, circular Airy disc, and Fresnel diffraction regimes.</string>
+    <string name="osc_sum_wave_refraction">Snell’s law wave bending across speed boundaries with constant frequency.</string>
+    <string name="osc_sum_wave_interference">Two-source coherent wave interference showing path difference and fringe patterns.</string>
+    <string name="osc_sum_constructive">Focused exploration of in-phase constructive maxima and intensity enhancement.</string>
+    <string name="osc_sum_destructive">Focused exploration of opposite-phase cancellation, residual floors, and energy flow.</string>
+    <string name="osc_sum_wave_polarization">Transverse polarization states, Malus’s law polarizer-analyzer, and Brewster’s law.</string>
+    <string name="osc_sum_nodes_antinodes">Standing-wave node/antinode counts, λ/2 spacing, boundary conditions, and phase-flip probe.</string>
+    <string name="osc_sum_normal_modes">Linear superposition of orthogonal eigenmodes with exact modal energy partition.</string>
+    <string name="osc_sum_harmonics">Harmonic series H1–H8 synthesis, overtones, forbidden even harmonics, and THD spectrum.</string>
+    <string name="osc_sum_wave_packets">Gaussian wave packet localization, k-space Fourier spectrum, and dispersive spreading.</string>
+    <string name="osc_sum_group_velocity">Phase velocity vs. group velocity across five dispersion relations with beat envelope.</string>
+    <string name="osc_sum_phase_velocity">Constant-phase crest speed v_p = ω/k across refractive media, deep water, and waveguides.</string>
+    <string name="osc_sum_dispersion">Cauchy chromatic dispersion n(λ), Abbe number, Snell refraction fan, and RGB speed race.</string>
+    <string name="osc_sum_speed_of_sound">Speed of sound across gases, liquids, and solids with temperature and pulse-race views.</string>
+    <string name="osc_sum_sound_intensity">Inverse-square intensity I = P/(4πr²), dB scale, incoherent source sum, and loudness.</string>
+    <string name="osc_sum_sound_pressure">Acoustic pressure Δp, impedance Z = ρc, SPL, and 90° quadrature with displacement.</string>
+    <string name="osc_sum_decibel_scale">Logarithmic dB power/amplitude ratios, reference ladder, and incoherent level sum.</string>
+    <string name="osc_sum_pitch_frequency">Logarithmic MIDI pitch mapping, octaves, cents error, and 12-TET vs. Just intervals.</string>
+    <string name="osc_sum_timbre_harmonics">Instrument partial spectra, spectral centroid, inharmonicity, and attack/decay envelopes.</string>
+    <string name="osc_sum_doppler_effect">General acoustic Doppler shift with source/observer motion and oblique angle θ.</string>
+    <string name="osc_sum_moving_source_doppler">Focused moving-source wavelength compression and approach/recede shift asymmetry.</string>
+    <string name="osc_sum_moving_observer_doppler">Stationary-source moving observer with uniform wavelengths and symmetric frequency shift.</string>
+    <string name="osc_sum_both_moving_doppler">Two-body collinear Doppler across head-on, separating, and chasing frames with swap asymmetry.</string>
+    <string name="osc_sum_sonic_boom">Supersonic Mach cone geometry, ground arrival delay, and N-wave overpressure signature.</string>
+    <string name="osc_sum_echoes">Round-trip reflection delay, persistence threshold distance, and multi-bounce pulse train.</string>
+    <string name="osc_sum_reverberation">Sabine and Eyring RT60 reverberation formulas with −60 dB decay curves and room presets.</string>
+    <string name="osc_sum_air_column_resonance">Adjustable resonance tube with open-end correction, loudness sweep, and ΔL speed method.</string>
+    <string name="osc_sum_organ_pipes">Open–open versus closed–open pipes, odd harmonics, and displacement/pressure quadrature.</string>
+    <string name="osc_sum_musical_instruments">String, pipe, bar, and drum tuning scaling laws with harmonic vs. inharmonic spectra.</string>
+    <string name="osc_sum_ultrasound">Pulse-echo A-scan depth, impedance mismatch reflection, air-gap blocking, and axial resolution.</string>
+    <string name="osc_sum_infrasound">Sub-20 Hz kilometer wavelengths, diffraction around obstacles, and classical f² absorption range.</string>
+    <string name="osc_sum_sound_insulation">Mass Law transmission loss, frequency slope, and composite wall acoustic weak-link penalties.</string>
+    <string name="osc_sum_arch_acoustics">3D room eigenmodes, Schroeder transition frequency, critical distance, and direct-to-reverb ratio.</string>
+    <string name="osc_sum_gas_shock">Rankine–Hugoniot normal shock jumps in pressure, density, temperature, Mach 2, and entropy.</string>
+    <string name="osc_sum_fourier_analysis">Interactive Fourier partial sums (N = 1..25), harmonic spectrum, RMS error, and Gibbs overshoot.</string>
+    <string name="osc_sum_multi_d_superposition">Animated 2D scalar wavefield for oblique plane waves, membrane modes, Chladni mix, and point sources.</string>
+    <string name="osc_sum_nonlinear_waves">Inviscid Burgers wave steepening, breaking time t_b, and harmonic distortion growth (2f₁, 3f₁).</string>
+    <string name="osc_sum_solitons">Exact Hirota two-soliton elastic collision showing amplitude-dependent speed and phase shifts.</string>
+    <string name="osc_sum_kdv_equation">Compare balanced KdV solitons against steepening-only and dispersion-only regimes with invariants.</string>
+    <string name="osc_sum_wave_turbulence">Kolmogorov–Zakharov cascade spectra, inertial range scaling, and synthesized multi-scale wavefield.</string>
+    <string name="osc_sum_coupled_wave_systems">Avoided-crossing dispersion branches ω±(k), hybridization efficiency, and live energy beating.</string>
+
+    <!-- UI-6: Acoustics Workspace Redesign -->
+    <string name="acoustics_action_theory">Open acoustics theory panel</string>
+    <string name="acoustics_action_inspector">Open acoustics inspector panel</string>
+    <string name="acoustics_inspector_title">Inspector</string>
+    <string name="acoustics_inspector_close">Close inspector</string>
+    <string name="acoustics_inspector_tab_controls">Controls</string>
+    <string name="acoustics_inspector_tab_measurements">Measurements</string>
+    <string name="acoustics_inspector_tab_theory">Theory</string>
+    <string name="acoustics_sub_uniform">Staggered-grid linear duct</string>
+    <string name="acoustics_sub_layered">Impedance &amp; transfer matrix</string>
+    <string name="acoustics_sub_layered_td">Causal relaxation transient</string>
+    <string name="acoustics_strip_open_metrics">Live telemetry · tap for details</string>
+    <string name="cd_acoustics_telemetry_strip">Live acoustic telemetry strip. Tap to open Measurements inspector.</string>
+    <string name="acoustics_insp_section_exp">Experience</string>
+    <string name="acoustics_insp_section_transport">Quick Transport</string>
+    <string name="acoustics_insp_controls_note">Specialized medium editors, boundary selectors, frequency sweeps, region drafts, and acoustic probes stay docked inside the active simulation workspace.</string>
+    <string name="acoustics_insp_section_live">Live Telemetry</string>
+    <string name="acoustics_insp_section_detail">Active Analysis</string>
+    <string name="acoustics_insp_theory_eq">Governing Equations</string>
+    <string name="acoustics_insp_theory_boundaries">Boundary &amp; Interface Rules</string>
+    <string name="acoustics_insp_theory_note">All acoustic solvers run deterministically offline in SI units (Pa, m/s, kg/m³, Pa·s/m, J).</string>
+
+    <!-- UI-7: Offline Curriculum Explorer & Search -->
+    <string name="module_curriculum">Curriculum</string>
+    <string name="home_section_curriculum">Physics Curriculum</string>
+    <string name="home_section_curriculum_subtitle">Browse and search the complete bundled offline syllabus</string>
+    <string name="home_curriculum_title">Curriculum Explorer</string>
+    <string name="home_curriculum_desc">Explore 12 branches, 70 groups, and 1,192 planned syllabus positions with verified READY / PLANNED status.</string>
+    <string name="home_curriculum_meta">OFFLINE MANIFEST · V1.0.0</string>
+    <string name="home_action_browse_curriculum">Explore curriculum</string>
+    <string name="home_action_view_syllabus_branch">Syllabus: %1$s</string>
+    <string name="cd_home_open_curriculum">Open offline Curriculum Explorer</string>
+    <string name="cd_home_open_branch_syllabus">Open %1$s in Curriculum Explorer</string>
+
+    <string name="curriculum_breadcrumb_all">All Branches</string>
+    <string name="curriculum_search_placeholder">Search concepts, IDs (W53), or groups…</string>
+    <string name="curriculum_search_results_count">%1$d results</string>
+    <string name="curriculum_search_empty_title">No matching concepts</string>
+    <string name="curriculum_search_empty_body">Try searching by concept name, ID (such as W53 or EM16), group code, or branch name.</string>
+    <string name="curriculum_action_clear_search">Clear search</string>
+    <string name="curriculum_filter_all">All</string>
+    <string name="curriculum_filter_ready">Ready (%1$d)</string>
+    <string name="curriculum_filter_planned">Planned</string>
+    <string name="curriculum_filter_empty_ready">No verified READY concepts match this selection.</string>
+
+    <string name="curriculum_branches_title">Syllabus Branches</string>
+    <string name="curriculum_manifest_meta">Manifest v%1$s · Ref. %2$s · Offline</string>
+    <string name="curriculum_stat_branches">BRANCHES</string>
+    <string name="curriculum_stat_groups">GROUPS</string>
+    <string name="curriculum_stat_concepts">CONCEPTS</string>
+    <string name="curriculum_stat_ready">READY</string>
+    <string name="curriculum_part_label">PART %1$d</string>
+    <string name="curriculum_alt_heading">Heading: %1$s</string>
+    <string name="curriculum_branch_counts">%1$d groups · %2$d concepts</string>
+    <string name="curriculum_branch_counts_grouped">%1$d groups · %2$d declared (grouped outline)</string>
+    <string name="curriculum_branch_detail_subtitle">%1$d groups (%2$d priority) · %3$d declared concepts</string>
+    <string name="curriculum_header_discrepancy_note">Group header sum %1$d vs. declared %2$d (DQI-001 preserved)</string>
+    <string name="curriculum_group_counts">%1$d concepts</string>
+    <string name="curriculum_group_counts_mismatch">Header: %1$d · Listed IDs: %2$d</string>
+    <string name="curriculum_group_header_subtitle">%1$s · Header %2$d · Listed %3$d ID positions</string>
+    <string name="curriculum_source_notes_title">Source Integrity Notes</string>
+
+    <string name="curriculum_badge_ready">READY</string>
+    <string name="curriculum_badge_ready_count">%1$d READY</string>
+    <string name="curriculum_badge_planned">PLANNED</string>
+    <string name="curriculum_badge_priority">PRIORITY</string>
+    <string name="curriculum_badge_non_priority">NON-PRIORITY</string>
+    <string name="curriculum_badge_postponed">POSTPONED</string>
+    <string name="curriculum_badge_grouped_outline">OUTLINE</string>
+    <string name="curriculum_badge_group">GROUP</string>
+
+    <string name="curriculum_detail_branch">Branch</string>
+    <string name="curriculum_detail_group">Group</string>
+    <string name="curriculum_detail_verified_title">VERIFIED IMPLEMENTATION</string>
+    <string name="curriculum_detail_engine_ref">Engine: %1$s</string>
+    <string name="curriculum_action_open_workbench">Open %1$s</string>
+    <string name="curriculum_action_open_workbench_only">Open %1$s Workbench</string>
+    <string name="curriculum_detail_workbench_only_badge">WORKBENCH-ONLY MAPPING</string>
+    <string name="curriculum_detail_exact_badge">EXACT TARGET</string>
+    <string name="curriculum_detail_planned_desc">This curriculum concept is currently PLANNED. No verified standalone implementation mapping is recorded yet.</string>
+    <string name="curriculum_detail_grouped_outline_desc">Part 6 range-based grouped outline from the syllabus reference. Individual concept names are intentionally not fabricated; all positions remain PLANNED.</string>
+    <string name="curriculum_detail_empty_title">Select a concept</string>
+    <string name="curriculum_detail_empty_body">Choose any concept or outline range to inspect its syllabus context and verified implementation status.</string>
+
+    <string name="cd_curriculum_open_branch">Open branch %1$s</string>
+    <string name="cd_curriculum_open_group">Open group %1$s</string>
+    <string name="cd_curriculum_open_concept">Inspect concept %1$s: %2$s</string>
+    <string name="cd_curriculum_clear_search">Clear search query</string>
+    <string name="cd_curriculum_close_detail">Close concept detail</string>
 </resources>

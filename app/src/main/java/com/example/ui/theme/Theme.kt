@@ -5,7 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
+import com.example.ui.designsystem.LocalLabTokens
+import com.example.ui.designsystem.PrecisionBenchDarkTokens
 
 private val LabDarkColorScheme = darkColorScheme(
   primary = LabCyan,
@@ -38,10 +41,12 @@ private val LabShapes = Shapes(
 
 @Composable
 fun FieldLabTheme(content: @Composable () -> Unit) {
-  MaterialTheme(
-    colorScheme = LabDarkColorScheme,
-    typography = LabTypography,
-    shapes = LabShapes,
-    content = content,
-  )
+  CompositionLocalProvider(LocalLabTokens provides PrecisionBenchDarkTokens) {
+    MaterialTheme(
+      colorScheme = LabDarkColorScheme,
+      typography = LabTypography,
+      shapes = LabShapes,
+      content = content,
+    )
+  }
 }

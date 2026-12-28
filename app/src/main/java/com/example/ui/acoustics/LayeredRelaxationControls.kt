@@ -41,11 +41,12 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.physics.acoustics.ComplexNumber
 import com.example.physics.acoustics.DispersiveLayeredSweepResult
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBorderSubtle
 import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabSurface
@@ -56,6 +57,12 @@ import com.example.ui.theme.LabTextSecondary
 import com.example.ui.theme.MonoReadoutStyle
 import java.util.Locale
 import kotlin.math.abs
+
+private val relaxAccent: Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val relaxAccentContainer: Color
+  @Composable get() = relaxAccent.copy(alpha = 0.16f)
 
 /**
  * Selector card distinguishing the two physically distinct frequency-domain analysis modes:
@@ -69,9 +76,9 @@ fun LayeredAnalysisModeSelectorCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_mode_selector_card"),
@@ -88,17 +95,17 @@ fun LayeredAnalysisModeSelectorCard(
           color = LabTextPrimary,
         )
         Surface(
-          color = if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral.copy(alpha = 0.16f) else LabCyanContainer,
+          color = if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral.copy(alpha = 0.16f) else relaxAccentContainer,
           shape = RoundedCornerShape(6.dp),
           border = BorderStroke(
             1.dp,
-            if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral.copy(alpha = 0.6f) else LabCyan.copy(alpha = 0.6f),
+            if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral.copy(alpha = 0.6f) else relaxAccent.copy(alpha = 0.6f),
           ),
         ) {
           Text(
             text = if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) "Stage 6W+6X" else "Stage 6U",
             style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-            color = if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral else LabCyan,
+            color = if (activeMode == LayeredAnalysisMode.CAUSAL_RELAXATION) LabCoral else relaxAccent,
             modifier = Modifier
               .padding(horizontal = 6.dp, vertical = 2.dp)
               .testTag("layered_active_mode_badge"),
@@ -180,17 +187,17 @@ fun LayeredAcousticRelaxationCard(
   val anyActive = uiState.layerRelaxationMechanisms.any { list -> list.any { it.strength > 0.0 } }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Surface(
         onClick = onToggle,
-        color = LabSurfaceElevated,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, if (expanded) LabCyan else LabBorderSubtle),
+        color = LabTokens.colors.surfaceElevated,
+        shape = LabTokens.shapes.control,
+        border = BorderStroke(1.dp, if (expanded) relaxAccent else LabTokens.colors.borderSubtle),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -206,7 +213,7 @@ fun LayeredAcousticRelaxationCard(
             Text(
               text = stringResource(R.string.layered_relax_title),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-              color = if (expanded) LabCyan else LabTextPrimary,
+              color = if (expanded) relaxAccent else LabTextPrimary,
             )
             Text(
               text = if (anyActive) {
@@ -221,7 +228,7 @@ fun LayeredAcousticRelaxationCard(
           Text(
             text = if (expanded) "Hide ▲" else "Show ▼",
             style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
+            color = relaxAccent,
           )
         }
       }
@@ -287,7 +294,7 @@ fun LayeredAcousticRelaxationCard(
                   Text(
                     text = "Layer ${idx + 1} (${layer.displayLabel(idx)})",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = LabCyan,
+                    color = relaxAccent,
                   )
                   Text(
                     text = String.format(Locale.US, "ρ=%.3g kg/m³, c₀=%.1f m/s", layer.densityKgPerM3, layer.soundSpeedMPerS),
@@ -403,7 +410,7 @@ fun LayeredAcousticRelaxationCard(
                           onAddMechanism(idx, delta, tau)
                         }
                       },
-                      border = BorderStroke(1.dp, LabCyan.copy(alpha = 0.65f)),
+                      border = BorderStroke(1.dp, relaxAccent.copy(alpha = 0.65f)),
                       modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
@@ -412,7 +419,7 @@ fun LayeredAcousticRelaxationCard(
                       Text(
                         text = stringResource(R.string.layered_relax_add_mechanism),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = LabCyan,
+                        color = relaxAccent,
                       )
                     }
                     if (mechanisms.isNotEmpty()) {
@@ -487,13 +494,13 @@ fun LayeredDispersiveFrequencyResultsSection(
         Text(
           text = String.format(Locale.US, "Inspect: %.1f Hz", sample.frequencyHz),
           style = MonoReadoutStyle.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
-          color = LabCyan,
+          color = relaxAccent,
         )
         Slider(
           value = safeIdx.toFloat(),
           onValueChange = { onInspectedIndexChange(it.toInt().coerceIn(sweep.samples.indices)) },
           valueRange = 0f..sweep.samples.lastIndex.toFloat(),
-          colors = SliderDefaults.colors(thumbColor = LabCyan, activeTrackColor = LabCyan),
+          colors = SliderDefaults.colors(thumbColor = relaxAccent, activeTrackColor = relaxAccent),
           modifier = Modifier
             .weight(1f)
             .testTag("layered_freq_inspect_slider"),
@@ -501,11 +508,11 @@ fun LayeredDispersiveFrequencyResultsSection(
       }
     }
 
-    HorizontalDivider(color = LabBorderSubtle)
+    HorizontalDivider(color = LabTokens.colors.borderSubtle)
     Text(
       text = "Pressure-Amplitude Coefficients (dimensionless, complex)",
       style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 10.sp),
-      color = LabCyan,
+      color = relaxAccent,
     )
     DispersiveMetricRow(
       label = "Pressure reflection |Rₚ| (∠Rₚ)",
@@ -648,9 +655,9 @@ private fun ModeChoiceChip(
 ) {
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
+    shape = LabTokens.shapes.control,
+    color = if (selected) relaxAccentContainer else LabTokens.colors.surfaceElevated,
+    border = BorderStroke(1.dp, if (selected) relaxAccent else LabTokens.colors.borderSubtle),
     modifier = modifier
       .heightIn(min = 48.dp)
       .testTag(testTag),
@@ -665,7 +672,7 @@ private fun ModeChoiceChip(
           fontSize = 10.sp,
           fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         ),
-        color = if (selected) LabCyan else LabTextSecondary,
+        color = if (selected) relaxAccent else LabTextSecondary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )

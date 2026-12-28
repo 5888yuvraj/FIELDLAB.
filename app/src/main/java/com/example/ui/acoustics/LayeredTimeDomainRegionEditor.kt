@@ -46,20 +46,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.physics.acoustics.AcousticPropagationDirection
 import com.example.physics.acoustics.RelaxationAcousticBoundaryConditions
 import com.example.physics.acoustics.RelaxationEndCondition
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
-import com.example.ui.theme.LabBorderFocused
 import com.example.ui.theme.LabBorderSubtle
-import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabOnAccent
-import com.example.ui.theme.LabSurface
 import com.example.ui.theme.LabSurfaceElevated
 import com.example.ui.theme.LabTextMuted
 import com.example.ui.theme.LabTextPrimary
 import com.example.ui.theme.LabTextSecondary
 import com.example.ui.theme.MonoReadoutStyle
+
+private val editorAccent: Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val editorAccentContainer: Color
+  @Composable get() = editorAccent.copy(alpha = 0.16f)
 
 private val BoundaryPresets: List<Pair<String, RelaxationAcousticBoundaryConditions>> = listOf(
   "rigid_rigid" to RelaxationAcousticBoundaryConditions.RIGID_RIGID,
@@ -207,9 +211,9 @@ fun LayeredTimeDomainRegionEditor(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("layered_td_editor_card"),
@@ -242,7 +246,7 @@ fun LayeredTimeDomainRegionEditor(
           color = when {
             isApplying -> LabSurfaceElevated
             isDirty -> LabAmber.copy(alpha = 0.16f)
-            else -> LabCyanContainer
+            else -> editorAccentContainer
           },
           shape = RoundedCornerShape(8.dp),
           modifier = Modifier
@@ -260,7 +264,7 @@ fun LayeredTimeDomainRegionEditor(
             color = when {
               isApplying -> LabTextSecondary
               isDirty -> LabAmber
-              else -> LabCyan
+              else -> editorAccent
             },
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
           )
@@ -332,7 +336,7 @@ fun LayeredTimeDomainRegionEditor(
         ) {
           CompactActionButton(
             label = "+ Add Layer",
-            accent = LabCyan,
+            accent = editorAccent,
             enabled = !isApplying,
             contentDescription = "Add physical interior layer",
             onClick = {
@@ -464,7 +468,7 @@ fun LayeredTimeDomainRegionEditor(
           onClick = onApply,
           enabled = canApply,
           colors = ButtonDefaults.buttonColors(
-            containerColor = LabCyan,
+            containerColor = editorAccent,
             contentColor = LabOnAccent,
             disabledContainerColor = LabSurfaceElevated,
             disabledContentColor = LabTextMuted,
@@ -487,7 +491,7 @@ fun LayeredTimeDomainRegionEditor(
         OutlinedButton(
           onClick = onRevert,
           enabled = canRevert,
-          border = BorderStroke(1.dp, if (canRevert) LabBorderFocused.copy(alpha = 0.6f) else LabBorderSubtle),
+          border = BorderStroke(1.dp, if (canRevert) editorAccent.copy(alpha = 0.6f) else LabTokens.colors.borderSubtle),
           contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
           modifier = Modifier
             .weight(1f)
@@ -712,7 +716,7 @@ private fun SelectedRegionPanel(
       ) {
         CompactActionButton(
           label = "+ Add Mech",
-          accent = LabCyan,
+          accent = editorAccent,
           enabled = enabled,
           contentDescription = "Add causal relaxation mechanism",
           onClick = { onDraftChange(draft.addMechanism(target)) },
@@ -1131,7 +1135,7 @@ private fun RegionSelectChip(
 ) {
   val accent = if (isReferenceBuffer) LabTextSecondary else LabAmber
   val borderColor = when {
-    isSelected -> LabBorderFocused
+    isSelected -> editorAccent
     isReferenceBuffer -> LabBorderSubtle
     else -> LabAmber.copy(alpha = 0.50f)
   }
@@ -1194,9 +1198,9 @@ private fun SelectableChip(
   Surface(
     onClick = onClick,
     enabled = enabled,
-    color = if (selected) LabCyanContainer else LabSurfaceElevated.copy(alpha = 0.65f),
+    color = if (selected) editorAccentContainer else LabTokens.colors.surfaceElevated.copy(alpha = 0.65f),
     shape = RoundedCornerShape(8.dp),
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
+    border = BorderStroke(1.dp, if (selected) editorAccent else LabTokens.colors.borderSubtle),
     modifier = modifier
       .defaultMinSize(minHeight = 48.dp)
       .semantics {
@@ -1215,7 +1219,7 @@ private fun SelectableChip(
           fontSize = 10.sp,
           fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         ),
-        color = if (selected && enabled) LabCyan else if (enabled) LabTextPrimary else LabTextMuted,
+        color = if (selected && enabled) editorAccent else if (enabled) LabTextPrimary else LabTextMuted,
         maxLines = 1,
         softWrap = false,
       )
@@ -1295,13 +1299,13 @@ private fun EditorTextField(
     textStyle = MonoReadoutStyle.copy(fontSize = 12.sp, color = LabTextPrimary),
     keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
     colors = OutlinedTextFieldDefaults.colors(
-      focusedBorderColor = LabBorderFocused,
-      unfocusedBorderColor = LabBorderSubtle,
+      focusedBorderColor = editorAccent,
+      unfocusedBorderColor = LabTokens.colors.borderSubtle,
       errorBorderColor = LabDanger,
       focusedTextColor = LabTextPrimary,
       unfocusedTextColor = LabTextPrimary,
       disabledTextColor = LabTextMuted,
-      focusedLabelColor = LabCyan,
+      focusedLabelColor = editorAccent,
       unfocusedLabelColor = LabTextSecondary,
       errorLabelColor = LabDanger,
     ),

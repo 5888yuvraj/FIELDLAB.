@@ -1,8 +1,5 @@
 package com.example.ui
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,15 +10,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -38,237 +33,231 @@ import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.SkipNext
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.physics.InteractionTool
 import com.example.physics.PresetId
 import com.example.physics.SimulationController
 import com.example.physics.SimulationSnapshot
-import com.example.ui.theme.LabBorderSubtle
-import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
-import com.example.ui.theme.LabDanger
-import com.example.ui.theme.LabEmerald
-import com.example.ui.theme.LabOnAccent
-import com.example.ui.theme.LabSurface
-import com.example.ui.theme.LabSurfaceContainer
-import com.example.ui.theme.LabSurfaceElevated
-import com.example.ui.theme.LabTextMuted
-import com.example.ui.theme.LabTextPrimary
-import com.example.ui.theme.LabTextSecondary
-import com.example.ui.theme.MonoReadoutStyle
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabPresetChip
+import com.example.ui.designsystem.LabTokens
 
+/**
+ * Compact single-row concept/preset header for the Electromagnetism workspace.
+ * Avoids duplicating app branding or the root shell's Back control.
+ */
 @Composable
-fun TopInstrumentBar(
-  objectCount: Int,
+fun SandboxWorkspaceHeader(
   activePreset: PresetId,
   onSelectPreset: (PresetId) -> Unit,
-  onOpenSettings: () -> Unit,
+  onOpenTheory: () -> Unit,
+  onOpenInspector: () -> Unit,
+  showInspectorAction: Boolean,
   modifier: Modifier = Modifier,
 ) {
-  Column(
-    modifier = modifier
-      .fillMaxWidth()
-      .background(LabSurface.copy(alpha = 0.94f))
-      .padding(top = 6.dp, bottom = 6.dp),
+  val colors = LabTokens.colors
+  val spacing = LabTokens.spacing
+  val emAccent = colors.branches.accentFor(LabBranchId.ELECTROMAGNETISM)
+
+  Surface(
+    color = colors.surface,
+    modifier = modifier.fillMaxWidth(),
   ) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
       Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = spacing.xs, vertical = spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        Box(
+        Row(
           modifier = Modifier
-            .size(10.dp)
-            .clip(CircleShape)
-            .background(LabCyan),
-        )
-        Text(
-          text = stringResource(R.string.app_name),
-          style = MaterialTheme.typography.titleLarge,
-          color = LabTextPrimary,
-        )
-        Surface(
-          color = LabSurfaceContainer,
-          shape = RoundedCornerShape(6.dp),
-          border = BorderStroke(1.dp, LabBorderSubtle),
+            .weight(1f)
+            .horizontalScroll(rememberScrollState()),
+          horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+          verticalAlignment = Alignment.CenterVertically,
         ) {
-          Text(
-            text = "$objectCount OBJ",
-            style = MonoReadoutStyle.copy(fontSize = 10.sp),
-            color = LabTextSecondary,
-            modifier = Modifier
-              .padding(horizontal = 7.dp, vertical = 3.dp)
-              .testTag("object_count_badge"),
+          LabPresetChip(
+            label = stringResource(R.string.preset_cyclotron),
+            selected = activePreset == PresetId.CYCLOTRON_ORBIT,
+            accentColor = emAccent,
+            onClick = { onSelectPreset(PresetId.CYCLOTRON_ORBIT) },
+            testTag = "preset_cyclotron_button",
           )
+          LabPresetChip(
+            label = stringResource(R.string.preset_velocity_selector),
+            selected = activePreset == PresetId.VELOCITY_SELECTOR,
+            accentColor = emAccent,
+            onClick = { onSelectPreset(PresetId.VELOCITY_SELECTOR) },
+            testTag = "preset_velocity_selector_button",
+          )
+          LabPresetChip(
+            label = stringResource(R.string.preset_dipole),
+            selected = activePreset == PresetId.ELECTRIC_DIPOLE_SLINGSHOT,
+            accentColor = emAccent,
+            onClick = { onSelectPreset(PresetId.ELECTRIC_DIPOLE_SLINGSHOT) },
+            testTag = "preset_dipole_button",
+          )
+        }
+
+        Spacer(modifier = Modifier.width(spacing.xxs))
+
+        IconButton(
+          onClick = onOpenTheory,
+          modifier = Modifier.testTag("em_theory_button"),
+        ) {
+          Icon(
+            imageVector = Icons.AutoMirrored.Outlined.MenuBook,
+            contentDescription = stringResource(R.string.em_action_theory),
+            tint = emAccent,
+            modifier = Modifier.size(22.dp),
+          )
+        }
+
+        if (showInspectorAction) {
+          IconButton(
+            onClick = onOpenInspector,
+            modifier = Modifier.testTag("open_settings_button"),
+          ) {
+            Icon(
+              imageVector = Icons.Outlined.Tune,
+              contentDescription = stringResource(R.string.em_action_inspector),
+              tint = colors.textPrimary,
+              modifier = Modifier.size(22.dp),
+            )
+          }
         }
       }
 
-      IconButton(
-        onClick = onOpenSettings,
-        modifier = Modifier.testTag("open_settings_button"),
-      ) {
-        Icon(
-          imageVector = Icons.Outlined.Tune,
-          contentDescription = stringResource(R.string.action_settings),
-          tint = LabTextPrimary,
-          modifier = Modifier.size(22.dp),
-        )
-      }
-    }
-
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .horizontalScroll(rememberScrollState())
-        .padding(horizontal = 12.dp),
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-      PresetChip(
-        label = stringResource(R.string.preset_cyclotron),
-        selected = activePreset == PresetId.CYCLOTRON_ORBIT,
-        onClick = { onSelectPreset(PresetId.CYCLOTRON_ORBIT) },
-        testTag = "preset_cyclotron_button",
-      )
-      PresetChip(
-        label = stringResource(R.string.preset_velocity_selector),
-        selected = activePreset == PresetId.VELOCITY_SELECTOR,
-        onClick = { onSelectPreset(PresetId.VELOCITY_SELECTOR) },
-        testTag = "preset_velocity_selector_button",
-      )
-      PresetChip(
-        label = stringResource(R.string.preset_dipole),
-        selected = activePreset == PresetId.ELECTRIC_DIPOLE_SLINGSHOT,
-        onClick = { onSelectPreset(PresetId.ELECTRIC_DIPOLE_SLINGSHOT) },
-        testTag = "preset_dipole_button",
+      HorizontalDivider(
+        thickness = LabTokens.shapes.dividerThickness,
+        color = colors.divider,
       )
     }
   }
 }
 
+/**
+ * Compact live telemetry strip docked beneath the simulation canvas so it never occludes
+ * particles or field geometry. Tapping opens the Measurements tab in the inspector.
+ */
 @Composable
-private fun PresetChip(
-  label: String,
-  selected: Boolean,
-  onClick: () -> Unit,
-  testTag: String,
-) {
-  Surface(
-    onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
-    modifier = Modifier
-      .heightIn(min = 48.dp)
-      .padding(vertical = 4.dp)
-      .testTag(testTag),
-  ) {
-    Box(
-      contentAlignment = Alignment.Center,
-      modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-    ) {
-      Text(
-        text = label,
-        style = MaterialTheme.typography.titleSmall.copy(
-          fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-        ),
-        color = if (selected) LabCyan else LabTextSecondary,
-      )
-    }
-  }
-}
-
-@Composable
-fun TelemetryHudCard(
-  visible: Boolean,
+fun LiveTelemetryStrip(
   fps: Double,
   timeScale: Float,
   snapshot: SimulationSnapshot,
-  onToggleCollapse: () -> Unit,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  AnimatedVisibility(
-    visible = true,
-    enter = fadeIn(),
-    exit = fadeOut(),
-    modifier = modifier,
+  val colors = LabTokens.colors
+  val spacing = LabTokens.spacing
+  val emAccent = colors.branches.accentFor(LabBranchId.ELECTROMAGNETISM)
+  val stripCd = stringResource(R.string.cd_em_telemetry_strip)
+
+  Surface(
+    color = colors.surfaceContainer,
+    modifier = modifier
+      .fillMaxWidth()
+      .clickable(onClick = onClick)
+      .heightIn(min = spacing.minTouchTarget)
+      .semantics { contentDescription = stripCd }
+      .testTag("telemetry_hud_card"),
   ) {
-    Surface(
-      shape = RoundedCornerShape(12.dp),
-      color = LabSurface.copy(alpha = 0.84f),
-      border = BorderStroke(1.dp, LabBorderSubtle.copy(alpha = 0.85f)),
-      modifier = Modifier
-        .clickable(onClick = onToggleCollapse)
-        .testTag("telemetry_hud_card"),
-    ) {
-      if (!visible) {
-        Text(
-          text = "HUD • ${Formatters.formatFps(fps)} FPS",
-          style = MonoReadoutStyle.copy(fontSize = 10.sp),
-          color = LabCyan,
-          modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+    Column(modifier = Modifier.fillMaxWidth()) {
+      HorizontalDivider(
+        thickness = LabTokens.shapes.dividerThickness,
+        color = colors.divider,
+      )
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = spacing.minTouchTarget)
+          .horizontalScroll(rememberScrollState())
+          .padding(horizontal = spacing.sm, vertical = spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+      ) {
+        StripMetric(
+          label = "t",
+          value = Formatters.formatTime(snapshot.simulationTime),
+          valueColor = colors.textPrimary,
         )
-      } else {
-        Column(
-          modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-          verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-          Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            HudMetric(label = "FPS", value = Formatters.formatFps(fps), valueColor = LabEmerald)
-            HudMetric(label = "ACT", value = "${snapshot.activeParticleCount}")
-            HudMetric(label = "INT", value = snapshot.integrator.shortLabel, valueColor = LabCyan)
-          }
-          Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            HudMetric(label = "t", value = Formatters.formatTime(snapshot.simulationTime))
-            HudMetric(label = "×", value = Formatters.formatScale(timeScale.toDouble()))
-            HudMetric(
-              label = "SUB",
-              value = "${snapshot.lastSubstepsMax}",
-              valueColor = if (snapshot.lastSubstepsMax > 1) Color(0xFFFBBF24) else LabTextSecondary,
-            )
-          }
-          val keText = snapshot.selectedParticleKE?.let {
-            "${Formatters.formatScientific(it, 2)} J"
-          } ?: "—"
-          HudMetric(
-            label = snapshot.selectedObjectLabel?.uppercase() ?: "SEL KE",
-            value = keText,
-            valueColor = if (snapshot.selectedParticleKE != null) LabCyan else LabTextMuted,
-          )
-        }
+        StripDivider()
+        val keText = snapshot.selectedParticleKE?.let {
+          "${Formatters.formatScientific(it, 2)} J"
+        } ?: "—"
+        StripMetric(
+          label = snapshot.selectedObjectLabel?.uppercase() ?: "SEL KE",
+          value = keText,
+          valueColor = if (snapshot.selectedParticleKE != null) emAccent else colors.textMuted,
+        )
+        StripDivider()
+        StripMetric(
+          label = "ACT",
+          value = "${snapshot.activeParticleCount}",
+          valueColor = colors.textPrimary,
+        )
+        StripDivider()
+        StripMetric(
+          label = "INT",
+          value = snapshot.integrator.shortLabel,
+          valueColor = emAccent,
+        )
+        StripDivider()
+        StripMetric(
+          label = "FPS",
+          value = Formatters.formatFps(fps),
+          valueColor = colors.success,
+        )
+        StripDivider()
+        StripMetric(
+          label = "SUB",
+          value = "${snapshot.lastSubstepsMax}",
+          valueColor = if (snapshot.lastSubstepsMax > 1) colors.warning else colors.textSecondary,
+        )
+        StripDivider()
+        StripMetric(
+          label = "×",
+          value = Formatters.formatScale(timeScale.toDouble()),
+          valueColor = colors.textSecondary,
+        )
       }
+      HorizontalDivider(
+        thickness = LabTokens.shapes.dividerThickness,
+        color = colors.divider,
+      )
     }
   }
 }
 
 @Composable
-private fun HudMetric(
+private fun StripMetric(
   label: String,
   value: String,
-  valueColor: Color = LabTextPrimary,
+  valueColor: Color,
 ) {
   Row(
     verticalAlignment = Alignment.CenterVertically,
@@ -276,15 +265,27 @@ private fun HudMetric(
   ) {
     Text(
       text = label,
-      style = MonoReadoutStyle.copy(fontSize = 9.sp),
-      color = LabTextMuted,
+      style = LabTokens.typography.microLabel,
+      color = LabTokens.colors.textMuted,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
     )
     Text(
       text = value,
-      style = MonoReadoutStyle.copy(fontSize = 11.sp),
+      style = LabTokens.typography.telemetryCompact,
       color = valueColor,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
     )
   }
+}
+
+@Composable
+private fun StripDivider() {
+  VerticalDivider(
+    modifier = Modifier.size(width = 1.dp, height = 16.dp),
+    color = LabTokens.colors.divider,
+  )
 }
 
 @Composable
@@ -294,10 +295,13 @@ fun FloatingCameraControls(
   onResetCamera: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val colors = LabTokens.colors
+  val emAccent = colors.branches.accentFor(LabBranchId.ELECTROMAGNETISM)
+
   Surface(
-    shape = RoundedCornerShape(12.dp),
-    color = LabSurface.copy(alpha = 0.86f),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    shape = LabTokens.shapes.control,
+    color = colors.surface.copy(alpha = 0.90f),
+    border = BorderStroke(LabTokens.shapes.borderWidth, colors.borderSubtle),
     modifier = modifier,
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -308,7 +312,7 @@ fun FloatingCameraControls(
         Icon(
           imageVector = Icons.Outlined.Add,
           contentDescription = stringResource(R.string.action_zoom_in),
-          tint = LabTextPrimary,
+          tint = colors.textPrimary,
           modifier = Modifier.size(20.dp),
         )
       }
@@ -319,7 +323,7 @@ fun FloatingCameraControls(
         Icon(
           imageVector = Icons.Outlined.Remove,
           contentDescription = stringResource(R.string.action_zoom_out),
-          tint = LabTextPrimary,
+          tint = colors.textPrimary,
           modifier = Modifier.size(20.dp),
         )
       }
@@ -330,7 +334,7 @@ fun FloatingCameraControls(
         Icon(
           imageVector = Icons.Outlined.CenterFocusStrong,
           contentDescription = stringResource(R.string.action_reset_camera),
-          tint = LabCyan,
+          tint = emAccent,
           modifier = Modifier.size(20.dp),
         )
       }
@@ -344,19 +348,24 @@ fun InteractionToolStrip(
   onSelectTool: (InteractionTool) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val colors = LabTokens.colors
+  val spacing = LabTokens.spacing
+  val branches = colors.branches
+
   Row(
     modifier = modifier
       .fillMaxWidth()
-      .background(LabSurface.copy(alpha = 0.96f))
+      .background(colors.surface)
       .horizontalScroll(rememberScrollState())
-      .padding(horizontal = 10.dp, vertical = 4.dp),
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
+      .padding(horizontal = spacing.xs, vertical = spacing.xxs),
+    horizontalArrangement = Arrangement.spacedBy(spacing.xs),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     ToolButton(
       label = stringResource(R.string.tool_select),
       icon = Icons.Outlined.PanToolAlt,
       selected = activeTool == InteractionTool.SELECT_MOVE,
+      accentColor = branches.accentFor(LabBranchId.ELECTROMAGNETISM),
       onClick = { onSelectTool(InteractionTool.SELECT_MOVE) },
       testTag = "tool_select_button",
     )
@@ -364,6 +373,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_launch),
       icon = Icons.Outlined.AutoAwesome,
       selected = activeTool == InteractionTool.LAUNCH_PARTICLE,
+      accentColor = branches.accentFor(LabBranchId.ELECTROMAGNETISM),
       onClick = { onSelectTool(InteractionTool.LAUNCH_PARTICLE) },
       testTag = "tool_launch_button",
     )
@@ -371,7 +381,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_pos_charge),
       icon = Icons.Outlined.AddCircleOutline,
       selected = activeTool == InteractionTool.PLACE_POS_CHARGE,
-      accentColor = Color(0xFFFB7185),
+      accentColor = branches.accentFor(LabBranchId.THERMODYNAMICS),
       onClick = { onSelectTool(InteractionTool.PLACE_POS_CHARGE) },
       testTag = "tool_pos_charge_button",
     )
@@ -379,7 +389,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_neg_charge),
       icon = Icons.Outlined.RemoveCircleOutline,
       selected = activeTool == InteractionTool.PLACE_NEG_CHARGE,
-      accentColor = Color(0xFF38BDF8),
+      accentColor = branches.accentFor(LabBranchId.OSCILLATIONS_WAVES),
       onClick = { onSelectTool(InteractionTool.PLACE_NEG_CHARGE) },
       testTag = "tool_neg_charge_button",
     )
@@ -387,7 +397,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_e_field),
       icon = Icons.Outlined.ElectricBolt,
       selected = activeTool == InteractionTool.DRAW_E_FIELD,
-      accentColor = Color(0xFFFBBF24),
+      accentColor = colors.warning,
       onClick = { onSelectTool(InteractionTool.DRAW_E_FIELD) },
       testTag = "tool_e_field_button",
     )
@@ -395,7 +405,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_b_field),
       icon = Icons.Outlined.BorderOuter,
       selected = activeTool == InteractionTool.DRAW_B_FIELD,
-      accentColor = Color(0xFF34D399),
+      accentColor = colors.success,
       onClick = { onSelectTool(InteractionTool.DRAW_B_FIELD) },
       testTag = "tool_b_field_button",
     )
@@ -403,7 +413,7 @@ fun InteractionToolStrip(
       label = stringResource(R.string.tool_delete),
       icon = Icons.Outlined.DeleteOutline,
       selected = activeTool == InteractionTool.DELETE,
-      accentColor = LabDanger,
+      accentColor = colors.error,
       onClick = { onSelectTool(InteractionTool.DELETE) },
       testTag = "tool_delete_button",
     )
@@ -415,34 +425,46 @@ private fun ToolButton(
   label: String,
   icon: ImageVector,
   selected: Boolean,
-  accentColor: Color = LabCyan,
+  accentColor: Color,
   onClick: () -> Unit,
   testTag: String,
 ) {
+  val colors = LabTokens.colors
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) accentColor.copy(alpha = 0.16f) else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) accentColor else LabBorderSubtle),
+    shape = LabTokens.shapes.chip,
+    color = if (selected) accentColor.copy(alpha = 0.16f) else colors.surfaceContainer,
+    border = BorderStroke(
+      width = if (selected) LabTokens.shapes.borderWidthFocused else LabTokens.shapes.borderWidth,
+      color = if (selected) accentColor else colors.borderSubtle,
+    ),
     modifier = Modifier
-      .heightIn(min = 48.dp)
+      .heightIn(min = LabTokens.spacing.minTouchTarget)
+      .semantics {
+        role = Role.Tab
+        this.selected = selected
+      }
       .testTag(testTag),
   ) {
     Row(
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(5.dp),
-      modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      modifier = Modifier.padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs),
     ) {
       Icon(
         imageVector = icon,
-        contentDescription = label,
-        tint = if (selected) accentColor else LabTextSecondary,
+        contentDescription = null,
+        tint = if (selected) accentColor else colors.textSecondary,
         modifier = Modifier.size(18.dp),
       )
       Text(
         text = label,
-        style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp),
-        color = if (selected) LabTextPrimary else LabTextSecondary,
+        style = LabTokens.typography.label.copy(
+          fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+        ),
+        color = if (selected) accentColor else colors.textSecondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
       )
     }
   }
@@ -459,114 +481,122 @@ fun BottomSimulationControlBar(
   onResetPreset: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val colors = LabTokens.colors
+  val spacing = LabTokens.spacing
+  val emAccent = colors.branches.accentFor(LabBranchId.ELECTROMAGNETISM)
+
   Surface(
-    color = LabSurface,
-    tonalElevation = 2.dp,
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = colors.surfaceElevated,
     modifier = modifier.fillMaxWidth(),
   ) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 10.dp, vertical = 6.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-      // Play / Pause primary action
-      Surface(
-        onClick = onTogglePlayPause,
-        shape = RoundedCornerShape(12.dp),
-        color = if (isRunning) LabCyanContainer else LabCyan,
-        border = BorderStroke(1.dp, LabCyan),
+    Column(modifier = Modifier.fillMaxWidth()) {
+      HorizontalDivider(
+        thickness = LabTokens.shapes.dividerThickness,
+        color = colors.divider,
+      )
+      Row(
         modifier = Modifier
-          .size(48.dp)
-          .testTag("play_pause_button"),
+          .fillMaxWidth()
+          .padding(horizontal = spacing.xs, vertical = spacing.xxs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing.xxs),
       ) {
-        Box(contentAlignment = Alignment.Center) {
-          Icon(
-            imageVector = if (isRunning) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-            contentDescription = stringResource(
-              if (isRunning) R.string.action_pause else R.string.action_play
-            ),
-            tint = if (isRunning) LabCyan else LabOnAccent,
-            modifier = Modifier.size(24.dp),
-          )
-        }
-      }
-
-      IconButton(
-        onClick = onStepFrame,
-        modifier = Modifier.testTag("step_frame_button"),
-      ) {
-        Icon(
-          imageVector = Icons.Outlined.SkipNext,
-          contentDescription = stringResource(R.string.action_step),
-          tint = LabTextPrimary,
-          modifier = Modifier.size(22.dp),
-        )
-      }
-
-      // Time scale slider (0.1x – 3.0x)
-      Column(
-        modifier = Modifier
-          .weight(1f)
-          .padding(horizontal = 4.dp),
-      ) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Text(
-            text = "SCALE",
-            style = MonoReadoutStyle.copy(fontSize = 9.sp),
-            color = LabTextMuted,
-          )
-          Text(
-            text = Formatters.formatScale(timeScale.toDouble()),
-            style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
-          )
-        }
-        Spacer(modifier = Modifier.height(2.dp))
-        Slider(
-          value = timeScale,
-          onValueChange = onTimeScaleChange,
-          valueRange = SimulationController.MIN_TIME_SCALE.toFloat()..SimulationController.MAX_TIME_SCALE.toFloat(),
-          colors = SliderDefaults.colors(
-            thumbColor = LabCyan,
-            activeTrackColor = LabCyan,
-            inactiveTrackColor = LabSurfaceContainer,
-          ),
+        // Play / Pause primary action
+        Surface(
+          onClick = onTogglePlayPause,
+          shape = LabTokens.shapes.control,
+          color = if (isRunning) colors.branches.containerFor(emAccent) else emAccent,
+          border = BorderStroke(LabTokens.shapes.borderWidthFocused, emAccent),
           modifier = Modifier
-            .fillMaxWidth()
-            .height(24.dp)
-            .testTag("time_scale_slider"),
-        )
-      }
+            .size(spacing.minTouchTarget)
+            .testTag("play_pause_button"),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = if (isRunning) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+              contentDescription = stringResource(
+                if (isRunning) R.string.action_pause else R.string.action_play,
+              ),
+              tint = if (isRunning) emAccent else colors.onAccent,
+              modifier = Modifier.size(24.dp),
+            )
+          }
+        }
 
-      IconButton(
-        onClick = onClearTrails,
-        modifier = Modifier.testTag("clear_trails_button"),
-      ) {
-        Icon(
-          imageVector = Icons.Outlined.CleaningServices,
-          contentDescription = stringResource(R.string.action_clear_trails),
-          tint = LabTextSecondary,
-          modifier = Modifier.size(20.dp),
-        )
-      }
+        IconButton(
+          onClick = onStepFrame,
+          modifier = Modifier.testTag("step_frame_button"),
+        ) {
+          Icon(
+            imageVector = Icons.Outlined.SkipNext,
+            contentDescription = stringResource(R.string.action_step),
+            tint = colors.textPrimary,
+            modifier = Modifier.size(22.dp),
+          )
+        }
 
-      IconButton(
-        onClick = onResetPreset,
-        modifier = Modifier.testTag("reset_preset_button"),
-      ) {
-        Icon(
-          imageVector = Icons.Outlined.Replay,
-          contentDescription = stringResource(R.string.action_reset_preset),
-          tint = LabTextPrimary,
-          modifier = Modifier.size(20.dp),
-        )
+        // Time scale slider (0.1x – 3.0x)
+        Column(
+          modifier = Modifier
+            .weight(1f)
+            .padding(horizontal = spacing.xxs),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = "SCALE",
+              style = LabTokens.typography.microLabel,
+              color = colors.textMuted,
+              maxLines = 1,
+            )
+            Text(
+              text = Formatters.formatScale(timeScale.toDouble()),
+              style = LabTokens.typography.telemetryCompact,
+              color = emAccent,
+              maxLines = 1,
+            )
+          }
+          Slider(
+            value = timeScale,
+            onValueChange = onTimeScaleChange,
+            valueRange = SimulationController.MIN_TIME_SCALE.toFloat()..SimulationController.MAX_TIME_SCALE.toFloat(),
+            colors = SliderDefaults.colors(
+              thumbColor = emAccent,
+              activeTrackColor = emAccent,
+              inactiveTrackColor = colors.surfaceContainer,
+            ),
+            modifier = Modifier
+              .fillMaxWidth()
+              .testTag("time_scale_slider"),
+          )
+        }
+
+        IconButton(
+          onClick = onClearTrails,
+          modifier = Modifier.testTag("clear_trails_button"),
+        ) {
+          Icon(
+            imageVector = Icons.Outlined.CleaningServices,
+            contentDescription = stringResource(R.string.action_clear_trails),
+            tint = colors.textSecondary,
+            modifier = Modifier.size(20.dp),
+          )
+        }
+
+        IconButton(
+          onClick = onResetPreset,
+          modifier = Modifier.testTag("reset_preset_button"),
+        ) {
+          Icon(
+            imageVector = Icons.Outlined.Replay,
+            contentDescription = stringResource(R.string.action_reset_preset),
+            tint = colors.textPrimary,
+            modifier = Modifier.size(20.dp),
+          )
+        }
       }
     }
   }

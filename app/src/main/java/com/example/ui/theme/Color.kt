@@ -22,8 +22,8 @@ val LabBlue = Color(0xFF60A5FA)
 
 val LabTextPrimary = Color(0xFFE6EDF7)
 val LabTextSecondary = Color(0xFF94A3B8)
-val LabTextMuted = Color(0xFF64748B)
-val LabDanger = Color(0xFFF43F5E)
+val LabTextMuted = Color(0xFF8092AA)
+val LabDanger = Color(0xFFFB7185)
 val LabOnAccent = Color(0xFF04131C)
 
 // Semantic field rendering colors

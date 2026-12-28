@@ -42,11 +42,12 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.physics.acoustics.AcousticEndCondition
 import com.example.physics.acoustics.AcousticPropagationDirection
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabTokens
 import com.example.ui.theme.LabAmber
 import com.example.ui.theme.LabBorderSubtle
 import com.example.ui.theme.LabCoral
 import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
 import com.example.ui.theme.LabDanger
 import com.example.ui.theme.LabEmerald
 import com.example.ui.theme.LabOnAccent
@@ -58,6 +59,12 @@ import com.example.ui.theme.LabTextSecondary
 import com.example.ui.theme.MonoReadoutStyle
 import java.util.Locale
 
+private val acousticsAccent: Color
+  @Composable get() = LabTokens.colors.branches.accentFor(LabBranchId.ACOUSTICS)
+
+private val acousticsAccentContainer: Color
+  @Composable get() = acousticsAccent.copy(alpha = 0.16f)
+
 @Composable
 fun AcousticPlaybackCard(
   uiState: AcousticUiState,
@@ -68,9 +75,9 @@ fun AcousticPlaybackCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -91,7 +98,7 @@ fun AcousticPlaybackCard(
           color = when (uiState.playbackState) {
             AcousticPlaybackState.RUNNING -> LabEmerald.copy(alpha = 0.16f)
             AcousticPlaybackState.PAUSED -> LabAmber.copy(alpha = 0.16f)
-            AcousticPlaybackState.READY -> LabCyanContainer
+            AcousticPlaybackState.READY -> acousticsAccentContainer
           },
           shape = RoundedCornerShape(8.dp),
         ) {
@@ -101,7 +108,7 @@ fun AcousticPlaybackCard(
             color = when (uiState.playbackState) {
               AcousticPlaybackState.RUNNING -> LabEmerald
               AcousticPlaybackState.PAUSED -> LabAmber
-              AcousticPlaybackState.READY -> LabCyan
+              AcousticPlaybackState.READY -> acousticsAccent
             },
             modifier = Modifier
               .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -118,7 +125,7 @@ fun AcousticPlaybackCard(
           AcousticPlaybackState.READY -> {
             Button(
               onClick = onStart,
-              colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+              colors = ButtonDefaults.buttonColors(containerColor = acousticsAccent, contentColor = LabOnAccent),
               modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
@@ -205,9 +212,9 @@ fun AcousticBoundarySelectorCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -302,9 +309,9 @@ fun AcousticProfileSelectorCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -427,7 +434,7 @@ fun AcousticProfileSelectorCard(
               Text(
                 text = "Mode n = ${uiState.modeNumber}",
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = LabCyan,
+                color = acousticsAccent,
                 modifier = Modifier.testTag("acoustic_mode_label"),
               )
               Text(
@@ -458,9 +465,9 @@ fun AcousticProfileSelectorCard(
           if (desc != null) {
             if (desc.isStaticUniformMode) {
               Surface(
-                color = LabCyanContainer.copy(alpha = 0.6f),
-                shape = RoundedCornerShape(10.dp),
-                border = BorderStroke(1.dp, LabCyan.copy(alpha = 0.5f)),
+                color = acousticsAccentContainer.copy(alpha = 0.7f),
+                shape = LabTokens.shapes.control,
+                border = BorderStroke(1.dp, acousticsAccent.copy(alpha = 0.5f)),
                 modifier = Modifier
                   .fillMaxWidth()
                   .testTag("acoustic_static_mode_notice"),
@@ -469,7 +476,7 @@ fun AcousticProfileSelectorCard(
                   Text(
                     text = "Static Uniform Pressure Mode (n = 0)",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = LabCyan,
+                    color = acousticsAccent,
                   )
                   Text(
                     text = "ω₀ = 0 rad/s • f₀ = 0 Hz • Period: none (no finite oscillation period). Not an oscillatory acoustic harmonic; pressure is uniform and velocity is zero.",
@@ -529,9 +536,9 @@ fun AcousticMediumControlsCard(
   }
 
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -603,7 +610,7 @@ fun AcousticMediumControlsCard(
             onApplyCustom(rho, c, l, a, n)
           }
         },
-        colors = ButtonDefaults.buttonColors(containerColor = LabCyan, contentColor = LabOnAccent),
+        colors = ButtonDefaults.buttonColors(containerColor = acousticsAccent, contentColor = LabOnAccent),
         modifier = Modifier
           .fillMaxWidth()
           .heightIn(min = 48.dp)
@@ -628,9 +635,9 @@ fun AcousticProbeCard(
 ) {
   val probe = uiState.probe
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
@@ -683,9 +690,9 @@ fun AcousticMeasurementsCard(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier
       .fillMaxWidth()
       .testTag("acoustic_measurements_card"),
@@ -744,9 +751,9 @@ fun AcousticEducationCard(
     stringResource(R.string.cd_acoustics_edu_expand)
   }
   Surface(
-    color = LabSurface,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, LabBorderSubtle),
+    color = LabTokens.colors.surface,
+    shape = LabTokens.shapes.card,
+    border = BorderStroke(1.dp, LabTokens.colors.borderSubtle),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -774,7 +781,7 @@ fun AcousticEducationCard(
           Text(
             text = if (expanded) "Hide" else "Show",
             style = MonoReadoutStyle.copy(fontSize = 11.sp),
-            color = LabCyan,
+            color = acousticsAccent,
           )
         }
       }
@@ -812,9 +819,9 @@ private fun OptionChip(
 ) {
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
+    shape = LabTokens.shapes.control,
+    color = if (selected) acousticsAccentContainer else LabTokens.colors.surfaceElevated,
+    border = BorderStroke(1.dp, if (selected) acousticsAccent else LabTokens.colors.borderSubtle),
     modifier = modifier
       .heightIn(min = 48.dp)
       .testTag(testTag),
@@ -829,7 +836,7 @@ private fun OptionChip(
           fontSize = 11.sp,
           fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         ),
-        color = if (selected) LabCyan else LabTextSecondary,
+        color = if (selected) acousticsAccent else LabTextSecondary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -856,9 +863,9 @@ private fun LabeledSlider(
       onValueChange = onValueChange,
       valueRange = valueRange,
       colors = SliderDefaults.colors(
-        thumbColor = LabCyan,
-        activeTrackColor = LabCyan,
-        inactiveTrackColor = LabBorderSubtle,
+        thumbColor = acousticsAccent,
+        activeTrackColor = acousticsAccent,
+        inactiveTrackColor = LabTokens.colors.borderSubtle,
       ),
       modifier = Modifier.testTag(testTag),
     )
@@ -914,7 +921,7 @@ private fun SectionMiniTitle(text: String) {
   Text(
     text = text,
     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-    color = LabCyan,
+    color = acousticsAccent,
   )
 }
 

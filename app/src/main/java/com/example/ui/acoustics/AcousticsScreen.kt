@@ -4,19 +4,21 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,15 +33,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -47,19 +45,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.R
 import com.example.physics.acoustics.AcousticRecorderState
-import com.example.ui.theme.LabAmber
-import com.example.ui.theme.LabBorderSubtle
-import com.example.ui.theme.LabCanvasBg
-import com.example.ui.theme.LabCyan
-import com.example.ui.theme.LabCyanContainer
-import com.example.ui.theme.LabDanger
-import com.example.ui.theme.LabEmerald
-import com.example.ui.theme.LabSurface
-import com.example.ui.theme.LabSurfaceElevated
-import com.example.ui.theme.LabTextMuted
-import com.example.ui.theme.LabTextPrimary
-import com.example.ui.theme.LabTextSecondary
-import com.example.ui.theme.MonoReadoutStyle
+import com.example.ui.designsystem.LabBranchId
+import com.example.ui.designsystem.LabStatusBadge
+import com.example.ui.designsystem.LabStatusKind
+import com.example.ui.designsystem.LabTokens
 import kotlinx.coroutines.isActive
 
 /**
@@ -74,19 +63,52 @@ import kotlinx.coroutines.isActive
  */
 @Composable
 fun AcousticsScreen(
-  controller: AcousticController = viewModel<AcousticViewModel>().controller,
-  layeredController: LayeredAcousticController = viewModel<LayeredAcousticViewModel>().controller,
-  layeredTimeDomainController: LayeredTimeDomainController =
-    viewModel<LayeredTimeDomainViewModel>().controller,
+  controller: AcousticController? = null,
+  layeredController: LayeredAcousticController? = null,
+  layeredTimeDomainController: LayeredTimeDomainController? = null,
   initialExperience: AcousticsExperience = AcousticsExperience.UNIFORM_MEDIUM,
+  launchKey: String? = null,
   modifier: Modifier = Modifier,
   layeredTimeDomainProbeSession: LayeredTimeDomainProbeSession? = null,
 ) {
   var activeExperience by rememberSaveable { mutableStateOf(initialExperience) }
-  val externalProbeSession = layeredTimeDomainProbeSession ?: layeredTimeDomainController.attachedProbeSession
-  val ownedFallbackProbeSession = remember(layeredTimeDomainController, externalProbeSession) {
-    if (externalProbeSession == null) {
-      LayeredTimeDomainProbeSession(controller = layeredTimeDomainController)
+  var appliedLaunchKey by rememberSaveable { mutableStateOf<String?>(null) }
+  var showInspectorSheet by rememberSaveable { mutableStateOf(false) }
+  var activeInspectorTab by rememberSaveable { mutableStateOf(AcousticsInspectorTab.THEORY) }
+
+  LaunchedEffect(launchKey, initialExperience) {
+    if (launchKey != null && launchKey != appliedLaunchKey) {
+      appliedLaunchKey = launchKey
+      activeExperience = initialExperience
+    }
+  }
+
+  // Lazily resolve only the active experience's ViewModel so inactive engines never initialize
+  // eagerly while retaining ViewModelStoreOwner ownership across experience switches.
+  val activeUniformController = if (activeExperience == AcousticsExperience.UNIFORM_MEDIUM) {
+    controller ?: viewModel<AcousticViewModel>().controller
+  } else {
+    null
+  }
+  val activeLayeredController = if (activeExperience == AcousticsExperience.LAYERED_MEDIA) {
+    layeredController ?: viewModel<LayeredAcousticViewModel>().controller
+  } else {
+    null
+  }
+  val activeTimeDomainController = if (activeExperience == AcousticsExperience.LAYERED_TIME_DOMAIN) {
+    layeredTimeDomainController ?: viewModel<LayeredTimeDomainViewModel>().controller
+  } else {
+    null
+  }
+
+  val externalProbeSession = if (activeTimeDomainController != null) {
+    layeredTimeDomainProbeSession ?: activeTimeDomainController.attachedProbeSession
+  } else {
+    null
+  }
+  val ownedFallbackProbeSession = remember(activeTimeDomainController, externalProbeSession) {
+    if (activeTimeDomainController != null && externalProbeSession == null) {
+      LayeredTimeDomainProbeSession(controller = activeTimeDomainController)
     } else {
       null
     }
@@ -96,79 +118,162 @@ fun AcousticsScreen(
       ownedFallbackProbeSession?.dispose()
     }
   }
-  val activeProbeSession = externalProbeSession ?: ownedFallbackProbeSession!!
+  val activeProbeSession = externalProbeSession ?: ownedFallbackProbeSession
 
-  Column(
+  // Collect read-only UI states solely to populate the header badge and shared inspector without
+  // starting any inactive frame loops.
+  val inspectorSnapshot = when (activeExperience) {
+    AcousticsExperience.UNIFORM_MEDIUM -> {
+      val state by activeUniformController!!.uiState.collectAsStateWithLifecycle()
+      buildUniformInspectorSnapshot(state)
+    }
+    AcousticsExperience.LAYERED_MEDIA -> {
+      val state by activeLayeredController!!.uiState.collectAsStateWithLifecycle()
+      buildLayeredInspectorSnapshot(state)
+    }
+    AcousticsExperience.LAYERED_TIME_DOMAIN -> {
+      val tdState by activeTimeDomainController!!.uiState.collectAsStateWithLifecycle()
+      val probeState by activeProbeSession!!.coordinator.uiState.collectAsStateWithLifecycle()
+      buildTimeDomainInspectorSnapshot(tdState, probeState)
+    }
+  }
+
+  val colors = LabTokens.colors
+
+  val onInspectorStart: () -> Unit = {
+    when (activeExperience) {
+      AcousticsExperience.UNIFORM_MEDIUM -> activeUniformController?.start()
+      AcousticsExperience.LAYERED_MEDIA -> activeLayeredController?.start()
+      AcousticsExperience.LAYERED_TIME_DOMAIN -> activeTimeDomainController?.start()
+    }
+  }
+  val onInspectorPause: () -> Unit = {
+    when (activeExperience) {
+      AcousticsExperience.UNIFORM_MEDIUM -> activeUniformController?.pause()
+      AcousticsExperience.LAYERED_MEDIA -> activeLayeredController?.pause()
+      AcousticsExperience.LAYERED_TIME_DOMAIN -> activeTimeDomainController?.pause()
+    }
+  }
+  val onInspectorResume: () -> Unit = {
+    when (activeExperience) {
+      AcousticsExperience.UNIFORM_MEDIUM -> activeUniformController?.resume()
+      AcousticsExperience.LAYERED_MEDIA -> activeLayeredController?.resume()
+      AcousticsExperience.LAYERED_TIME_DOMAIN -> activeTimeDomainController?.resume()
+    }
+  }
+  val onInspectorReset: () -> Unit = {
+    when (activeExperience) {
+      AcousticsExperience.UNIFORM_MEDIUM -> activeUniformController?.reset()
+      AcousticsExperience.LAYERED_MEDIA -> activeLayeredController?.reset()
+      AcousticsExperience.LAYERED_TIME_DOMAIN -> activeTimeDomainController?.reset()
+    }
+  }
+
+  BoxWithConstraints(
     modifier = modifier
       .fillMaxSize()
-      .background(LabCanvasBg)
+      .background(colors.canvasBg)
       .testTag("acoustics_screen"),
-    horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    // Internal sub-experience bar (Uniform Medium default, Layered Media, Time-Domain).
-    Surface(
-      color = LabSurface,
-      border = BorderStroke(1.dp, LabBorderSubtle),
-      modifier = Modifier
-        .widthIn(max = 720.dp)
-        .fillMaxWidth()
-        .padding(horizontal = 8.dp, vertical = 6.dp)
-        .testTag("acoustics_experience_bar"),
-    ) {
-      Row(
+    val isWideLayout = maxWidth >= 720.dp
+    val inspectorWidth = (maxWidth * 0.34f).coerceIn(290.dp, 340.dp)
+
+    val openInspector: (AcousticsInspectorTab) -> Unit = { tab ->
+      activeInspectorTab = tab
+      if (!isWideLayout) {
+        showInspectorSheet = true
+      }
+    }
+
+    Row(modifier = Modifier.fillMaxSize()) {
+      Column(
         modifier = Modifier
-          .fillMaxWidth()
-          .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+          .weight(1f)
+          .fillMaxHeight()
+          .background(colors.canvasBg),
+        horizontalAlignment = Alignment.CenterHorizontally,
       ) {
-        AcousticsExperienceTab(
-          label = stringResource(R.string.acoustics_exp_uniform),
-          selected = activeExperience == AcousticsExperience.UNIFORM_MEDIUM,
-          onClick = { activeExperience = AcousticsExperience.UNIFORM_MEDIUM },
-          testTag = "acoustics_exp_uniform_tab",
-          contentDescription = stringResource(R.string.cd_acoustics_exp_uniform),
-          modifier = Modifier.weight(1f),
+        AcousticsWorkspaceHeader(
+          activeExperience = activeExperience,
+          playbackLabel = inspectorSnapshot.playbackLabel,
+          statusKind = inspectorSnapshot.statusKind,
+          onOpenTheory = { openInspector(AcousticsInspectorTab.THEORY) },
+          onOpenInspector = { openInspector(AcousticsInspectorTab.CONTROLS) },
+          showInspectorAction = !isWideLayout,
         )
-        AcousticsExperienceTab(
-          label = stringResource(R.string.acoustics_exp_layered),
-          selected = activeExperience == AcousticsExperience.LAYERED_MEDIA,
-          onClick = { activeExperience = AcousticsExperience.LAYERED_MEDIA },
-          testTag = "acoustics_exp_layered_tab",
-          contentDescription = stringResource(R.string.cd_acoustics_exp_layered),
-          modifier = Modifier.weight(1f),
+
+        AcousticsExperienceStrip(
+          activeExperience = activeExperience,
+          onSelectExperience = { activeExperience = it },
         )
-        AcousticsExperienceTab(
-          label = stringResource(R.string.acoustics_exp_layered_td),
-          selected = activeExperience == AcousticsExperience.LAYERED_TIME_DOMAIN,
-          onClick = { activeExperience = AcousticsExperience.LAYERED_TIME_DOMAIN },
-          testTag = "acoustics_exp_layered_td_tab",
-          contentDescription = stringResource(R.string.cd_acoustics_exp_layered_td),
-          modifier = Modifier.weight(1f),
+
+        Box(
+          modifier = Modifier
+            .weight(1f)
+            .fillMaxWidth(),
+          contentAlignment = Alignment.TopCenter,
+        ) {
+          when (activeExperience) {
+            AcousticsExperience.UNIFORM_MEDIUM -> UniformMediumContent(
+              controller = activeUniformController!!,
+              onOpenMeasurements = { openInspector(AcousticsInspectorTab.MEASUREMENTS) },
+            )
+            AcousticsExperience.LAYERED_MEDIA -> LayeredMediaContent(
+              controller = activeLayeredController!!,
+              onOpenMeasurements = { openInspector(AcousticsInspectorTab.MEASUREMENTS) },
+            )
+            AcousticsExperience.LAYERED_TIME_DOMAIN ->
+              LayeredTimeDomainContent(
+                controller = activeTimeDomainController!!,
+                probeSession = activeProbeSession!!,
+                onOpenMeasurements = { openInspector(AcousticsInspectorTab.MEASUREMENTS) },
+              )
+          }
+        }
+      }
+
+      if (isWideLayout) {
+        VerticalDivider(
+          thickness = LabTokens.shapes.dividerThickness,
+          color = colors.divider,
+        )
+        AcousticsInspectorPanel(
+          snapshot = inspectorSnapshot,
+          activeTab = activeInspectorTab,
+          onSelectTab = { activeInspectorTab = it },
+          onSelectExperience = { activeExperience = it },
+          onStart = onInspectorStart,
+          onPause = onInspectorPause,
+          onResume = onInspectorResume,
+          onReset = onInspectorReset,
+          modifier = Modifier
+            .width(inspectorWidth)
+            .fillMaxHeight(),
         )
       }
     }
 
-    Box(
-      modifier = Modifier
-        .weight(1f)
-        .fillMaxWidth(),
-      contentAlignment = Alignment.TopCenter,
-    ) {
-      when (activeExperience) {
-        AcousticsExperience.UNIFORM_MEDIUM -> UniformMediumContent(controller = controller)
-        AcousticsExperience.LAYERED_MEDIA -> LayeredMediaContent(controller = layeredController)
-        AcousticsExperience.LAYERED_TIME_DOMAIN ->
-          LayeredTimeDomainContent(
-            controller = layeredTimeDomainController,
-            probeSession = activeProbeSession,
-          )
-      }
+    if (!isWideLayout && showInspectorSheet) {
+      AcousticsInspectorSheet(
+        snapshot = inspectorSnapshot,
+        activeTab = activeInspectorTab,
+        onSelectTab = { activeInspectorTab = it },
+        onSelectExperience = { activeExperience = it },
+        onStart = onInspectorStart,
+        onPause = onInspectorPause,
+        onResume = onInspectorResume,
+        onReset = onInspectorReset,
+        onDismiss = { showInspectorSheet = false },
+      )
     }
   }
 }
 
 @Composable
-private fun UniformMediumContent(controller: AcousticController) {
+private fun UniformMediumContent(
+  controller: AcousticController,
+  onOpenMeasurements: () -> Unit,
+) {
   val uiState by controller.uiState.collectAsStateWithLifecycle()
   val lifecycleOwner = LocalLifecycleOwner.current
   var educationExpanded by rememberSaveable { mutableStateOf(false) }
@@ -195,13 +300,21 @@ private fun UniformMediumContent(controller: AcousticController) {
     }
   }
 
+  val stripReadouts = remember(
+    uiState.maxAbsPressurePa,
+    uiState.maxAbsVelocityMPerS,
+    uiState.characteristicImpedance,
+  ) {
+    buildUniformInspectorSnapshot(uiState).stripReadouts
+  }
+
   Column(
     modifier = Modifier
       .widthIn(max = 720.dp)
       .fillMaxWidth()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 12.dp, vertical = 8.dp),
-    verticalArrangement = Arrangement.spacedBy(10.dp),
+      .padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs),
+    verticalArrangement = Arrangement.spacedBy(LabTokens.spacing.sm),
   ) {
     AcousticDuctVisualizationCard(
       controller = controller,
@@ -209,6 +322,10 @@ private fun UniformMediumContent(controller: AcousticController) {
       simulationTime = uiState.simulationTime,
       boundaryConditions = uiState.boundaryConditions,
       probeNormalizedPosition = uiState.probe.normalizedPosition,
+    )
+    AcousticsLiveTelemetryStrip(
+      readouts = stripReadouts,
+      onOpenMeasurements = onOpenMeasurements,
     )
     AcousticPressureGraphCard(
       controller = controller,
@@ -274,7 +391,10 @@ private fun UniformMediumContent(controller: AcousticController) {
 }
 
 @Composable
-private fun LayeredMediaContent(controller: LayeredAcousticController) {
+private fun LayeredMediaContent(
+  controller: LayeredAcousticController,
+  onOpenMeasurements: () -> Unit,
+) {
   val uiState by controller.uiState.collectAsStateWithLifecycle()
   val lifecycleOwner = LocalLifecycleOwner.current
   var interfaceExpanded by rememberSaveable { mutableStateOf(true) }
@@ -305,14 +425,24 @@ private fun LayeredMediaContent(controller: LayeredAcousticController) {
     }
   }
 
+  val stripReadouts = remember(
+    uiState.maxAbsPressurePa,
+    uiState.layers.size,
+    uiState.interfaces.size,
+    uiState.interfaceAnalysis.energyReflection,
+    uiState.interfaceAnalysis.energyTransmission,
+  ) {
+    buildLayeredInspectorSnapshot(uiState).stripReadouts
+  }
+
   Column(
     modifier = Modifier
       .widthIn(max = 720.dp)
       .fillMaxWidth()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 12.dp, vertical = 8.dp)
+      .padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs)
       .testTag("layered_acoustics_content"),
-    verticalArrangement = Arrangement.spacedBy(10.dp),
+    verticalArrangement = Arrangement.spacedBy(LabTokens.spacing.sm),
   ) {
     LayeredAcousticDuctVisualizationCard(
       controller = controller,
@@ -327,6 +457,10 @@ private fun LayeredMediaContent(controller: LayeredAcousticController) {
       } else {
         emptyList()
       },
+    )
+    AcousticsLiveTelemetryStrip(
+      readouts = stripReadouts,
+      onOpenMeasurements = onOpenMeasurements,
     )
     LayeredAcousticPressureGraphCard(
       controller = controller,
@@ -447,6 +581,7 @@ private fun LayeredMediaContent(controller: LayeredAcousticController) {
 private fun LayeredTimeDomainContent(
   controller: LayeredTimeDomainController,
   probeSession: LayeredTimeDomainProbeSession,
+  onOpenMeasurements: () -> Unit,
 ) {
   val uiState by controller.uiState.collectAsStateWithLifecycle()
   val probeCoordinator = probeSession.coordinator
@@ -555,14 +690,25 @@ private fun LayeredTimeDomainContent(
     baseProbeExpandDescription
   }
 
+  val colors = LabTokens.colors
+  val accent = colors.branches.accentFor(LabBranchId.ACOUSTICS)
+  val stripReadouts = remember(
+    uiState.simulationTimeSeconds,
+    uiState.stepCount,
+    probeUiState.probes.size,
+    probeUiState.recorderState,
+  ) {
+    buildTimeDomainInspectorSnapshot(uiState, probeUiState).stripReadouts
+  }
+
   Column(
     modifier = Modifier
       .widthIn(max = 720.dp)
       .fillMaxWidth()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 12.dp, vertical = 8.dp)
+      .padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs)
       .testTag("layered_td_content"),
-    verticalArrangement = Arrangement.spacedBy(10.dp),
+    verticalArrangement = Arrangement.spacedBy(LabTokens.spacing.sm),
   ) {
     LayeredTimeDomainVisualization(
       uiState = uiState,
@@ -570,58 +716,66 @@ private fun LayeredTimeDomainContent(
       probeMarkers = probeMarkers,
     )
 
+    AcousticsLiveTelemetryStrip(
+      readouts = stripReadouts,
+      onOpenMeasurements = onOpenMeasurements,
+    )
+
     LayeredTimeDomainPlaybackControlsCard(controller = controller)
 
     Surface(
       onClick = { editorExpanded = !editorExpanded },
-      color = LabSurface,
-      shape = RoundedCornerShape(14.dp),
-      border = BorderStroke(1.dp, LabBorderSubtle),
+      color = colors.surface,
+      shape = LabTokens.shapes.card,
+      border = BorderStroke(
+        width = LabTokens.shapes.borderWidth,
+        color = if (editorExpanded) accent.copy(alpha = 0.65f) else colors.borderSubtle,
+      ),
       modifier = Modifier
         .fillMaxWidth()
-        .heightIn(min = 48.dp)
+        .heightIn(min = LabTokens.spacing.minTouchTarget)
         .semantics { contentDescription = expandDescription }
         .testTag("layered_td_editor_toggle"),
     ) {
       Row(
         modifier = Modifier
           .fillMaxWidth()
-          .padding(horizontal = 12.dp, vertical = 10.dp),
+          .padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Text(
           text = stringResource(R.string.layered_td_editor_panel_title),
-          style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-          color = LabTextPrimary,
+          style = LabTokens.typography.cardTitle,
+          color = colors.textPrimary,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           modifier = Modifier.weight(1f),
         )
         Row(
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          horizontalArrangement = Arrangement.spacedBy(LabTokens.spacing.xs),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           when {
             validationIssues.isNotEmpty() -> {
-              Text(
-                text = "ISSUES",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabDanger,
+              LabStatusBadge(
+                label = "ISSUES",
+                kind = LabStatusKind.ERROR,
+                showDot = false,
               )
             }
             isDraftDirty -> {
-              Text(
-                text = "UNSAVED",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabAmber,
+              LabStatusBadge(
+                label = "UNSAVED",
+                kind = LabStatusKind.WARNING,
+                showDot = false,
               )
             }
           }
           Text(
             text = if (editorExpanded) "Hide" else "Edit",
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = if (editorExpanded) LabTextMuted else LabCyan,
+            style = LabTokens.typography.label.copy(fontWeight = FontWeight.SemiBold),
+            color = if (editorExpanded) colors.textMuted else accent,
           )
         }
       }
@@ -691,95 +845,98 @@ private fun LayeredTimeDomainContent(
 
     Surface(
       onClick = { probePanelExpanded = !probePanelExpanded },
-      color = LabSurface,
-      shape = RoundedCornerShape(14.dp),
-      border = BorderStroke(1.dp, LabBorderSubtle),
+      color = colors.surface,
+      shape = LabTokens.shapes.card,
+      border = BorderStroke(
+        width = LabTokens.shapes.borderWidth,
+        color = if (probePanelExpanded) accent.copy(alpha = 0.65f) else colors.borderSubtle,
+      ),
       modifier = Modifier
         .fillMaxWidth()
-        .heightIn(min = 48.dp)
+        .heightIn(min = LabTokens.spacing.minTouchTarget)
         .semantics { contentDescription = probeExpandDescription }
         .testTag("layered_td_probe_panel_toggle"),
     ) {
       Row(
         modifier = Modifier
           .fillMaxWidth()
-          .padding(horizontal = 12.dp, vertical = 10.dp),
+          .padding(horizontal = LabTokens.spacing.sm, vertical = LabTokens.spacing.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Text(
           text = stringResource(R.string.layered_td_probe_panel_title),
-          style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-          color = LabTextPrimary,
+          style = LabTokens.typography.cardTitle,
+          color = colors.textPrimary,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           modifier = Modifier.weight(1f),
         )
         Row(
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          horizontalArrangement = Arrangement.spacedBy(LabTokens.spacing.xs),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           when {
             processingStatus.workerState == LayeredTimeDomainProbeWorkerState.FAILED -> {
-              Text(
-                text = "FAILED",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabDanger,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "FAILED",
+                kind = LabStatusKind.ERROR,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
             processingStatus.overloaded || processingStatus.workerState == LayeredTimeDomainProbeWorkerState.OVERLOADED -> {
-              Text(
-                text = "OVERLOADED",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabDanger,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "OVERLOADED",
+                kind = LabStatusKind.ERROR,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.hasUnresolvedProbes -> {
-              Text(
-                text = "UNRESOLVED",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabDanger,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "UNRESOLVED",
+                kind = LabStatusKind.ERROR,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
             hasReboundDisabledProbes -> {
-              Text(
-                text = "REBOUND",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabAmber,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "REBOUND",
+                kind = LabStatusKind.WARNING,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.recorderState == AcousticRecorderState.RECORDING -> {
-              Text(
-                text = "REC",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabEmerald,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "REC",
+                kind = LabStatusKind.READY,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.recorderState == AcousticRecorderState.PAUSED -> {
-              Text(
-                text = "PAUSED",
-                style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-                color = LabAmber,
-                modifier = Modifier.testTag("layered_td_probe_panel_status_badge"),
+              LabStatusBadge(
+                label = "PAUSED",
+                kind = LabStatusKind.WARNING,
+                showDot = false,
+                testTag = "layered_td_probe_panel_status_badge",
               )
             }
           }
           if (probeUiState.probes.isNotEmpty()) {
             Text(
               text = "${probeUiState.probes.size}",
-              style = MonoReadoutStyle.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
-              color = LabTextSecondary,
+              style = LabTokens.typography.badge,
+              color = colors.textSecondary,
             )
           }
           Text(
             text = if (probePanelExpanded) "Hide" else "Open",
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = if (probePanelExpanded) LabTextMuted else LabCyan,
+            style = LabTokens.typography.label.copy(fontWeight = FontWeight.SemiBold),
+            color = if (probePanelExpanded) colors.textMuted else accent,
           )
         }
       }
@@ -787,49 +944,6 @@ private fun LayeredTimeDomainContent(
 
     if (probePanelExpanded) {
       LayeredTimeDomainProbePanel(coordinator = probeCoordinator)
-    }
-  }
-}
-
-@Composable
-private fun AcousticsExperienceTab(
-  label: String,
-  selected: Boolean,
-  onClick: () -> Unit,
-  testTag: String,
-  modifier: Modifier = Modifier,
-  contentDescription: String? = null,
-) {
-  Surface(
-    onClick = onClick,
-    shape = RoundedCornerShape(10.dp),
-    color = if (selected) LabCyanContainer else LabSurfaceElevated,
-    border = BorderStroke(1.dp, if (selected) LabCyan else LabBorderSubtle),
-    modifier = modifier
-      .heightIn(min = 48.dp)
-      .semantics {
-        role = Role.Tab
-        this.selected = selected
-        if (contentDescription != null) {
-          this.contentDescription = contentDescription
-        }
-      }
-      .testTag(testTag),
-  ) {
-    Box(
-      contentAlignment = Alignment.Center,
-      modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
-    ) {
-      Text(
-        text = label,
-        style = MaterialTheme.typography.titleSmall.copy(
-          fontSize = 10.sp,
-          fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-        ),
-        color = if (selected) LabCyan else LabTextSecondary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
     }
   }
 }

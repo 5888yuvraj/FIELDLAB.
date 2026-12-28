@@ -101,7 +101,7 @@ class LayeredTimeDomainIntegrationTest {
     }
     composeTestRule.mainClock.advanceTimeByFrame()
 
-    composeTestRule.onNodeWithTag("module_acoustics_tab").performClick()
+    composeTestRule.onNodeWithTag("home_card_acoustics").performClick()
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNodeWithTag("acoustics_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("acoustics_exp_uniform_tab").assertIsSelected()
