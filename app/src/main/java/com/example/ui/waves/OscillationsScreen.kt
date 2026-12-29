@@ -106,6 +106,11 @@ enum class OscillationsMode {
   KDV_EQUATION,
   WAVE_TURBULENCE,
   COUPLED_WAVE_SYSTEMS,
+  EM_WAVE_FUNDAMENTALS,
+  SEISMIC_WAVES,
+  SURFACE_WAVES,
+  PERIODIC_MEDIA,
+  PHONON_LATTICE,
 }
 
 /** Internal sub-experience selector inside the existing String Waves mode. */
@@ -191,6 +196,11 @@ fun OscillationsScreen(
   kdvEquationController: KdvEquationController? = null,
   waveTurbulenceController: WaveTurbulenceController? = null,
   coupledWaveSystemsController: CoupledWaveSystemsController? = null,
+  emWaveFundamentalsController: EmWaveFundamentalsController? = null,
+  seismicWavesController: SeismicWavesController? = null,
+  surfaceWavesController: SurfaceWavesController? = null,
+  periodicMediaController: PeriodicMediaController? = null,
+  phononLatticeController: PhononLatticeController? = null,
   initialMode: OscillationsMode = OscillationsMode.SHM,
   initialWaveSubMode: StringWaveSubMode = StringWaveSubMode.SINGLE_WAVE,
   launchKey: String? = null,
@@ -453,6 +463,21 @@ fun OscillationsScreen(
             )
             OscillationsMode.COUPLED_WAVE_SYSTEMS -> CoupledWaveSystemsContent(
               controller = coupledWaveSystemsController ?: viewModel<CoupledWaveSystemsViewModel>().controller,
+            )
+            OscillationsMode.EM_WAVE_FUNDAMENTALS -> EmWaveFundamentalsContent(
+              controller = emWaveFundamentalsController ?: viewModel<EmWaveFundamentalsViewModel>().controller,
+            )
+            OscillationsMode.SEISMIC_WAVES -> SeismicWavesContent(
+              controller = seismicWavesController ?: viewModel<SeismicWavesViewModel>().controller,
+            )
+            OscillationsMode.SURFACE_WAVES -> SurfaceWavesContent(
+              controller = surfaceWavesController ?: viewModel<SurfaceWavesViewModel>().controller,
+            )
+            OscillationsMode.PERIODIC_MEDIA -> PeriodicMediaContent(
+              controller = periodicMediaController ?: viewModel<PeriodicMediaViewModel>().controller,
+            )
+            OscillationsMode.PHONON_LATTICE -> PhononLatticeContent(
+              controller = phononLatticeController ?: viewModel<PhononLatticeViewModel>().controller,
             )
           }
         }

@@ -35,6 +35,10 @@ sealed interface FieldLabRoute {
     override val key: String = "acoustics"
   }
 
+  data object Optics : FieldLabRoute {
+    override val key: String = "optics"
+  }
+
   data class Curriculum(
     val branchCode: String? = null,
     val groupCode: String? = null,
@@ -52,6 +56,7 @@ sealed interface FieldLabRoute {
       Electromagnetism,
       Oscillations,
       Acoustics,
+      Optics,
       Curriculum(),
     )
 
@@ -59,6 +64,7 @@ sealed interface FieldLabRoute {
       key == Electromagnetism.key -> Electromagnetism
       key == Oscillations.key -> Oscillations
       key == Acoustics.key -> Acoustics
+      key == Optics.key -> Optics
       key == "curriculum" -> Curriculum()
       key != null && key.startsWith("curriculum:") -> {
         val parts = key.split(":")

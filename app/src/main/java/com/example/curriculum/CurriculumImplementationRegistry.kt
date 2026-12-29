@@ -2,6 +2,7 @@ package com.example.curriculum
 
 import com.example.physics.PresetId
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.optics.OpticsMode
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.StringWaveSubMode
 
@@ -22,6 +23,7 @@ object CurriculumImplementationRegistry {
   private const val WB_OSCILLATIONS = "Oscillations & Waves"
   private const val WB_ELECTROMAGNETISM = "Electromagnetism"
   private const val WB_ACOUSTICS = "Acoustics"
+  private const val WB_OPTICS = "Optics"
 
   private val verifiedEntries: List<CurriculumImplementationMapping> = listOf(
     // Branch W — Group W-A: Oscillations and simple harmonic motion (9 exact)
@@ -449,7 +451,7 @@ object CurriculumImplementationRegistry {
       notes = "Exact Rankine–Hugoniot normal shock jump ratios (M₂, p₂/p₁, ρ₂/ρ₁, T₂/T₁, p₀₂/p₀₁, Δs/R ≥ 0) across ideal gases.",
     ),
 
-    // Branch W — Group W-E: Advanced & nonlinear wave systems (7 exact)
+    // Branch W — Group W-E: Advanced & nonlinear wave systems (12 exact)
     wMode(
       id = "W88",
       mode = OscillationsMode.FOURIER_ANALYSIS,
@@ -499,6 +501,41 @@ object CurriculumImplementationRegistry {
       engine = "AdvancedWaveSystemsEngine",
       notes = "Two coupled wave dispersion branches ω±(k) with avoided crossing, hybridization factor, and energy beating.",
     ),
+    wMode(
+      id = "W95",
+      mode = OscillationsMode.EM_WAVE_FUNDAMENTALS,
+      modeLabel = "EM Waves",
+      engine = "EmWaveFundamentalsEngine",
+      notes = "Lossless isotropic plane EM wave (E⊥B⊥k), impedance η = √(μ/ε), Poynting flux S, irradiance, and spectrum band.",
+    ),
+    wMode(
+      id = "W97",
+      mode = OscillationsMode.SEISMIC_WAVES,
+      modeLabel = "Seismic Waves",
+      engine = "SeismicWavesEngine",
+      notes = "Elastic P/S body waves, exact Rayleigh secular cubic root, travel-time curves, Δt distance lookup, and seismogram.",
+    ),
+    wMode(
+      id = "W98",
+      mode = OscillationsMode.SURFACE_WAVES,
+      modeLabel = "Surface Waves",
+      engine = "SurfaceWavesEngine",
+      notes = "Finite-depth capillary–gravity Airy dispersion, exact analytical v_g, and elliptical subsurface particle orbits.",
+    ),
+    wMode(
+      id = "W99",
+      mode = OscillationsMode.PERIODIC_MEDIA,
+      modeLabel = "Periodic Media",
+      engine = "PeriodicMediaEngine",
+      notes = "Exact 1D Transfer-Matrix Method for Bragg mirrors, Floquet–Bloch band gaps, and lossless R + T = 1 spectra.",
+    ),
+    wMode(
+      id = "W100",
+      mode = OscillationsMode.PHONON_LATTICE,
+      modeLabel = "Phonon Lattice",
+      engine = "PhononLatticeEngine",
+      notes = "1D diatomic crystal acoustic/optical dispersion across the First Brillouin Zone with gap and animated lattice.",
+    ),
 
     // Branch EM — Magnetism & Electromagnetism (3 exact, 1 workbench-only)
     emWorkbenchOnly(
@@ -544,6 +581,424 @@ object CurriculumImplementationRegistry {
       preset = PresetId.ELECTRIC_DIPOLE_SLINGSHOT,
       implLabel = "Dipole Slingshot",
       notes = "Integrates dynamic charged-particle motion strictly through an electrostatic two-charge field (no magnetic zone).",
+    ),
+
+    // Branch O — Group O-A: Geometrical optics fundamentals (5 exact)
+    oMode(
+      id = "O5",
+      mode = OpticsMode.REFLECTION_LAWS,
+      modeLabel = "Laws of Reflection",
+      engine = "ReflectionLawsEngine",
+      notes = "Specular reflection θᵣ = θᵢ with vector normal law, adjustable mirror tilt, deviation δ = 180° − 2θᵢ, and animated light pulse.",
+    ),
+    oMode(
+      id = "O6",
+      mode = OpticsMode.PLANE_MIRROR,
+      modeLabel = "Plane Mirrors",
+      engine = "PlaneMirrorEngine",
+      notes = "Virtual upright image at dᵢ = −dₒ with exact top/bottom eye-ray mirror intercepts and minimum mirror height H_min.",
+    ),
+    oMode(
+      id = "O10",
+      mode = OpticsMode.SPHERICAL_MIRROR,
+      modeLabel = "Mirror Formula",
+      engine = "SphericalMirrorEngine",
+      notes = "Concave and convex paraxial spherical mirror ray tracing with 1/f = 1/dₒ + 1/dᵢ, magnification, and infinity regime handling.",
+    ),
+    oMode(
+      id = "O14",
+      mode = OpticsMode.SNELLS_LAW,
+      modeLabel = "Snell's Law",
+      engine = "SnellsLawEngine",
+      notes = "Planar dielectric boundary refraction n₁ sin θ₁ = n₂ sin θ₂ with phase speeds, wavelength shift, and unpolarized Fresnel reflectance.",
+    ),
+    oMode(
+      id = "O15",
+      mode = OpticsMode.APPARENT_DEPTH,
+      modeLabel = "Apparent Depth",
+      engine = "ApparentDepthEngine",
+      notes = "Normal and oblique apparent depth ray tracing with paraxial, single-ray, and meridional bundle depth readouts.",
+    ),
+    oMode(
+      id = "O16",
+      mode = OpticsMode.TOTAL_INTERNAL_REFLECTION,
+      modeLabel = "Total Internal Reflection",
+      engine = "TotalInternalReflectionEngine",
+      notes = "TIR optical applications covering 90° prism deflector, 180° Porro retroreflector, and multi-bounce slab waveguide vs. metallic mirrors.",
+    ),
+    oMode(
+      id = "O17",
+      mode = OpticsMode.CRITICAL_ANGLE,
+      modeLabel = "Critical Angle",
+      engine = "CriticalAngleEngine",
+      notes = "Critical-angle threshold θc = arcsin(n₂/n₁), Fresnel reflectance and refraction sweep curves, TIR detection, and evanescent decay depth.",
+    ),
+    oMode(
+      id = "O18",
+      mode = OpticsMode.OPTICAL_FIBRES,
+      modeLabel = "Optical Fibres",
+      engine = "OpticalFibreEngine",
+      notes = "Step-index dielectric waveguide modeling numerical aperture, acceptance cone, V-number, mode count, and intermodal pulse dispersion.",
+    ),
+    oMode(
+      id = "O19",
+      mode = OpticsMode.DISPERSION,
+      modeLabel = "Dispersion of Light",
+      engine = "PrismDispersionEngine",
+      notes = "Cauchy prism dispersion tracing 400–700 nm spectral fan with Abbe number V_d, minimum deviation, and live δ(λ) curve.",
+    ),
+    // Branch O — Group O-B: Thin lenses & combinations (6 exact)
+    oMode(
+      id = "O21",
+      mode = OpticsMode.CONVEX_LENS,
+      modeLabel = "Convex Lenses",
+      engine = "ThinLensEngine",
+      notes = "Converging thin lens ray bench with all five object-position zones (beyond 2F, at 2F, F–2F, at F, inside F).",
+    ),
+    oMode(
+      id = "O22",
+      mode = OpticsMode.CONCAVE_LENS,
+      modeLabel = "Concave Lenses",
+      engine = "ThinLensEngine",
+      notes = "Diverging thin lens ray bench showing virtual, upright, diminished image formation between lens and front focus.",
+    ),
+    oMode(
+      id = "O23",
+      mode = OpticsMode.LENS_FORMULA,
+      modeLabel = "Lens Formula",
+      engine = "ThinLensEngine",
+      notes = "Unified Gaussian thin-lens equation with live dᵢ(dₒ) hyperbolic curve, focal asymptote, and operating-point tracking.",
+    ),
+    oMode(
+      id = "O24",
+      mode = OpticsMode.LENS_MAKERS,
+      modeLabel = "Lens Maker's Equation",
+      engine = "LensMakersEngine",
+      notes = "Spherical-surface profile renderer for six lens geometries with surrounding-medium immersion sign-flip demonstration.",
+    ),
+    oMode(
+      id = "O25",
+      mode = OpticsMode.LENS_POWER,
+      modeLabel = "Power of a Lens",
+      engine = "ThinLensEngine",
+      notes = "Optical power in diopters P = 1/f with collimated beam deflection θ = atan(h·P) and prescription presets.",
+    ),
+    oMode(
+      id = "O26",
+      mode = OpticsMode.LENS_COMBINATION,
+      modeLabel = "Combination of Lenses",
+      engine = "LensCombinationEngine",
+      notes = "Two-lens coaxial ray trace with Gullstrand equivalent power P_eq = P₁ + P₂ − d·P₁·P₂, contact limit, and afocal telescope mode.",
+    ),
+    // Branch O — Optical aberrations & optical instruments (10 exact)
+    oMode(
+      id = "O28",
+      mode = OpticsMode.CHROMATIC_ABERRATION,
+      modeLabel = "Chromatic Aberration",
+      engine = "ChromaticAberrationEngine",
+      notes = "Cauchy dispersion longitudinal/transverse chromatic spread comparing singlet glass presets against a cemented Crown/Flint achromatic doublet.",
+    ),
+    oMode(
+      id = "O29",
+      mode = OpticsMode.SPHERICAL_ABERRATION,
+      modeLabel = "Spherical Aberration",
+      engine = "SphericalAberrationEngine",
+      notes = "Third-order Seidel spherical aberration caustic, circle of least confusion at 0.75·LSA, and Coddington bending shape-factor comparison.",
+    ),
+    oMode(
+      id = "O30",
+      mode = OpticsMode.COMPOUND_MICROSCOPE,
+      modeLabel = "Compound Microscopes",
+      engine = "CompoundMicroscopeEngine",
+      notes = "Two-stage microscope solving objective/eyepiece magnification, relaxed vs. accommodated viewing, Rayleigh resolution, and max useful magnification.",
+    ),
+    oMode(
+      id = "O31",
+      mode = OpticsMode.ASTRONOMICAL_TELESCOPE,
+      modeLabel = "Astronomical Telescopes",
+      engine = "AstronomicalTelescopeEngine",
+      notes = "Keplerian refractor angular magnification, tube length, focal ratio, exit pupil vs. 7 mm dark pupil, and Rayleigh arcsecond resolution.",
+    ),
+    oMode(
+      id = "O33",
+      mode = OpticsMode.REFLECTING_TELESCOPE,
+      modeLabel = "Reflecting Telescopes",
+      engine = "ReflectingTelescopeEngine",
+      notes = "Newtonian and Cassegrain reflecting telescopes with zero chromatic aberration, effective focal multiplier, and central obstruction loss.",
+    ),
+    oMode(
+      id = "O34",
+      mode = OpticsMode.HUMAN_EYE,
+      modeLabel = "Human Eye",
+      engine = "HumanEyeEngine",
+      notes = "17 mm reduced schematic eye with accommodation power demand, near point, pupil Airy spot diameter, and retinal focus indicator.",
+    ),
+    oMode(
+      id = "O35",
+      mode = OpticsMode.VISION_DEFECTS,
+      modeLabel = "Vision Defects and Correction",
+      engine = "VisionDefectEngine",
+      notes = "Myopia, hyperopia, and presbyopia retinal blur diagnostics with diverging/converging diopter prescription restoration.",
+    ),
+    oMode(
+      id = "O36",
+      mode = OpticsMode.CAMERA_OPTICS,
+      modeLabel = "Camera Optics",
+      engine = "CameraOpticsEngine",
+      notes = "Full-frame 36 mm camera lens hyperfocal distance, near/far depth of field limits, aperture diameter, and horizontal field of view.",
+    ),
+    oMode(
+      id = "O37",
+      mode = OpticsMode.PROJECTORS,
+      modeLabel = "Projectors",
+      engine = "ProjectorEngine",
+      notes = "Slide projector distance, throw ratio, 3:2 screen dimensions, magnification, and inverse-square illuminance in lux.",
+    ),
+    oMode(
+      id = "O38",
+      mode = OpticsMode.ABCD_RAY_TRACING,
+      modeLabel = "Optical Systems and Ray Tracing",
+      engine = "AbcdMatrixEngine",
+      notes = "Coaxial 2×2 ABCD ray-transfer matrix cascade enforcing det(M) = 1 with effective focal length, BFD/FFD, and primary/parallel ray traces.",
+    ),
+    // Branch O — Group O-C: Wave optics (9 exact)
+    oMode(
+      id = "O39",
+      mode = OpticsMode.WAVEFRONTS,
+      modeLabel = "Wavefronts",
+      engine = "WavefrontEngine",
+      notes = "Plane, spherical, and cylindrical constant-phase wavefronts with OPL = n·d, medium wavelength scaling, and 1/r² vs 1/r intensity falloff.",
+    ),
+    oMode(
+      id = "O40",
+      mode = OpticsMode.HUYGENS_PRINCIPLE,
+      modeLabel = "Huygens' Principle",
+      engine = "HuygensPrincipleEngine",
+      notes = "Secondary wavelet forward-envelope construction covering planar propagation, single-slit wavelet fan, and Snell refraction at a boundary.",
+    ),
+    oMode(
+      id = "O42",
+      mode = OpticsMode.YOUNG_DOUBLE_SLIT,
+      modeLabel = "Young's Double-Slit Experiment",
+      engine = "YoungDoubleSlitEngine",
+      notes = "Spectral RGB double-slit fringe bench with I(y) cosine-squared profile and dielectric slab central maximum shift.",
+    ),
+    oMode(
+      id = "O43",
+      mode = OpticsMode.COHERENT_SOURCES,
+      modeLabel = "Coherent Sources",
+      engine = "CoherentSourcesEngine",
+      notes = "Temporal coherence length L_c = λ²/Δλ, mutual degree of coherence |γ₁₂|, and fringe visibility V across real light source presets.",
+    ),
+    oMode(
+      id = "O44",
+      mode = OpticsMode.FRINGE_WIDTH,
+      modeLabel = "Fringe Width",
+      engine = "FringeWidthEngine",
+      notes = "Immersed-medium fringe spacing β = λL/(n·d) with air reference comparison, angular width, and fringes/cm density.",
+    ),
+    oMode(
+      id = "O45",
+      mode = OpticsMode.THIN_FILM_INTERFERENCE,
+      modeLabel = "Thin-Film Interference",
+      engine = "ThinFilmEngine",
+      notes = "Exact two-interface Airy reflectance spectrum R(λ) for soap films, MgF₂ anti-reflection coatings, and oil-on-water films.",
+    ),
+    oMode(
+      id = "O46",
+      mode = OpticsMode.NEWTONS_RINGS,
+      modeLabel = "Newton's Rings",
+      engine = "NewtonsRingsEngine",
+      notes = "Concentric plano-convex lens wedge interference rings with dark contact center, air-gap thickness, and D_m² calibration slope.",
+    ),
+    oMode(
+      id = "O47",
+      mode = OpticsMode.MICHELSON_INTERFEROMETER,
+      modeLabel = "Michelson Interferometer",
+      engine = "MichelsonEngine",
+      notes = "Balanced split-beam interferometer with Haidinger circular fringes, OPD = 2nΔd, and fringe shift count N.",
+    ),
+    oMode(
+      id = "O53",
+      mode = OpticsMode.DIFFRACTION_GRATINGS,
+      modeLabel = "Diffraction Gratings",
+      engine = "DiffractionGratingEngine",
+      notes = "Periodic multi-slit grating intensity profile, groove density, order diffraction angles, and chromatic resolving power R = mN.",
+    ),
+    oMode(
+      id = "O49",
+      mode = OpticsMode.FRESNEL_DIFFRACTION,
+      modeLabel = "Fresnel diffraction",
+      engine = "FresnelDiffractionEngine",
+      notes = "Near-field aperture Fresnel number N_F, half-period zone radius, and on-axis oscillation 4 sin²(πN_F/2).",
+    ),
+    oMode(
+      id = "O50",
+      mode = OpticsMode.FRAUNHOFER_DIFFRACTION,
+      modeLabel = "Fraunhofer diffraction",
+      engine = "FraunhoferDiffractionEngine",
+      notes = "Far-field single-slit sinc² irradiance profile, central lobe width, and L ≥ 2a²/λ validity check.",
+    ),
+    oMode(
+      id = "O54",
+      mode = OpticsMode.RESOLVING_POWER,
+      modeLabel = "Resolving power",
+      engine = "ResolvingPowerEngine",
+      notes = "Comparative diffraction-limited resolving power across telescopes, microscopes, and diffraction gratings.",
+    ),
+    oMode(
+      id = "O55",
+      mode = OpticsMode.RAYLEIGH_CRITERION,
+      modeLabel = "Rayleigh criterion",
+      engine = "RayleighCriterionEngine",
+      notes = "Exact J₁(x) Airy-disc pair superposition resolving the Rayleigh 73.5% dip and Sparrow limit.",
+    ),
+    oMode(
+      id = "O59",
+      mode = OpticsMode.BIREFRINGENCE,
+      modeLabel = "Birefringence",
+      engine = "BirefringenceEngine",
+      notes = "Uniaxial crystal retardance δ = 2π|Δn|d/λ, quarter/half-wave thickness, and output polarization ellipse.",
+    ),
+    oMode(
+      id = "O60",
+      mode = OpticsMode.DOUBLE_REFRACTION,
+      modeLabel = "Double refraction",
+      engine = "DoubleRefractionEngine",
+      notes = "Ordinary/extraordinary ray splitting in uniaxial slabs with index-ellipsoid n_e(ψ) and Poynting walk-off.",
+    ),
+    oMode(
+      id = "O61",
+      mode = OpticsMode.OPTICAL_ACTIVITY,
+      modeLabel = "Optical activity",
+      engine = "OpticalActivityEngine",
+      notes = "Biot's law polarimetry with inverse-square optical rotatory dispersion and Malus analyzer transmission.",
+    ),
+    oMode(
+      id = "O73",
+      mode = OpticsMode.LASER_RESONATORS,
+      modeLabel = "Laser resonators",
+      engine = "LaserResonatorEngine",
+      notes = "Two-mirror cavity stability diagram (0 ≤ g₁g₂ ≤ 1), waist radius, FSR, finesse, and linewidth.",
+    ),
+    oMode(
+      id = "O75",
+      mode = OpticsMode.GAUSSIAN_BEAMS,
+      modeLabel = "Gaussian beams",
+      engine = "GaussianBeamEngine",
+      notes = "TEM₀₀ hyperbolic beam envelope, Rayleigh range z_R, radius w(z), wavefront curvature R(z), and Gouy phase.",
+    ),
+    oMode(
+      id = "O76",
+      mode = OpticsMode.BEAM_DIVERGENCE,
+      modeLabel = "Beam divergence",
+      engine = "BeamDivergenceEngine",
+      notes = "M²-scaled far-field beam divergence angle, beam parameter product, and remote spot diameter.",
+    ),
+    oMode(
+      id = "O67",
+      mode = OpticsMode.FOURIER_OPTICS,
+      modeLabel = "Fourier optics",
+      engine = "FourierOpticsEngine",
+      notes = "2f lens spatial-frequency Fourier transform spectra for single/double slits, cosine gratings, and Gaussian pinholes.",
+    ),
+    oMode(
+      id = "O68",
+      mode = OpticsMode.SPATIAL_FILTERING,
+      modeLabel = "Spatial filtering",
+      engine = "SpatialFilteringEngine",
+      notes = "Coherent 4f Fourier pupil filtering (low-pass, high-pass, band-pass) with pinhole radius and energy/edge metrics.",
+    ),
+    oMode(
+      id = "O69",
+      mode = OpticsMode.HOLOGRAPHY,
+      modeLabel = "Holography",
+      engine = "HolographyEngine",
+      notes = "Off-axis hologram interference pitch, Bragg matching, and separated virtual (+1) and real (−1) diffraction orders.",
+    ),
+    oMode(
+      id = "O70",
+      mode = OpticsMode.LASER_FUNDAMENTALS,
+      modeLabel = "Laser fundamentals",
+      engine = "LaserFundamentalsEngine",
+      notes = "Laser cavity threshold gain g_th, round-trip loss, slope efficiency, and continuous-wave L–I output curve.",
+    ),
+    oMode(
+      id = "O71",
+      mode = OpticsMode.STIMULATED_EMISSION,
+      modeLabel = "Stimulated emission",
+      engine = "StimulatedEmissionEngine",
+      notes = "Einstein A₂₁/B₂₁ coefficient ratio, Boltzmann occupancy, and thermal stimulated-to-spontaneous emission balance.",
+    ),
+    oMode(
+      id = "O72",
+      mode = OpticsMode.POPULATION_INVERSION,
+      modeLabel = "Population inversion",
+      engine = "PopulationInversionEngine",
+      notes = "Steady-state 3-level (Ruby) vs. 4-level (Nd:YAG) inversion rate equations and small-signal gain g₀.",
+    ),
+    oMode(
+      id = "O74",
+      mode = OpticsMode.LASER_MODES,
+      modeLabel = "Laser modes",
+      engine = "LaserModesEngine",
+      notes = "Longitudinal Fabry–Pérot cavity frequency comb paired with 2D Hermite–Gaussian TEM_mn intensity patterns.",
+    ),
+    oMode(
+      id = "O77",
+      mode = OpticsMode.NONLINEAR_OPTICS,
+      modeLabel = "Nonlinear optics",
+      engine = "NonlinearOpticsEngine",
+      notes = "Anharmonic χ⁽²⁾ and χ⁽³⁾ polarization response showing waveform distortion and DC/2ω/3ω harmonic mixing.",
+    ),
+    oMode(
+      id = "O78",
+      mode = OpticsMode.SECOND_HARMONIC,
+      modeLabel = "Second-harmonic generation",
+      engine = "SecondHarmonicEngine",
+      notes = "1064→532 nm SHG conversion efficiency vs. crystal length with coherence length L_c and sinc² phase-matching.",
+    ),
+    oMode(
+      id = "O79",
+      mode = OpticsMode.OPTICAL_KERR,
+      modeLabel = "Optical Kerr effect",
+      engine = "OpticalKerrEngine",
+      notes = "Intensity-dependent index n₀ + n₂I, B-integral nonlinear phase shift, critical power P_cr, and SPM spectrum.",
+    ),
+    oMode(
+      id = "O80",
+      mode = OpticsMode.ULTRAFAST_OPTICS,
+      modeLabel = "Ultrafast optics",
+      engine = "UltrafastOpticsEngine",
+      notes = "Gaussian and sech² femtosecond pulse bandwidth, GDD chirp stretching, and peak power reduction.",
+    ),
+    oMode(
+      id = "O81",
+      mode = OpticsMode.QUANTUM_OPTICS,
+      modeLabel = "Quantum optics fundamentals",
+      engine = "QuantumOpticsEngine",
+      notes = "Quantized single-mode ladder E_n = (n+½)hν, photon momentum, flux, shot noise √⟨n⟩, and SNR.",
+    ),
+    oMode(
+      id = "O82",
+      mode = OpticsMode.PHOTON_STATISTICS,
+      modeLabel = "Photon statistics",
+      engine = "PhotonStatisticsEngine",
+      notes = "Coherent Poisson, thermal Bose–Einstein, and Fock photon-number distributions with Fano factor and g⁽²⁾(0).",
+    ),
+    oMode(
+      id = "O83",
+      mode = OpticsMode.SINGLE_PHOTON_INTERFERENCE,
+      modeLabel = "Single-photon interference",
+      engine = "SinglePhotonInterferenceEngine",
+      notes = "Single-photon Mach–Zehnder interference with tunable which-path distinguishability and V² + D² ≤ 1.",
+    ),
+    oMode(
+      id = "O84",
+      mode = OpticsMode.OPTICAL_TRAPPING,
+      modeLabel = "Optical trapping",
+      engine = "OpticalTrappingEngine",
+      notes = "Rayleigh optical tweezers dipole gradient force vs. radiation pressure scattering force and trap stiffness.",
     ),
   )
 
@@ -613,5 +1068,21 @@ object CurriculumImplementationRegistry {
     engineName = "PhysicsEngine",
     notes = notes,
     workbenchOnlyReason = reason,
+  )
+
+  private fun oMode(
+    id: String,
+    mode: OpticsMode,
+    modeLabel: String,
+    engine: String,
+    notes: String,
+  ): CurriculumImplementationMapping = CurriculumImplementationMapping(
+    conceptId = id,
+    status = CurriculumImplementationStatus.READY,
+    launchTarget = CurriculumLaunchTarget.Optics(mode = mode),
+    workbenchLabel = WB_OPTICS,
+    implementationLabel = modeLabel,
+    engineName = engine,
+    notes = notes,
   )
 }

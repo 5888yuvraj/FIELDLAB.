@@ -21,6 +21,7 @@ import com.example.ui.SandboxViewModel
 import com.example.ui.acoustics.AcousticsExperience
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
+import com.example.ui.optics.OpticsMode
 import com.example.ui.theme.FieldLabTheme
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.StringWaveSubMode
@@ -46,12 +47,12 @@ class CurriculumLaunchNavigationTest {
     CurriculumRepository.loadFromAssets(ApplicationProvider.getApplicationContext<Context>())
 
   @Test
-  fun all73ReadyMappings_haveValidTypedLaunchTargetsAndRoundTripKeys() {
+  fun all137ReadyMappings_haveValidTypedLaunchTargetsAndRoundTripKeys() {
     val manifest = loadManifest()
     val mappings = CurriculumImplementationRegistry.allVerifiedMappings
 
-    assertEquals(73, mappings.size)
-    assertEquals(71, CurriculumImplementationRegistry.exactTargetCount)
+    assertEquals(137, mappings.size)
+    assertEquals(135, CurriculumImplementationRegistry.exactTargetCount)
     assertEquals(2, CurriculumImplementationRegistry.workbenchOnlyCount)
 
     mappings.forEach { mapping ->
@@ -90,6 +91,12 @@ class CurriculumLaunchNavigationTest {
           assertEquals(FieldLabRoute.Acoustics, target.route)
           assertTrue(AcousticsExperience.entries.contains(target.experience))
         }
+
+        is CurriculumLaunchTarget.Optics -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Optics, target.route)
+          assertTrue(OpticsMode.entries.contains(target.mode))
+        }
       }
     }
 
@@ -114,6 +121,7 @@ class CurriculumLaunchNavigationTest {
     assertNull(CurriculumLaunchTarget.fromKey("osc:SHM:NOT_A_SUBMODE"))
     assertNull(CurriculumLaunchTarget.fromKey("em:NOT_A_PRESET"))
     assertNull(CurriculumLaunchTarget.fromKey("acoustics:NOT_AN_EXP"))
+    assertNull(CurriculumLaunchTarget.fromKey("optics:NOT_A_MODE"))
 
     val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("W", "W-C")))
     assertFalse(stack.navigateToTargetKey("osc:DOES_NOT_EXIST"))

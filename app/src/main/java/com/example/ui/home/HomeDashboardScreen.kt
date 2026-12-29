@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -109,6 +110,19 @@ private val HOME_MODULES = listOf(
     syllabusCodeLabel = "W-D",
     syllabusTestTag = "home_syllabus_link_acoustics",
   ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Optics,
+    branchId = LabBranchId.OPTICS,
+    icon = Icons.Outlined.Visibility,
+    titleRes = R.string.home_mod_optics_title,
+    descriptionRes = R.string.home_mod_optics_desc,
+    topicsRes = R.string.home_mod_optics_topics,
+    testTag = "home_card_optics",
+    contentDescriptionRes = R.string.cd_home_open_optics,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "O", groupCode = "O-A"),
+    syllabusCodeLabel = "O-A",
+    syllabusTestTag = "home_syllabus_link_optics",
+  ),
 )
 
 /**
@@ -162,25 +176,32 @@ fun HomeDashboardScreen(
           )
 
           if (isWide) {
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-              verticalAlignment = Alignment.Top,
-            ) {
-              HOME_MODULES.forEach { spec ->
-                Column(
-                  modifier = Modifier.weight(1f),
-                  verticalArrangement = Arrangement.spacedBy(spacing.xxs),
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
+              HOME_MODULES.chunked(2).forEach { rowSpecs ->
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+                  verticalAlignment = Alignment.Top,
                 ) {
-                  HomeModuleCard(
-                    spec = spec,
-                    onClick = { onOpenRoute(spec.route) },
-                    modifier = Modifier.fillMaxWidth(),
-                  )
-                  HomeSyllabusShortcut(
-                    spec = spec,
-                    onClick = { onOpenRoute(spec.syllabusRoute) },
-                  )
+                  rowSpecs.forEach { spec ->
+                    Column(
+                      modifier = Modifier.weight(1f),
+                      verticalArrangement = Arrangement.spacedBy(spacing.xxs),
+                    ) {
+                      HomeModuleCard(
+                        spec = spec,
+                        onClick = { onOpenRoute(spec.route) },
+                        modifier = Modifier.fillMaxWidth(),
+                      )
+                      HomeSyllabusShortcut(
+                        spec = spec,
+                        onClick = { onOpenRoute(spec.syllabusRoute) },
+                      )
+                    }
+                  }
+                  if (rowSpecs.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                  }
                 }
               }
             }

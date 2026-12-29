@@ -3,7 +3,7 @@ package com.example.ui.waves
 import androidx.compose.runtime.Immutable
 import com.example.R
 
-/** Logical groupings organizing all 63 implemented Oscillations & Waves modes. */
+/** Logical groupings organizing all 68 implemented Oscillations & Waves modes. */
 enum class OscillationsCategory(
   val titleRes: Int,
   val shortTitleRes: Int,
@@ -64,7 +64,7 @@ val OSCILLATIONS_CORE_QUICK_MODES: List<OscillationsMode> = listOf(
   OscillationsMode.STRING_WAVES,
 )
 
-/** Complete catalog of all 63 implemented modes (zero extras, zero omissions). */
+/** Complete catalog of all 68 implemented modes (zero extras, zero omissions). */
 val OSCILLATIONS_MODE_CATALOG: List<OscillationsModeMeta> = listOf(
   // Core Oscillators (4)
   OscillationsModeMeta(
@@ -196,7 +196,7 @@ val OSCILLATIONS_MODE_CATALOG: List<OscillationsModeMeta> = listOf(
     contentTestTag = "w20_lissajous_mode_content",
   ),
 
-  // Wave Fundamentals & Energy (42)
+  // Wave Fundamentals & Energy (47)
   OscillationsModeMeta(
     mode = OscillationsMode.STRING_WAVES,
     category = OscillationsCategory.WAVE_FUNDAMENTALS,
@@ -617,6 +617,56 @@ val OSCILLATIONS_MODE_CATALOG: List<OscillationsModeMeta> = listOf(
     assumptions = "Two linearly coupled lossless wave modes · avoided crossing & Rabi beating",
     testTag = "oscillations_mode_coupled_wave_systems_tab",
     contentTestTag = "w71_coupled_waves_mode_content",
+  ),
+  OscillationsModeMeta(
+    mode = OscillationsMode.EM_WAVE_FUNDAMENTALS,
+    category = OscillationsCategory.WAVE_FUNDAMENTALS,
+    labelRes = R.string.osc_mode_em_wave_fundamentals,
+    summaryRes = R.string.osc_sum_em_wave_fundamentals,
+    equation = "v = 1/√(με),  η = √(μ/ε),  S = (E × B)/μ,  I = ½ E₀B₀/μ",
+    assumptions = "Linearly polarized plane EM wave in lossless homogeneous isotropic media",
+    testTag = "oscillations_mode_em_wave_fundamentals_tab",
+    contentTestTag = "w95_em_wave_mode_content",
+  ),
+  OscillationsModeMeta(
+    mode = OscillationsMode.SEISMIC_WAVES,
+    category = OscillationsCategory.WAVE_FUNDAMENTALS,
+    labelRes = R.string.osc_mode_seismic_waves,
+    summaryRes = R.string.osc_sum_seismic_waves,
+    equation = "v_P = √((K+4μ/3)/ρ),  v_S = √(μ/ρ),  d = Δt / (v_S⁻¹ − v_P⁻¹)",
+    assumptions = "Homogeneous isotropic elastic half-space · exact cubic Rayleigh root",
+    testTag = "oscillations_mode_seismic_waves_tab",
+    contentTestTag = "w97_seismic_mode_content",
+  ),
+  OscillationsModeMeta(
+    mode = OscillationsMode.SURFACE_WAVES,
+    category = OscillationsCategory.WAVE_FUNDAMENTALS,
+    labelRes = R.string.osc_mode_surface_waves,
+    summaryRes = R.string.osc_sum_surface_waves,
+    equation = "ω² = (gk + (σ/ρ)k³) tanh(kh),  λ_m = 2π√(σ/ρg)",
+    assumptions = "Finite-depth linear capillary–gravity Airy wave theory & orbital trajectories",
+    testTag = "oscillations_mode_surface_waves_tab",
+    contentTestTag = "w98_surface_waves_mode_content",
+  ),
+  OscillationsModeMeta(
+    mode = OscillationsMode.PERIODIC_MEDIA,
+    category = OscillationsCategory.WAVE_FUNDAMENTALS,
+    labelRes = R.string.osc_mode_periodic_media,
+    summaryRes = R.string.osc_sum_periodic_media,
+    equation = "cos(qΛ) = ½ Tr(M₁M₂),  R + T = 1",
+    assumptions = "Exact lossless 1D Transfer-Matrix Method for binary Bragg crystal stacks",
+    testTag = "oscillations_mode_periodic_media_tab",
+    contentTestTag = "w99_periodic_media_mode_content",
+  ),
+  OscillationsModeMeta(
+    mode = OscillationsMode.PHONON_LATTICE,
+    category = OscillationsCategory.WAVE_FUNDAMENTALS,
+    labelRes = R.string.osc_mode_phonon_lattice,
+    summaryRes = R.string.osc_sum_phonon_lattice,
+    equation = "ω±² = K(M₁⁻¹+M₂⁻¹) ± K√((M₁⁻¹+M₂⁻¹)² − 4 sin²(qa/2)/(M₁M₂))",
+    assumptions = "1D diatomic crystal chain across First Brillouin Zone [−π/a, π/a]",
+    testTag = "oscillations_mode_phonon_lattice_tab",
+    contentTestTag = "w100_phonon_lattice_mode_content",
   ),
 
   // Boundaries & Optics-Like Wave Behavior (5)

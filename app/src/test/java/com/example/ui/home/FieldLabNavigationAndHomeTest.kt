@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.FieldLabRoot
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
@@ -87,10 +88,12 @@ class FieldLabNavigationAndHomeTest {
     composeTestRule.onNodeWithTag("home_card_electromagnetism").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_card_oscillations").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_card_acoustics").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_optics").assertExists()
     composeTestRule.onNodeWithTag("app_shell_top_bar").assertDoesNotExist()
     composeTestRule.onNodeWithTag("electromagnetism_screen").assertDoesNotExist()
     composeTestRule.onNodeWithTag("oscillations_screen").assertDoesNotExist()
     composeTestRule.onNodeWithTag("acoustics_screen").assertDoesNotExist()
+    composeTestRule.onNodeWithTag("optics_screen").assertDoesNotExist()
 
     // Open Electromagnetism and return via Back icon.
     composeTestRule.onNodeWithTag("home_card_electromagnetism").performClick()
@@ -118,6 +121,20 @@ class FieldLabNavigationAndHomeTest {
     composeTestRule.mainClock.advanceTimeByFrame()
     assertEquals(FieldLabRoute.Acoustics, stack.current)
     composeTestRule.onNodeWithTag("acoustics_screen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("app_shell_back_button").performClick()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    assertEquals(FieldLabRoute.Home, stack.current)
+    composeTestRule.onNodeWithTag("home_dashboard_screen").assertIsDisplayed()
+
+    // Open Optics and return via Back icon (scroll on Home with autoAdvance enabled).
+    composeTestRule.mainClock.autoAdvance = true
+    composeTestRule.onNodeWithTag("home_card_optics").performScrollTo()
+    composeTestRule.waitForIdle()
+    composeTestRule.mainClock.autoAdvance = false
+    composeTestRule.onNodeWithTag("home_card_optics").performClick()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    assertEquals(FieldLabRoute.Optics, stack.current)
+    composeTestRule.onNodeWithTag("optics_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("app_shell_back_button").performClick()
     composeTestRule.mainClock.advanceTimeByFrame()
     assertEquals(FieldLabRoute.Home, stack.current)
@@ -159,18 +176,18 @@ class FieldLabNavigationAndHomeTest {
   @Test
   @Config(sdk = [36], qualifiers = "w840dp-h600dp-xxhdpi")
   fun homeDashboard_rendersCleanlyOnWideLandscapeWindow() {
-    composeTestRule.mainClock.autoAdvance = false
     composeTestRule.setContent {
       FieldLabTheme {
         FieldLabRoot()
       }
     }
-    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("home_dashboard_screen").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_card_electromagnetism").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_card_oscillations").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("home_card_acoustics").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("home_approach_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_acoustics").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_card_optics").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_approach_card").performScrollTo().assertIsDisplayed()
   }
 }

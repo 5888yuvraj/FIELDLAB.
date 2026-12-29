@@ -889,6 +889,13 @@
     <string name="osc_mode_wave_turbulence">Wave Turbulence</string>
     <string name="osc_mode_coupled_wave_systems">Coupled Waves</string>
 
+    <!-- Batch 42 (W95, W97–W100): Completing Group W-E Advanced Wave Physics -->
+    <string name="osc_mode_em_wave_fundamentals">EM Waves</string>
+    <string name="osc_mode_seismic_waves">Seismic Waves</string>
+    <string name="osc_mode_surface_waves">Surface Waves</string>
+    <string name="osc_mode_periodic_media">Periodic Media</string>
+    <string name="osc_mode_phonon_lattice">Phonon Lattice</string>
+
     <!-- UI-3: App Shell & Home Dashboard -->
     <string name="nav_back">Back to previous screen</string>
     <string name="nav_home">Return to Home Dashboard</string>
@@ -994,7 +1001,7 @@
     <string name="osc_action_inspector">Open inspector panel</string>
     <string name="osc_action_close_browser">Close mode browser</string>
     <string name="osc_action_clear_search">Clear search</string>
-    <string name="cd_osc_open_mode_picker">Current mode %1$s. Tap to browse all 63 modes.</string>
+    <string name="cd_osc_open_mode_picker">Current mode %1$s. Tap to browse all 68 modes.</string>
     <string name="osc_browser_title">Modes</string>
     <string name="osc_browser_search_hint">Search modes, topics, or equations…</string>
     <string name="osc_browser_empty">No modes match your search.</string>
@@ -1094,6 +1101,11 @@
     <string name="osc_sum_kdv_equation">Compare balanced KdV solitons against steepening-only and dispersion-only regimes with invariants.</string>
     <string name="osc_sum_wave_turbulence">Kolmogorov–Zakharov cascade spectra, inertial range scaling, and synthesized multi-scale wavefield.</string>
     <string name="osc_sum_coupled_wave_systems">Avoided-crossing dispersion branches ω±(k), hybridization efficiency, and live energy beating.</string>
+    <string name="osc_sum_em_wave_fundamentals">Orthogonal E and B plane waves, Poynting energy flux, impedance η, irradiance, and EM spectrum.</string>
+    <string name="osc_sum_seismic_waves">P, S, and exact Rayleigh surface waves, travel-time curves, Δt distance lookup, and seismogram.</string>
+    <string name="osc_sum_surface_waves">Finite-depth capillary–gravity dispersion, phase vs. group speed, and elliptical particle orbits.</string>
+    <string name="osc_sum_periodic_media">Exact 1D Transfer-Matrix Method for Bragg mirrors, band-gap stopbands, and evanescent decay.</string>
+    <string name="osc_sum_phonon_lattice">1D diatomic crystal dispersion with acoustic/optical branches, forbidden gap, and animated chain.</string>
 
     <!-- UI-6: Acoustics Workspace Redesign -->
     <string name="acoustics_action_theory">Open acoustics theory panel</string>
@@ -1184,4 +1196,284 @@
     <string name="cd_curriculum_open_concept">Inspect concept %1$s: %2$s</string>
     <string name="cd_curriculum_clear_search">Clear search query</string>
     <string name="cd_curriculum_close_detail">Close concept detail</string>
+
+    <!-- Batch 43: Optics Branch Workspace (O-A) -->
+    <string name="module_optics">Optics</string>
+    <string name="home_mod_optics_title">Optics</string>
+    <string name="home_mod_optics_desc">Interactive geometrical optics ray tracing covering reflection laws, plane and spherical mirrors, Snell’s law, and critical-angle TIR.</string>
+    <string name="home_mod_optics_topics">MIRRORS · SNELL’S LAW · TIR</string>
+    <string name="cd_home_open_optics">Open Optics workbench</string>
+
+    <string name="optics_group_all">All</string>
+    <string name="optics_group_reflection">Reflection</string>
+    <string name="optics_group_refraction">Refraction</string>
+    <string name="optics_tab_controls">Controls</string>
+    <string name="optics_tab_measurements">Metrics</string>
+    <string name="optics_tab_theory">Theory</string>
+    <string name="optics_section_controls">Controls</string>
+    <string name="optics_action_reset">Reset</string>
+    <string name="optics_action_clear_filters">Clear filters</string>
+    <string name="optics_search_hint">Search Optics concepts (e.g., O10, Snell, TIR)</string>
+    <string name="optics_empty_search_title">No matching optics concepts</string>
+    <string name="optics_empty_search_body">Try another concept ID, keyword, or reset the group filter to browse all verified Optics labs.</string>
+
+    <string name="optics_mode_o5_title">Laws of Reflection</string>
+    <string name="optics_mode_o5_short">Reflection Laws</string>
+    <string name="optics_mode_o5_summary">Specular reflection θᵣ = θᵢ with adjustable surface tilt, normal vector law, angular deviation, and animated pulse path.</string>
+
+    <string name="optics_mode_o6_title">Plane Mirrors</string>
+    <string name="optics_mode_o6_short">Plane Mirror</string>
+    <string name="optics_mode_o6_summary">Virtual upright image geometry behind a plane mirror showing top/foot observer rays and the minimum required mirror height.</string>
+
+    <string name="optics_mode_o10_title">Mirror Formula</string>
+    <string name="optics_mode_o10_short">Mirror Formula</string>
+    <string name="optics_mode_o10_summary">Concave and convex paraxial spherical mirror ray bench solving 1/f = 1/dₒ + 1/dᵢ, magnification, and real/virtual/infinity regimes.</string>
+
+    <string name="optics_mode_o14_title">Snell’s Law</string>
+    <string name="optics_mode_o14_short">Snell’s Law</string>
+    <string name="optics_mode_o14_summary">Refraction across a planar dielectric boundary with phase speed change, wavelength shift, and unpolarized Fresnel reflectance.</string>
+
+    <string name="optics_mode_o17_title">Critical Angle</string>
+    <string name="optics_mode_o17_short">Critical Angle</string>
+    <string name="optics_mode_o17_summary">Total internal reflection threshold analyzer plotting θ₂(θ₁) and Fresnel reflectance R(θ₁) with evanescent decay depth.</string>
+
+    <string name="cd_optics_toggle_search">Toggle Optics concept search</string>
+    <string name="cd_optics_clear_search">Clear Optics search</string>
+    <string name="cd_optics_open_inspector">Open Optics inspector</string>
+    <string name="cd_optics_reflection_canvas">Specular reflection ray diagram with incidence %1$s degrees and reflection %2$s degrees.</string>
+    <string name="cd_optics_plane_mirror_canvas">Plane mirror virtual image diagram at object distance %1$s meters and minimum mirror height %2$s meters.</string>
+    <string name="cd_optics_spherical_mirror_canvas">%1$s spherical mirror ray diagram with object distance %2$s meters and image distance %3$s meters.</string>
+    <string name="cd_optics_snells_canvas">Snell refraction diagram from index %1$s to %2$s at %3$s degrees, refracted %4$s degrees.</string>
+    <string name="cd_optics_critical_canvas">Critical angle boundary diagram with critical angle %1$s degrees and incidence %2$s degrees.</string>
+
+    <!-- Batch 44: Optics Extension (O-A completion & O-B Lenses) -->
+    <string name="optics_group_lenses">Lenses</string>
+
+    <string name="optics_mode_o15_title">Apparent Depth</string>
+    <string name="optics_mode_o15_short">Apparent Depth</string>
+    <string name="optics_mode_o15_summary">Submerged object viewing geometry comparing normal-incidence apparent depth, oblique ray intersection, and meridional depth shift.</string>
+
+    <string name="optics_mode_o16_title">Total Internal Reflection</string>
+    <string name="optics_mode_o16_short">TIR Prisms</string>
+    <string name="optics_mode_o16_summary">Lossless dielectric prism deflector, 180° Porro retroreflector, and multi-bounce slab waveguide compared against metallic mirror coatings.</string>
+
+    <string name="optics_mode_o18_title">Optical Fibres</string>
+    <string name="optics_mode_o18_short">Optical Fibres</string>
+    <string name="optics_mode_o18_summary">Step-index core–cladding waveguide illustrating numerical aperture, acceptance cone, animated ray guidance, V-number, and modal dispersion.</string>
+
+    <string name="optics_mode_o19_title">Dispersion of Light</string>
+    <string name="optics_mode_o19_short">Dispersion</string>
+    <string name="optics_mode_o19_summary">Triangular prism Cauchy dispersion separating 400–700 nm light with Abbe number, minimum deviation, and live δ(λ) curve.</string>
+
+    <string name="optics_mode_o21_title">Convex Lenses</string>
+    <string name="optics_mode_o21_short">Convex Lens</string>
+    <string name="optics_mode_o21_summary">Converging thin lens ray bench exploring all five classic object-position zones across F and 2F.</string>
+
+    <string name="optics_mode_o22_title">Concave Lenses</string>
+    <string name="optics_mode_o22_short">Concave Lens</string>
+    <string name="optics_mode_o22_summary">Diverging thin lens ray bench illustrating always-virtual, upright, diminished image formation.</string>
+
+    <string name="optics_mode_o23_title">Lens Formula</string>
+    <string name="optics_mode_o23_short">Lens Formula</string>
+    <string name="optics_mode_o23_summary">Unified Gaussian thin-lens solver plotting the live dᵢ(dₒ) hyperbola, focal asymptote, and operating point.</string>
+
+    <string name="optics_mode_o24_title">Lens Maker’s Equation</string>
+    <string name="optics_mode_o24_short">Lens Maker’s</string>
+    <string name="optics_mode_o24_summary">Six lens surface geometries with surrounding-medium immersion showing focal-length shifting and converging-to-diverging sign flips.</string>
+
+    <string name="optics_mode_o25_title">Power of a Lens</string>
+    <string name="optics_mode_o25_short">Lens Power</string>
+    <string name="optics_mode_o25_summary">Diopter optical power P = 1/f showing parallel marginal-ray deflection angle and corrective prescription presets.</string>
+
+    <string name="optics_mode_o26_title">Combination of Lenses</string>
+    <string name="optics_mode_o26_short">Lens Combo</string>
+    <string name="optics_mode_o26_summary">Two-stage coaxial lens ray trace solving Gullstrand’s equivalent power for contact, separated, and afocal telescope systems.</string>
+
+    <!-- Batch 45: Optical Aberrations & Optical Instruments (O28–O38) -->
+    <string name="optics_group_instruments">Instruments</string>
+
+    <string name="optics_mode_o28_title">Chromatic Aberration</string>
+    <string name="optics_mode_o28_short">Chromatic</string>
+    <string name="optics_mode_o28_summary">Dispersion-driven axial focal spread in a singlet lens compared against a cemented Crown/Flint achromatic doublet with live f(λ) curve.</string>
+
+    <string name="optics_mode_o29_title">Spherical Aberration</string>
+    <string name="optics_mode_o29_short">Spherical Ab.</string>
+    <string name="optics_mode_o29_summary">Third-order Seidel marginal-ray caustic, circle of least confusion, and Coddington bending sensitivity across lens orientations.</string>
+
+    <string name="optics_mode_o30_title">Compound Microscopes</string>
+    <string name="optics_mode_o30_short">Microscope</string>
+    <string name="optics_mode_o30_summary">Two-stage objective and eyepiece magnification lab with tube length, numerical aperture, Rayleigh resolution limit, and empty-magnification warning.</string>
+
+    <string name="optics_mode_o31_title">Astronomical Telescopes</string>
+    <string name="optics_mode_o31_short">Astro. Scope</string>
+    <string name="optics_mode_o31_summary">Keplerian refracting telescope modeling angular magnification, exit pupil, focal ratio, light gathering power, and Rayleigh angular limit.</string>
+
+    <string name="optics_mode_o33_title">Reflecting Telescopes</string>
+    <string name="optics_mode_o33_short">Reflector</string>
+    <string name="optics_mode_o33_summary">Newtonian and Cassegrain folded-mirror telescopes demonstrating zero chromatic aberration and secondary central obstruction area loss.</string>
+
+    <string name="optics_mode_o34_title">Human Eye</string>
+    <string name="optics_mode_o34_short">Human Eye</string>
+    <string name="optics_mode_o34_summary">Reduced 17 mm schematic eye exploring crystalline-lens accommodation, near point, retinal image height, and pupil diffraction spot size.</string>
+
+    <string name="optics_mode_o35_title">Vision Defects and Correction</string>
+    <string name="optics_mode_o35_short">Vision Defects</string>
+    <string name="optics_mode_o35_summary">Myopia, hyperopia, and presbyopia retinal focus diagnostics paired with diopter corrective lens prescriptions.</string>
+
+    <string name="optics_mode_o36_title">Camera Optics</string>
+    <string name="optics_mode_o36_short">Camera Optics</string>
+    <string name="optics_mode_o36_summary">Full-frame 36 mm camera lens modeling f-number aperture, hyperfocal distance, near/far depth of field zone, and horizontal field of view.</string>
+
+    <string name="optics_mode_o37_title">Projectors</string>
+    <string name="optics_mode_o37_short">Projectors</string>
+    <string name="optics_mode_o37_summary">Optical projection throw geometry computing slide object distance, throw ratio, 3:2 screen dimensions, and inverse-square illuminance in lux.</string>
+
+    <string name="optics_mode_o38_title">Optical Systems and Ray Tracing</string>
+    <string name="optics_mode_o38_short">ABCD Matrix</string>
+    <string name="optics_mode_o38_summary">Paraxial 2×2 ABCD ray-transfer matrix cascade computing det(M) = 1, effective focal length, BFD/FFD, and two-lens ray trajectories.</string>
+
+    <!-- Batch 46: Wave Optics (O-C) -->
+    <string name="optics_group_wave_optics">Wave Optics</string>
+
+    <string name="optics_mode_o39_title">Wavefronts</string>
+    <string name="optics_mode_o39_short">Wavefronts</string>
+    <string name="optics_mode_o39_summary">Plane, spherical, and cylindrical constant-phase surfaces illustrating ray orthogonality, optical path length, and distance attenuation.</string>
+
+    <string name="optics_mode_o40_title">Huygens’ Principle</string>
+    <string name="optics_mode_o40_short">Huygens</string>
+    <string name="optics_mode_o40_summary">Secondary spherical wavelet envelope construction demonstrating planar propagation, aperture spreading, and Snell refraction at a boundary.</string>
+
+    <string name="optics_mode_o42_title">Young’s Double-Slit Experiment</string>
+    <string name="optics_mode_o42_short">Young’s Slits</string>
+    <string name="optics_mode_o42_summary">Optical double-slit bench with spectral fringe band rendering, I(y) profile, and transparent phase-slab central maximum shift.</string>
+
+    <string name="optics_mode_o43_title">Coherent Sources</string>
+    <string name="optics_mode_o43_short">Coherence</string>
+    <string name="optics_mode_o43_summary">Temporal coherence length L_c, mutual degree of coherence |γ₁₂|, and fringe visibility contrast across laser, sodium lamp, LED, and broadband sources.</string>
+
+    <string name="optics_mode_o44_title">Fringe Width</string>
+    <string name="optics_mode_o44_short">Fringe Width</string>
+    <string name="optics_mode_o44_summary">Side-by-side air versus immersed-medium fringe spacing comparing β = λL/(n·d), angular spacing, and fringe density per cm.</string>
+
+    <string name="optics_mode_o45_title">Thin-Film Interference</string>
+    <string name="optics_mode_o45_short">Thin Films</string>
+    <string name="optics_mode_o45_summary">Soap bubble, MgF₂ anti-reflection coating, and oil-on-water reflection spectra solved with exact Airy two-interface amplitudes and π phase flips.</string>
+
+    <string name="optics_mode_o46_title">Newton’s Rings</string>
+    <string name="optics_mode_o46_short">Newton’s Rings</string>
+    <string name="optics_mode_o46_summary">Concentric interference rings from a plano-convex air or liquid wedge with central dark spot, ring diameters, and D_m² slope calibration.</string>
+
+    <string name="optics_mode_o47_title">Michelson Interferometer</string>
+    <string name="optics_mode_o47_short">Michelson</string>
+    <string name="optics_mode_o47_summary">Two-arm split-beam interferometer schematic paired with live Haidinger circular fringes tracking OPD and fringe shift N = 2nΔd/λ.</string>
+
+    <string name="optics_mode_o53_title">Diffraction Gratings</string>
+    <string name="optics_mode_o53_short">Gratings</string>
+    <string name="optics_mode_o53_summary">Multi-slit periodic grating intensity profile demonstrating sharp principal maxima, groove density, order angles, and chromatic resolving power R = mN.</string>
+
+    <!-- Batch 47: Remaining O-C + O-D Lasers & Gaussian Beams -->
+    <string name="optics_group_advanced">Lasers &amp; Beams</string>
+
+    <string name="optics_mode_o49_title">Fresnel diffraction</string>
+    <string name="optics_mode_o49_short">Fresnel</string>
+    <string name="optics_mode_o49_summary">Near-field aperture diffraction governed by the Fresnel number N_F, first half-period zone radius r₁, and on-axis intensity oscillations.</string>
+
+    <string name="optics_mode_o50_title">Fraunhofer diffraction</string>
+    <string name="optics_mode_o50_short">Fraunhofer</string>
+    <string name="optics_mode_o50_summary">Far-field single-slit sinc² diffraction pattern with central lobe angular spread and live L ≥ 2a²/λ validity check.</string>
+
+    <string name="optics_mode_o54_title">Resolving power</string>
+    <string name="optics_mode_o54_short">Resolving Power</string>
+    <string name="optics_mode_o54_summary">Diffraction-limited resolving power calculator comparing telescopes (1.22λ/D), microscopes (0.61λ/NA), and gratings (mN).</string>
+
+    <string name="optics_mode_o55_title">Rayleigh criterion</string>
+    <string name="optics_mode_o55_short">Rayleigh</string>
+    <string name="optics_mode_o55_summary">Dual overlapping Airy-disc profiles illustrating the 73.5% central saddle dip at θ = θ_R and Sparrow dip disappearance.</string>
+
+    <string name="optics_mode_o59_title">Birefringence</string>
+    <string name="optics_mode_o59_short">Birefringence</string>
+    <string name="optics_mode_o59_summary">Uniaxial crystal waveplate phase retardance δ = 2π|Δn|d/λ, quarter- and half-wave thicknesses, and polarization Lissajous ellipse.</string>
+
+    <string name="optics_mode_o60_title">Double refraction</string>
+    <string name="optics_mode_o60_short">Double Refract.</string>
+    <string name="optics_mode_o60_summary">Unpolarized ray splitting into orthogonal ordinary and extraordinary rays inside calcite/uniaxial slabs with walk-off and lateral shift.</string>
+
+    <string name="optics_mode_o61_title">Optical activity</string>
+    <string name="optics_mode_o61_short">Opt. Activity</string>
+    <string name="optics_mode_o61_summary">Chiral polarimeter obeying Biot’s law α = [α]_λ·l·c with inverse-square optical rotatory dispersion and Malus analyzer readout.</string>
+
+    <string name="optics_mode_o73_title">Laser resonators</string>
+    <string name="optics_mode_o73_short">Resonators</string>
+    <string name="optics_mode_o73_summary">Two-mirror optical cavity cross-section paired with a live g₁–g₂ stability hyperbola diagram, FSR, finesse, and cavity linewidth.</string>
+
+    <string name="optics_mode_o75_title">Gaussian beams</string>
+    <string name="optics_mode_o75_short">Gaussian Beam</string>
+    <string name="optics_mode_o75_summary">Fundamental TEM₀₀ hyperbolic waist envelope showing Rayleigh range ±z_R, spot radius w(z), wavefront curvature R(z), and Gouy phase.</string>
+
+    <string name="optics_mode_o76_title">Beam divergence</string>
+    <string name="optics_mode_o76_short">Divergence</string>
+    <string name="optics_mode_o76_summary">Far-field M²-scaled divergence cone computing half-angle θ = M²λ/(πw₀), beam parameter product, and remote spot diameter.</string>
+
+    <!-- Batch 48: 15-Concept O-D Capacity Test -->
+    <string name="optics_group_quantum_nonlinear">Nonlinear &amp; Quantum</string>
+
+    <string name="optics_mode_o67_title">Fourier optics</string>
+    <string name="optics_mode_o67_short">Fourier Optics</string>
+    <string name="optics_mode_o67_summary">2f optical Fourier transform plane mapping single slit, double slit, cosine grating, and Gaussian apertures to spatial frequency spectra.</string>
+
+    <string name="optics_mode_o68_title">Spatial filtering</string>
+    <string name="optics_mode_o68_short">Spatial Filter</string>
+    <string name="optics_mode_o68_summary">Coherent 4f processor applying low-pass, high-pass, and band-pass Fourier masks to smooth profiles or isolate sharp edges.</string>
+
+    <string name="optics_mode_o69_title">Holography</string>
+    <string name="optics_mode_o69_short">Holography</string>
+    <string name="optics_mode_o69_summary">Off-axis interference hologram grating pitch, Bragg-matched reconstruction, and separated virtual (+1) and real (−1) diffraction orders.</string>
+
+    <string name="optics_mode_o70_title">Laser fundamentals</string>
+    <string name="optics_mode_o70_short">Laser Basics</string>
+    <string name="optics_mode_o70_summary">Steady-state laser cavity threshold gain, round-trip loss, threshold pump power, slope efficiency, and interactive L–I output curve.</string>
+
+    <string name="optics_mode_o71_title">Stimulated emission</string>
+    <string name="optics_mode_o71_short">Stim. Emission</string>
+    <string name="optics_mode_o71_summary">Einstein A₂₁/B₂₁ coefficient ratio, Boltzmann population balance, and stimulated-to-spontaneous thermal crossover curve.</string>
+
+    <string name="optics_mode_o72_title">Population inversion</string>
+    <string name="optics_mode_o72_short">Pop. Inversion</string>
+    <string name="optics_mode_o72_summary">Steady-state rate equations comparing 3-level (Ruby) and 4-level (Nd:YAG) inversion fractions and small-signal gain g₀.</string>
+
+    <string name="optics_mode_o74_title">Laser modes</string>
+    <string name="optics_mode_o74_short">Laser Modes</string>
+    <string name="optics_mode_o74_summary">Longitudinal Fabry–Pérot cavity frequency comb paired with a 2D Hermite–Gaussian TEM_mn transverse beam intensity heatmap.</string>
+
+    <string name="optics_mode_o77_title">Nonlinear optics</string>
+    <string name="optics_mode_o77_short">Nonlinear Opt.</string>
+    <string name="optics_mode_o77_summary">Anharmonic polarization expansion P/ε₀ = χ⁽¹⁾E + χ⁽²⁾E² + χ⁽³⁾E³ showing waveform distortion and DC/2ω/3ω harmonic amplitudes.</string>
+
+    <string name="optics_mode_o78_title">Second-harmonic generation</string>
+    <string name="optics_mode_o78_short">SHG (2ω)</string>
+    <string name="optics_mode_o78_summary">1064 nm → 532 nm frequency doubling conversion efficiency versus crystal length illustrating phase matching and coherence length L_c.</string>
+
+    <string name="optics_mode_o79_title">Optical Kerr effect</string>
+    <string name="optics_mode_o79_short">Kerr Effect</string>
+    <string name="optics_mode_o79_summary">Intensity-dependent refractive index n = n₀ + n₂I, B-integral phase shift, Marburger critical power, and self-phase modulation spectrum.</string>
+
+    <string name="optics_mode_o80_title">Ultrafast optics</string>
+    <string name="optics_mode_o80_short">Ultrafast</string>
+    <string name="optics_mode_o80_summary">Femtosecond Gaussian and sech² pulses demonstrating transform-limited bandwidth, GDD chirp broadening, and peak power reduction.</string>
+
+    <string name="optics_mode_o81_title">Quantum optics fundamentals</string>
+    <string name="optics_mode_o81_short">Quantum Opt.</string>
+    <string name="optics_mode_o81_summary">Quantized single-mode field energy ladder E_n = (n+½)hν, photon momentum, flux, gate shot noise √⟨n⟩, and detection SNR.</string>
+
+    <string name="optics_mode_o82_title">Photon statistics</string>
+    <string name="optics_mode_o82_short">Photon Stats</string>
+    <string name="optics_mode_o82_summary">Photon-number histograms comparing coherent Poissonian, thermal Bose–Einstein, and sub-Poissonian Fock light via Fano factor and g⁽²⁾(0).</string>
+
+    <string name="optics_mode_o83_title">Single-photon interference</string>
+    <string name="optics_mode_o83_short">1-Photon MZI</string>
+    <string name="optics_mode_o83_summary">Single-photon Mach–Zehnder interferometer demonstrating phase fringes and wave–particle complementarity V² + D² ≤ 1.</string>
+
+    <string name="optics_mode_o84_title">Optical trapping</string>
+    <string name="optics_mode_o84_short">Opt. Tweezers</string>
+    <string name="optics_mode_o84_summary">Rayleigh Ashkin optical tweezers balancing dipole gradient force against radiation scattering pressure with axial stability analysis.</string>
 </resources>
