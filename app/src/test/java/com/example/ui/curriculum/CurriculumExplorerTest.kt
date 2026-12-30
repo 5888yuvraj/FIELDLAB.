@@ -88,20 +88,20 @@ class CurriculumExplorerTest {
   fun implementationRegistry_strictlyMapsVerifiedReadyAndLeavesAmbiguousPlanned() {
     val manifest = loadManifest()
 
-    assertEquals(137, CurriculumImplementationRegistry.totalVerifiedCount)
-    assertEquals(137, manifest.totalReadyCount)
-    assertEquals(755, manifest.totalPlannedEnumeratedCount)
+    assertEquals(157, CurriculumImplementationRegistry.totalVerifiedCount)
+    assertEquals(157, manifest.totalReadyCount)
+    assertEquals(735, manifest.totalPlannedEnumeratedCount)
 
     // Verified READY concepts.
-    listOf("W5", "W13", "W19", "W20", "W21", "W27", "W28", "W36", "W42", "W53", "W54", "W55", "W56", "W57", "W58", "W59", "W60", "W61", "W62", "W63", "W64", "W65", "W66", "W67", "W68", "W69", "W71", "W72", "W73", "W74", "W75", "W76", "W77", "W78", "W79", "W80", "W81", "W82", "W83", "W85", "W86", "W87", "W88", "W89", "W90", "W91", "W92", "W93", "W94", "W95", "W97", "W98", "W99", "W100", "EM16", "EM19", "EM21", "EM22", "E15", "E16", "E44", "O5", "O6", "O10", "O14", "O15", "O16", "O17", "O18", "O19", "O21", "O22", "O23", "O24", "O25", "O26", "O28", "O29", "O30", "O31", "O33", "O34", "O35", "O36", "O37", "O38", "O39", "O40", "O42", "O43", "O44", "O45", "O46", "O47", "O49", "O50", "O53", "O54", "O55", "O59", "O60", "O61", "O67", "O68", "O69", "O70", "O71", "O72", "O73", "O74", "O75", "O76", "O77", "O78", "O79", "O80", "O81", "O82", "O83", "O84").forEach { id ->
+    listOf("W5", "W13", "W19", "W20", "W21", "W27", "W28", "W36", "W42", "W53", "W54", "W55", "W56", "W57", "W58", "W59", "W60", "W61", "W62", "W63", "W64", "W65", "W66", "W67", "W68", "W69", "W71", "W72", "W73", "W74", "W75", "W76", "W77", "W78", "W79", "W80", "W81", "W82", "W83", "W85", "W86", "W87", "W88", "W89", "W90", "W91", "W92", "W93", "W94", "W95", "W97", "W98", "W99", "W100", "EM16", "EM19", "EM21", "EM22", "E15", "E16", "E44", "O5", "O6", "O10", "O14", "O15", "O16", "O17", "O18", "O19", "O21", "O22", "O23", "O24", "O25", "O26", "O28", "O29", "O30", "O31", "O33", "O34", "O35", "O36", "O37", "O38", "O39", "O40", "O42", "O43", "O44", "O45", "O46", "O47", "O49", "O50", "O53", "O54", "O55", "O59", "O60", "O61", "O67", "O68", "O69", "O70", "O71", "O72", "O73", "O74", "O75", "O76", "O77", "O78", "O79", "O80", "O81", "O82", "O83", "O84", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20").forEach { id ->
       val concept = manifest.conceptById(id)
       assertNotNull("Expected concept $id in manifest", concept)
       assertEquals("Expected $id READY", CurriculumImplementationStatus.READY, concept!!.status)
       assertNotNull("Expected verified mapping for $id", concept.mapping)
     }
 
-    // Ambiguous / cross-branch / partial concepts must stay PLANNED.
-    listOf("W1", "W6", "W22", "W24", "W29", "W39", "W70", "W84", "W96", "EM24", "E10", "E17", "O27", "O32", "O41", "O48", "O51", "O52", "O56", "O57", "O58", "O63", "O64", "O65", "O66", "O85", "O86").forEach { id ->
+    // Ambiguous / cross-branch / partial / deferred concepts must stay PLANNED.
+    listOf("W1", "W6", "W22", "W24", "W29", "W39", "W70", "W84", "W96", "EM24", "E10", "E17", "O27", "O32", "O41", "O48", "O51", "O52", "O56", "O57", "O58", "O63", "O64", "O65", "O66", "O85", "O86", "M21").forEach { id ->
       val concept = manifest.conceptById(id)
       assertNotNull("Expected concept $id in manifest", concept)
       assertEquals("Expected $id PLANNED", CurriculumImplementationStatus.PLANNED, concept!!.status)

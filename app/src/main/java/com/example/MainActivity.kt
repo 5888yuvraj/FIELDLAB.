@@ -53,6 +53,8 @@ import com.example.ui.curriculum.CurriculumExplorerScreen
 import com.example.ui.designsystem.LabBranchId
 import com.example.ui.designsystem.LabTokens
 import com.example.ui.home.HomeDashboardScreen
+import com.example.ui.mechanics.MechanicsMode
+import com.example.ui.mechanics.MechanicsScreen
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.navigation.rememberFieldLabBackStack
@@ -69,6 +71,7 @@ enum class FieldLabModule {
   OSCILLATIONS,
   ACOUSTICS,
   OPTICS,
+  MECHANICS,
 }
 
 class MainActivity : ComponentActivity() {
@@ -174,6 +177,14 @@ fun FieldLabRoot(
           )
         }
 
+        FieldLabRoute.Mechanics -> {
+          val mechTarget = activeLaunch?.target as? CurriculumLaunchTarget.Mechanics
+          MechanicsScreen(
+            initialMode = mechTarget?.mode ?: MechanicsMode.DISTANCE_DISPLACEMENT,
+            launchKey = activeLaunch?.launchKey?.takeIf { mechTarget != null },
+          )
+        }
+
         is FieldLabRoute.Curriculum -> {
           val restoredFilter = runCatching {
             CurriculumSearchFilter.valueOf(savedCurriculumFilterName)
@@ -224,6 +235,7 @@ private fun FieldLabShellTopBar(
     FieldLabRoute.Oscillations -> R.string.home_mod_osc_title to LabBranchId.OSCILLATIONS_WAVES
     FieldLabRoute.Acoustics -> R.string.module_acoustics to LabBranchId.ACOUSTICS
     FieldLabRoute.Optics -> R.string.module_optics to LabBranchId.OPTICS
+    FieldLabRoute.Mechanics -> R.string.module_mechanics to LabBranchId.MECHANICS
     is FieldLabRoute.Curriculum -> R.string.module_curriculum to LabBranchId.MATH_FOUNDATIONS
     FieldLabRoute.Home -> R.string.app_name to LabBranchId.ELECTROMAGNETISM
   }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.material3.HorizontalDivider
@@ -122,6 +123,19 @@ private val HOME_MODULES = listOf(
     syllabusRoute = FieldLabRoute.Curriculum(branchCode = "O", groupCode = "O-A"),
     syllabusCodeLabel = "O-A",
     syllabusTestTag = "home_syllabus_link_optics",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Mechanics,
+    branchId = LabBranchId.MECHANICS,
+    icon = Icons.Outlined.Timeline,
+    titleRes = R.string.home_mod_mechanics_title,
+    descriptionRes = R.string.home_mod_mechanics_desc,
+    topicsRes = R.string.home_mod_mechanics_topics,
+    testTag = "home_card_mechanics",
+    contentDescriptionRes = R.string.cd_home_open_mechanics,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "M", groupCode = "M-A"),
+    syllabusCodeLabel = "M-A",
+    syllabusTestTag = "home_syllabus_link_mechanics",
   ),
 )
 

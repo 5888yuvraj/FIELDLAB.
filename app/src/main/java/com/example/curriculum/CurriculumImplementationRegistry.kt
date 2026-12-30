@@ -2,6 +2,7 @@ package com.example.curriculum
 
 import com.example.physics.PresetId
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.optics.OpticsMode
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.StringWaveSubMode
@@ -24,6 +25,7 @@ object CurriculumImplementationRegistry {
   private const val WB_ELECTROMAGNETISM = "Electromagnetism"
   private const val WB_ACOUSTICS = "Acoustics"
   private const val WB_OPTICS = "Optics"
+  private const val WB_MECHANICS = "Mechanics"
 
   private val verifiedEntries: List<CurriculumImplementationMapping> = listOf(
     // Branch W — Group W-A: Oscillations and simple harmonic motion (9 exact)
@@ -1000,6 +1002,147 @@ object CurriculumImplementationRegistry {
       engine = "OpticalTrappingEngine",
       notes = "Rayleigh optical tweezers dipole gradient force vs. radiation pressure scattering force and trap stiffness.",
     ),
+    // Branch M — Group M-A: Kinematics (20 exact, CI-1)
+    mMode(
+      id = "M1",
+      mode = MechanicsMode.DISTANCE_DISPLACEMENT,
+      modeLabel = "Distance and displacement",
+      engine = "KinematicsLabEngine",
+      notes = "Piecewise outbound/lateral/return path comparing scalar distance d with net vector displacement |Δr|.",
+    ),
+    mMode(
+      id = "M2",
+      mode = MechanicsMode.SPEED_VELOCITY,
+      modeLabel = "Speed and velocity",
+      engine = "KinematicsLabEngine",
+      notes = "Average secant velocity/speed versus instantaneous tangent velocity dx/dt with reversal detection.",
+    ),
+    mMode(
+      id = "M3",
+      mode = MechanicsMode.ACCELERATION,
+      modeLabel = "Acceleration",
+      engine = "KinematicsLabEngine",
+      notes = "Time-varying acceleration with optional constant jerk da/dt and a·v speeding/slowing diagnostic.",
+    ),
+    mMode(
+      id = "M4",
+      mode = MechanicsMode.UNIFORM_MOTION,
+      modeLabel = "Uniform motion",
+      engine = "Kinematics",
+      notes = "Constant-velocity linear trajectory x(t) = x₀ + v t with zero acceleration.",
+    ),
+    mMode(
+      id = "M5",
+      mode = MechanicsMode.NON_UNIFORM_MOTION,
+      modeLabel = "Non-uniform motion",
+      engine = "Kinematics",
+      notes = "Sinusoidally modulated non-uniform 1D motion tracking turning points and variable acceleration.",
+    ),
+    mMode(
+      id = "M6",
+      mode = MechanicsMode.POSITION_TIME_GRAPH,
+      modeLabel = "Position-time graphs",
+      engine = "Kinematics",
+      notes = "Interactive x–t curve overlaying instantaneous tangent slope, secant chord, and concavity sign.",
+    ),
+    mMode(
+      id = "M7",
+      mode = MechanicsMode.VELOCITY_TIME_GRAPH,
+      modeLabel = "Velocity-time graphs",
+      engine = "Quadrature.adaptiveSimpson",
+      notes = "Signed area ∫v dt for displacement and unsigned distance ∫|v|dt integrated via adaptive Simpson quadrature.",
+    ),
+    mMode(
+      id = "M8",
+      mode = MechanicsMode.ACCELERATION_TIME_GRAPH,
+      modeLabel = "Acceleration-time graphs",
+      engine = "Quadrature.adaptiveSimpson",
+      notes = "Integral area Δv = ∫a dt combined with initial velocity v₀ to reconstruct v(t).",
+    ),
+    mMode(
+      id = "M9",
+      mode = MechanicsMode.EQUATIONS_OF_MOTION,
+      modeLabel = "Equations of motion",
+      engine = "Kinematics.uniformAcceleration",
+      notes = "Consistent SUVAT suite reusing EF-6A uniformAcceleration and speedFromDisplacement1D.",
+    ),
+    mMode(
+      id = "M10",
+      mode = MechanicsMode.RELATIVE_MOTION,
+      modeLabel = "Relative motion",
+      engine = "Kinematics.relativeVector",
+      notes = "Galilean river-crossing frame addition with ground-frame vs. moving-medium paths and zero-drift preset.",
+    ),
+    mMode(
+      id = "M11",
+      mode = MechanicsMode.MOTION_1D,
+      modeLabel = "Motion in one dimension",
+      engine = "Kinematics",
+      notes = "Vertical 1D free-fall vacuum motion with apex time, max height, ground hit time, and −g vector.",
+    ),
+    mMode(
+      id = "M12",
+      mode = MechanicsMode.MOTION_2D,
+      modeLabel = "Motion in two dimensions",
+      engine = "Kinematics.uniformAcceleration",
+      notes = "Independent 2D vector kinematics decomposing acceleration into parallel (a_∥) and normal (a_⊥) components.",
+    ),
+    mMode(
+      id = "M13",
+      mode = MechanicsMode.MOTION_3D,
+      modeLabel = "Motion in three dimensions",
+      engine = "Kinematics.sampleParametricTrajectory",
+      notes = "Isometric 3D circular helix trajectory with xy-plane shadow projection, arc length, and pitch readout.",
+    ),
+    mMode(
+      id = "M14",
+      mode = MechanicsMode.PROJECTILE_MOTION,
+      modeLabel = "Projectile motion",
+      engine = "Kinematics.projectileWithQuadraticDrag",
+      notes = "Exact vacuum parabola compared against Dormand–Prince 5(4) quadratic air-drag integration.",
+    ),
+    mMode(
+      id = "M15",
+      mode = MechanicsMode.HORIZONTAL_PROJECTILE,
+      modeLabel = "Horizontal projectile motion",
+      engine = "Kinematics.projectileVacuum",
+      notes = "Elevated horizontal cliff launch verifying flight time t = √(2h/g) independent of launch speed.",
+    ),
+    mMode(
+      id = "M16",
+      mode = MechanicsMode.OBLIQUE_PROJECTILE,
+      modeLabel = "Oblique projectile motion",
+      engine = "Kinematics.projectileVacuum",
+      notes = "Oblique launch illustrating 45° maximum level range and exact θ / (90°−θ) equal-range symmetry.",
+    ),
+    mMode(
+      id = "M17",
+      mode = MechanicsMode.CIRCULAR_MOTION,
+      modeLabel = "Circular motion",
+      engine = "Kinematics.circularMotion",
+      notes = "General planar circular motion linking (θ, ω, α) to arc length, speed, and acceleration components.",
+    ),
+    mMode(
+      id = "M18",
+      mode = MechanicsMode.UNIFORM_CIRCULAR_MOTION,
+      modeLabel = "Uniform circular motion",
+      engine = "Kinematics.circularMotion",
+      notes = "Constant angular rate α = 0 showing purely inward centripetal acceleration a_c = ω²r.",
+    ),
+    mMode(
+      id = "M19",
+      mode = MechanicsMode.NON_UNIFORM_CIRCULAR_MOTION,
+      modeLabel = "Non-uniform circular motion",
+      engine = "Kinematics.circularMotion",
+      notes = "Accelerated circular motion (α ≠ 0) displaying net acceleration tilt angle from radial line.",
+    ),
+    mMode(
+      id = "M20",
+      mode = MechanicsMode.POLAR_COORDINATES,
+      modeLabel = "Motion in polar coordinates",
+      engine = "Kinematics.polarKinematics",
+      notes = "General 2D polar spiral kinematics highlighting centripetal −rθ̇² and Coriolis 2ṙθ̇ terms with origin warning.",
+    ),
   )
 
   private val mappingById: Map<String, CurriculumImplementationMapping> =
@@ -1081,6 +1224,22 @@ object CurriculumImplementationRegistry {
     status = CurriculumImplementationStatus.READY,
     launchTarget = CurriculumLaunchTarget.Optics(mode = mode),
     workbenchLabel = WB_OPTICS,
+    implementationLabel = modeLabel,
+    engineName = engine,
+    notes = notes,
+  )
+
+  private fun mMode(
+    id: String,
+    mode: MechanicsMode,
+    modeLabel: String,
+    engine: String,
+    notes: String,
+  ): CurriculumImplementationMapping = CurriculumImplementationMapping(
+    conceptId = id,
+    status = CurriculumImplementationStatus.READY,
+    launchTarget = CurriculumLaunchTarget.Mechanics(mode = mode),
+    workbenchLabel = WB_MECHANICS,
     implementationLabel = modeLabel,
     engineName = engine,
     notes = notes,

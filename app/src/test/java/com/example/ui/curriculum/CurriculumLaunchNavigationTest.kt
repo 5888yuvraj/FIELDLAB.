@@ -19,6 +19,7 @@ import com.example.physics.PresetId
 import com.example.ui.SandboxScreen
 import com.example.ui.SandboxViewModel
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.optics.OpticsMode
@@ -51,8 +52,8 @@ class CurriculumLaunchNavigationTest {
     val manifest = loadManifest()
     val mappings = CurriculumImplementationRegistry.allVerifiedMappings
 
-    assertEquals(137, mappings.size)
-    assertEquals(135, CurriculumImplementationRegistry.exactTargetCount)
+    assertEquals(157, mappings.size)
+    assertEquals(155, CurriculumImplementationRegistry.exactTargetCount)
     assertEquals(2, CurriculumImplementationRegistry.workbenchOnlyCount)
 
     mappings.forEach { mapping ->
@@ -97,6 +98,12 @@ class CurriculumLaunchNavigationTest {
           assertEquals(FieldLabRoute.Optics, target.route)
           assertTrue(OpticsMode.entries.contains(target.mode))
         }
+
+        is CurriculumLaunchTarget.Mechanics -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Mechanics, target.route)
+          assertTrue(MechanicsMode.entries.contains(target.mode))
+        }
       }
     }
 
@@ -122,6 +129,7 @@ class CurriculumLaunchNavigationTest {
     assertNull(CurriculumLaunchTarget.fromKey("em:NOT_A_PRESET"))
     assertNull(CurriculumLaunchTarget.fromKey("acoustics:NOT_AN_EXP"))
     assertNull(CurriculumLaunchTarget.fromKey("optics:NOT_A_MODE"))
+    assertNull(CurriculumLaunchTarget.fromKey("mechanics:NOT_A_MODE"))
 
     val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("W", "W-C")))
     assertFalse(stack.navigateToTargetKey("osc:DOES_NOT_EXIST"))

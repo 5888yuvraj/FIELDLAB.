@@ -1476,4 +1476,112 @@
     <string name="optics_mode_o84_title">Optical trapping</string>
     <string name="optics_mode_o84_short">Opt. Tweezers</string>
     <string name="optics_mode_o84_summary">Rayleigh Ashkin optical tweezers balancing dipole gradient force against radiation scattering pressure with axial stability analysis.</string>
+
+    <!-- CI-1: Mechanics Branch Workspace (M-A Kinematics, M1–M20) -->
+    <string name="module_mechanics">Mechanics</string>
+    <string name="home_mod_mechanics_title">Mechanics</string>
+    <string name="home_mod_mechanics_desc">Interactive kinematics workbench covering linear motion, x–t/v–t/a–t graphs, SUVAT, relative frames, projectiles, circular, and polar motion.</string>
+    <string name="home_mod_mechanics_topics">KINEMATICS · PROJECTILES · POLAR</string>
+    <string name="cd_home_open_mechanics">Open Mechanics workbench</string>
+
+    <string name="mech_group_all">All</string>
+    <string name="mech_group_linear">Linear</string>
+    <string name="mech_group_graphs">Graphs</string>
+    <string name="mech_group_multi_d">2D/3D &amp; Rel.</string>
+    <string name="mech_group_projectiles">Projectiles</string>
+    <string name="mech_group_circular_polar">Circular &amp; Polar</string>
+    <string name="mech_tab_controls">Controls</string>
+    <string name="mech_tab_measurements">Metrics</string>
+    <string name="mech_tab_theory">Theory</string>
+    <string name="mech_reset_defaults">Reset defaults</string>
+    <string name="mech_search_hint">Search Mechanics (e.g., M14, projectile, polar)</string>
+    <string name="mech_empty_search">No matching Kinematics concepts.</string>
+    <string name="mech_origin_exact">EXACT ANALYTICAL</string>
+    <string name="mech_origin_numerical">NUMERICAL SOLVER</string>
+    <string name="cd_mech_toggle_search">Toggle Mechanics concept search</string>
+    <string name="cd_mech_clear_search">Clear Mechanics search</string>
+    <string name="cd_mech_open_inspector">Open Mechanics inspector</string>
+    <string name="cd_mech_play">Play time evolution</string>
+    <string name="cd_mech_pause">Pause time evolution</string>
+    <string name="cd_mech_replay">Reset time probe to zero</string>
+
+    <string name="mech_m1_title">Distance and displacement</string>
+    <string name="mech_m1_short">Distance</string>
+    <string name="mech_m1_summary">Piecewise outbound, lateral, and return path comparing scalar path length d with vector displacement |Δr|.</string>
+
+    <string name="mech_m2_title">Speed and velocity</string>
+    <string name="mech_m2_short">Speed/Vel.</string>
+    <string name="mech_m2_summary">Compares secant average velocity against instantaneous tangent velocity dx/dt with direction-reversal alerts.</string>
+
+    <string name="mech_m3_title">Acceleration</string>
+    <string name="mech_m3_short">Accel.</string>
+    <string name="mech_m3_summary">Instantaneous acceleration a(t) = a₀ + jt with jerk control and live a·v speeding/slowing regime badge.</string>
+
+    <string name="mech_m4_title">Uniform motion</string>
+    <string name="mech_m4_short">Uniform</string>
+    <string name="mech_m4_summary">Constant-velocity linear trajectory x(t) = x₀ + vt showing zero acceleration and equal intervals.</string>
+
+    <string name="mech_m5_title">Non-uniform motion</string>
+    <string name="mech_m5_short">Non-uniform</string>
+    <string name="mech_m5_summary">Oscillatory non-uniform 1D trajectory tracking turning points, instantaneous v(t), and variable acceleration.</string>
+
+    <string name="mech_m6_title">Position-time graphs</string>
+    <string name="mech_m6_short">x–t Graph</string>
+    <string name="mech_m6_summary">Interactive position-time plot displaying tangent slope v, secant chord v_avg, and concavity sign.</string>
+
+    <string name="mech_m7_title">Velocity-time graphs</string>
+    <string name="mech_m7_short">v–t Graph</string>
+    <string name="mech_m7_summary">Shaded signed area under v(t) integrated via adaptive Simpson quadrature comparing displacement Δx and distance d.</string>
+
+    <string name="mech_m8_title">Acceleration-time graphs</string>
+    <string name="mech_m8_short">a–t Graph</string>
+    <string name="mech_m8_summary">Shaded integral area Δv = ∫a dt combined with initial velocity v₀ to recover v(t).</string>
+
+    <string name="mech_m9_title">Equations of motion</string>
+    <string name="mech_m9_short">SUVAT</string>
+    <string name="mech_m9_summary">Constant-acceleration SUVAT solver suite linking v, Δx, t, and v² = v₀² + 2aΔx with reachability check.</string>
+
+    <string name="mech_m10_title">Relative motion</string>
+    <string name="mech_m10_short">Relative</string>
+    <string name="mech_m10_summary">Galilean river-crossing frame addition contrasting ground-frame and moving-medium paths with zero-drift aim.</string>
+
+    <string name="mech_m11_title">Motion in one dimension</string>
+    <string name="mech_m11_short">1D Free Fall</string>
+    <string name="mech_m11_summary">Vertical 1D vacuum free fall displaying live height track, y(t) trace, apex timing, and constant −g vector.</string>
+
+    <string name="mech_m12_title">Motion in two dimensions</string>
+    <string name="mech_m12_short">2D Vector</string>
+    <string name="mech_m12_summary">Planar constant-acceleration motion resolving net acceleration into parallel (a_∥) and perpendicular (a_⊥) terms.</string>
+
+    <string name="mech_m13_title">Motion in three dimensions</string>
+    <string name="mech_m13_short">3D Helix</string>
+    <string name="mech_m13_summary">Isometric 3D circular helix trajectory with dashed xy ground shadow, arc length, and pitch readout.</string>
+
+    <string name="mech_m14_title">Projectile motion</string>
+    <string name="mech_m14_short">Projectile</string>
+    <string name="mech_m14_summary">Ideal vacuum parabola compared side-by-side against Dormand–Prince 5(4) quadratic aerodynamic drag.</string>
+
+    <string name="mech_m15_title">Horizontal projectile motion</string>
+    <string name="mech_m15_short">Horiz. Proj.</string>
+    <string name="mech_m15_summary">Elevated cliff horizontal launch demonstrating flight time t = √(2h/g) independent of horizontal speed.</string>
+
+    <string name="mech_m16_title">Oblique projectile motion</string>
+    <string name="mech_m16_short">Oblique Proj.</string>
+    <string name="mech_m16_summary">Oblique vacuum launch highlighting 45° maximum level range and exact θ / (90°−θ) equal-range symmetry.</string>
+
+    <string name="mech_m17_title">Circular motion</string>
+    <string name="mech_m17_short">Circular</string>
+    <string name="mech_m17_summary">Planar circular kinematics linking angular (θ, ω, α) and arc-length (s, v, a_c, a_t) quantities.</string>
+
+    <string name="mech_m18_title">Uniform circular motion</string>
+    <string name="mech_m18_short">UCM</string>
+    <string name="mech_m18_summary">Constant angular speed circular motion (α = 0) with strictly inward centripetal acceleration.</string>
+
+    <string name="mech_m19_title">Non-uniform circular motion</string>
+    <string name="mech_m19_short">Non-UCM</string>
+    <string name="mech_m19_summary">Angularly accelerated circular motion (α ≠ 0) showing tangential acceleration and net acceleration tilt.</string>
+
+    <string name="mech_m20_title">Motion in polar coordinates</string>
+    <string name="mech_m20_short">Polar (r,θ)</string>
+    <string name="mech_m20_summary">Rotating polar basis (r̂, θ̂) spiral trajectory visualizing centripetal −rθ̇² and Coriolis 2ṙθ̇ components.</string>
 </resources>

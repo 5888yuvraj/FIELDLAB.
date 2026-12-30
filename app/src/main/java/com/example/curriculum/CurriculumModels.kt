@@ -3,6 +3,7 @@ package com.example.curriculum
 import androidx.compose.runtime.Immutable
 import com.example.physics.PresetId
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.optics.OpticsMode
 import com.example.ui.waves.OscillationsMode
@@ -75,6 +76,16 @@ sealed interface CurriculumLaunchTarget {
     override val isExactTarget: Boolean = true
   }
 
+  /** Launches [MechanicsScreen] at a specific verified [MechanicsMode]. */
+  @Immutable
+  data class Mechanics(
+    val mode: MechanicsMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Mechanics
+    override val key: String = "mechanics:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
   companion object {
     /** Safely resolves a serialized launch-target key; returns `null` for invalid or unknown keys. */
     fun fromKey(rawKey: String?): CurriculumLaunchTarget? {
@@ -114,6 +125,12 @@ sealed interface CurriculumLaunchTarget {
           val modeName = parts.getOrNull(1) ?: return null
           val mode = runCatching { OpticsMode.valueOf(modeName) }.getOrNull() ?: return null
           Optics(mode = mode)
+        }
+
+        "mechanics" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { MechanicsMode.valueOf(modeName) }.getOrNull() ?: return null
+          Mechanics(mode = mode)
         }
 
         else -> null

@@ -413,4 +413,57 @@ class ElectromagnetismEnginesTest {
     val drift = abs(hist.last() - hist.first()) / hist.first()
     assertTrue("Expected energy drift < 5%, got $drift", drift < 0.05)
   }
+
+  @Test
+  fun maxwell_fdtd2DTmzWaveSpeedMatchesVacuumC() {
+    val grid = Grid2D(nx = 121, ny = 121, dx = 0.01, dy = 0.01)
+    val c = PhysicalConstants.SPEED_OF_LIGHT_C
+    val cfl = MaxwellFdtd2DSolver.cflLimitDt(grid, c)
+    val dt = cfl * 0.9
+    val steps = 50
+    val x0 = 0.60
+    val y0 = 0.60
+    val sigma = 0.025
+    val sim = unwrap(
+      MaxwellFdtdAndWaveguideEngine.simulateFdtd2DTmz(
+        Fdtd2DTmzConfig(
+          grid = grid,
+          dtS = dt,
+          steps = steps,
+          initialEzVPerM = { x, y ->
+            val dx = x - x0
+            val dy = y - y0
+            kotlin.math.exp(-(dx * dx + dy * dy) / (2.0 * sigma * sigma))
+          },
+        ),
+      ),
+    )
+    // Locate peak |Ez| along the +x axis starting outside the origin
+    val iyMid = 60
+    var peakIx = 61
+    var peakVal = -1.0
+    for (ix in 61 until 115) {
+      val v = abs(sim.ezAt(ix, iyMid))
+      if (v > peakVal) {
+        peakVal = v
+        peakIx = ix
+      }
+    }
+    val measuredDist = grid.xAt(peakIx) - x0
+    val expectedDist = c * sim.finalTimeS
+    val measuredSpeed = measuredDist / sim.finalTimeS
+    // Cylindrical 2D Green's tail shifts peak slightly behind c*t; expect agreement within 20%
+    // and strict causality (no significant wavefront beyond c*t + 4*sigma).
+    assertTrue(
+      "Expected measured wavefront speed near c ($c m/s), got $measuredSpeed m/s (dist=$measuredDist vs $expectedDist)",
+      measuredSpeed in (0.75 * c)..(1.15 * c),
+    )
+    val farIdx = ((x0 + expectedDist + 4.5 * sigma) / grid.dx).toInt().coerceAtMost(grid.nx - 2)
+    assertTrue("Causality check failed at x=${grid.xAt(farIdx)}", abs(sim.ezAt(farIdx, iyMid)) < 0.02)
+
+    // Invalid geometry checks in magnetostatics
+    assertTrue(MagnetostaticsAndInductionEngine.coaxialInductance(0.02, 0.01, 1.0) is EmResult.Err)
+    assertTrue(MagnetostaticsAndInductionEngine.solenoidInductance(0, 1e-3, 0.5) is EmResult.Err)
+    assertTrue(MagnetostaticsAndInductionEngine.toroidInteriorB(100, 1.0, 0.0) is EmResult.Err)
+  }
 }
