@@ -63,6 +63,11 @@ android {
       assets.srcDir("../curriculum")
     }
   }
+  androidResources {
+    ignoreAssetsPatterns.add(
+      "!FIELDLAB_Complete_Physics_Syllabus_Corrected_Reconstruction_2026-12-24.md"
+    )
+  }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {
     includeInApk = false

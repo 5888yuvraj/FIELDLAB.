@@ -19,6 +19,10 @@ import com.example.physics.PresetId
 import com.example.ui.SandboxScreen
 import com.example.ui.SandboxViewModel
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.circuits.CurrentMode
+import com.example.ui.electrostatics.ElectrostaticsMode
+import com.example.ui.fluids.FluidMode
+import com.example.ui.gravitation.GravitationMode
 import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
@@ -52,8 +56,8 @@ class CurriculumLaunchNavigationTest {
     val manifest = loadManifest()
     val mappings = CurriculumImplementationRegistry.allVerifiedMappings
 
-    assertEquals(157, mappings.size)
-    assertEquals(155, CurriculumImplementationRegistry.exactTargetCount)
+    assertEquals(528, mappings.size)
+    assertEquals(526, CurriculumImplementationRegistry.exactTargetCount)
     assertEquals(2, CurriculumImplementationRegistry.workbenchOnlyCount)
 
     mappings.forEach { mapping ->
@@ -104,6 +108,30 @@ class CurriculumLaunchNavigationTest {
           assertEquals(FieldLabRoute.Mechanics, target.route)
           assertTrue(MechanicsMode.entries.contains(target.mode))
         }
+
+        is CurriculumLaunchTarget.Gravitation -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Gravitation, target.route)
+          assertTrue(GravitationMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.Fluids -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Fluids, target.route)
+          assertTrue(FluidMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.Electrostatics -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Electrostatics, target.route)
+          assertTrue(ElectrostaticsMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.CurrentElectricity -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.CurrentElectricity, target.route)
+          assertTrue(CurrentMode.entries.contains(target.mode))
+        }
       }
     }
 
@@ -113,8 +141,8 @@ class CurriculumLaunchNavigationTest {
     assertFalse(em16.isExactTarget)
     assertFalse(e15.isExactTarget)
 
-    // Verify PLANNED concepts remain unmapped.
-    listOf("W1", "W22", "EM24", "E10", "O56").forEach { plannedId ->
+    // Verify PLANNED concepts remain unmapped (E1–E77 and C1–C42 are now all READY in CI-20).
+    listOf("EM24", "C43", "O56").forEach { plannedId ->
       assertNull(CurriculumImplementationRegistry.mappingFor(plannedId))
     }
   }
@@ -301,5 +329,125 @@ class CurriculumLaunchNavigationTest {
     assertEquals(FieldLabRoute.Electromagnetism, stack.current)
     assertEquals(CurriculumLaunchTarget.Electromagnetism(preset = null), stack.activeLaunch?.target)
     composeTestRule.onNodeWithTag("electromagnetism_screen").assertIsDisplayed()
+  }
+
+  @Test
+  fun launchW40AndW41_openExactWaveQuantitiesModesDirectly() {
+    (40..69).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("W$n")
+      assertNotNull("Expected W$n mapped READY", mapping)
+      assertTrue("Expected W$n exact target", mapping!!.isExactTarget)
+    }
+    assertNotNull("Expected W70 READY after CI-16", CurriculumImplementationRegistry.mappingFor("W70"))
+
+    val w40Target = CurriculumImplementationRegistry.mappingFor("W40")!!.launchTarget
+    val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("W", "W-C")))
+    stack.navigateToTarget(w40Target)
+    composeTestRule.mainClock.autoAdvance = false
+    composeTestRule.setContent {
+      FieldLabTheme {
+        FieldLabRoot(backStack = stack)
+      }
+    }
+    repeat(3) { composeTestRule.mainClock.advanceTimeByFrame() }
+    composeTestRule.onNodeWithTag("w40_wave_speed_mode_content").assertIsDisplayed()
+
+    val w41Target = CurriculumImplementationRegistry.mappingFor("W41")!!.launchTarget
+    composeTestRule.runOnUiThread { stack.navigateToTarget(w41Target) }
+    assertEquals(w41Target, stack.activeLaunch?.target)
+    composeTestRule.mainClock.autoAdvance = true
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("w41_wavelength_frequency_mode_content").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("w40_wave_speed_mode_content").assertDoesNotExist()
+  }
+
+  @Test
+  fun launchW70W84W96_openExactModesAndAllW70ToW99Ready() {
+    (70..99).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("W$n")
+      assertNotNull("Expected W$n mapped READY", mapping)
+      assertTrue("Expected W$n exact target", mapping!!.isExactTarget)
+    }
+
+    val w70Target = CurriculumImplementationRegistry.mappingFor("W70")!!.launchTarget
+    val w84Target = CurriculumImplementationRegistry.mappingFor("W84")!!.launchTarget
+    val w96Target = CurriculumImplementationRegistry.mappingFor("W96")!!.launchTarget
+    val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("W", "W-D")))
+    stack.navigateToTarget(w70Target)
+
+    composeTestRule.setContent {
+      FieldLabTheme {
+        FieldLabRoot(backStack = stack)
+      }
+    }
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("w70_acoustic_beats_mode_content").assertIsDisplayed()
+
+    composeTestRule.runOnUiThread { stack.navigateToTarget(w84Target) }
+    assertEquals(w84Target, stack.activeLaunch?.target)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("w84_acoustic_interference_mode_content").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("w70_acoustic_beats_mode_content").assertDoesNotExist()
+
+    composeTestRule.runOnUiThread { stack.navigateToTarget(w96Target) }
+    assertEquals(w96Target, stack.activeLaunch?.target)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("w96_mechanical_dispersion_mode_content").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("w84_acoustic_interference_mode_content").assertDoesNotExist()
+  }
+
+  @Test
+  fun launchE1ToE29_allReadyAndSampleModesOpenDirectly() {
+    assertNotNull("Expected W100 READY", CurriculumImplementationRegistry.mappingFor("W100"))
+    (1..77).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("E$n")
+      assertNotNull("Expected E$n mapped READY", mapping)
+      if (n == 15) {
+        assertFalse("Expected E15 workbench-only", mapping!!.isExactTarget)
+      } else {
+        assertTrue("Expected E$n exact target", mapping!!.isExactTarget)
+      }
+    }
+    (1..42).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("C$n")
+      assertNotNull("Expected C$n mapped READY", mapping)
+      assertTrue("Expected C$n exact target", mapping!!.isExactTarget)
+    }
+    assertNull("Expected C43 to remain PLANNED after CI-20", CurriculumImplementationRegistry.mappingFor("C43"))
+
+    val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("E", "E-A")))
+    val e1 = CurriculumImplementationRegistry.mappingFor("E1")!!.launchTarget
+    val e10 = CurriculumImplementationRegistry.mappingFor("E10")!!.launchTarget
+    val e21 = CurriculumImplementationRegistry.mappingFor("E21")!!.launchTarget
+    val e23 = CurriculumImplementationRegistry.mappingFor("E23")!!.launchTarget
+    val e29 = CurriculumImplementationRegistry.mappingFor("E29")!!.launchTarget
+    val e31 = CurriculumImplementationRegistry.mappingFor("E31")!!.launchTarget
+    val e42 = CurriculumImplementationRegistry.mappingFor("E42")!!.launchTarget
+    val e48 = CurriculumImplementationRegistry.mappingFor("E48")!!.launchTarget
+    val e59 = CurriculumImplementationRegistry.mappingFor("E59")!!.launchTarget
+
+    stack.navigateToTarget(e1)
+    composeTestRule.setContent {
+      FieldLabTheme {
+        FieldLabRoot(backStack = stack)
+      }
+    }
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("e1_electric_charge_mode_content").assertIsDisplayed()
+
+    listOf(
+      e10 to "e10_coulombs_law_mode_content",
+      e21 to "e21_dipole_torque_mode_content",
+      e23 to "e23_charged_ring_mode_content",
+      e29 to "e29_gauss_law_mode_content",
+      e31 to "e31_spherical_dist_mode_content",
+      e42 to "e42_field_potential_rel_mode_content",
+      e48 to "e48_shielding_mode_content",
+      e59 to "e59_series_caps_mode_content",
+    ).forEach { (target, tag) ->
+      composeTestRule.runOnUiThread { stack.navigateToTarget(target) }
+      composeTestRule.waitForIdle()
+      composeTestRule.onNodeWithTag(tag).assertIsDisplayed()
+    }
   }
 }

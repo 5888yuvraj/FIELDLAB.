@@ -23,10 +23,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.ElectricalServices
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -133,9 +136,61 @@ private val HOME_MODULES = listOf(
     topicsRes = R.string.home_mod_mechanics_topics,
     testTag = "home_card_mechanics",
     contentDescriptionRes = R.string.cd_home_open_mechanics,
-    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "M", groupCode = "M-A"),
-    syllabusCodeLabel = "M-A",
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "M"),
+    syllabusCodeLabel = "M",
     syllabusTestTag = "home_syllabus_link_mechanics",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Gravitation,
+    branchId = LabBranchId.GRAVITATION,
+    icon = Icons.Outlined.Public,
+    titleRes = R.string.home_mod_gravitation_title,
+    descriptionRes = R.string.home_mod_gravitation_desc,
+    topicsRes = R.string.home_mod_gravitation_topics,
+    testTag = "home_card_gravitation",
+    contentDescriptionRes = R.string.cd_home_open_gravitation,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "G", groupCode = "G-A"),
+    syllabusCodeLabel = "G-A",
+    syllabusTestTag = "home_syllabus_link_gravitation",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Fluids,
+    branchId = LabBranchId.FLUIDS,
+    icon = Icons.Outlined.WaterDrop,
+    titleRes = R.string.home_mod_fluids_title,
+    descriptionRes = R.string.home_mod_fluids_desc,
+    topicsRes = R.string.home_mod_fluids_topics,
+    testTag = "home_card_fluids",
+    contentDescriptionRes = R.string.cd_home_open_fluids,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "F", groupCode = "F-A"),
+    syllabusCodeLabel = "F-A",
+    syllabusTestTag = "home_syllabus_link_fluids",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Electrostatics,
+    branchId = LabBranchId.ELECTROMAGNETISM,
+    icon = Icons.Outlined.Bolt,
+    titleRes = R.string.home_mod_electrostatics_title,
+    descriptionRes = R.string.home_mod_electrostatics_desc,
+    topicsRes = R.string.home_mod_electrostatics_topics,
+    testTag = "home_card_electrostatics",
+    contentDescriptionRes = R.string.cd_home_open_electrostatics,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "E", groupCode = "E-A"),
+    syllabusCodeLabel = "E-A",
+    syllabusTestTag = "home_syllabus_link_electrostatics",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.CurrentElectricity,
+    branchId = LabBranchId.CIRCUITS,
+    icon = Icons.Outlined.ElectricalServices,
+    titleRes = R.string.home_mod_current_title,
+    descriptionRes = R.string.home_mod_current_desc,
+    topicsRes = R.string.home_mod_current_topics,
+    testTag = "home_card_current",
+    contentDescriptionRes = R.string.cd_home_open_current,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "C", groupCode = "C-A"),
+    syllabusCodeLabel = "C-A",
+    syllabusTestTag = "home_syllabus_link_current",
   ),
 )
 

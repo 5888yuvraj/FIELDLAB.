@@ -3,6 +3,10 @@ package com.example.curriculum
 import androidx.compose.runtime.Immutable
 import com.example.physics.PresetId
 import com.example.ui.acoustics.AcousticsExperience
+import com.example.ui.circuits.CurrentMode
+import com.example.ui.electrostatics.ElectrostaticsMode
+import com.example.ui.fluids.FluidMode
+import com.example.ui.gravitation.GravitationMode
 import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.optics.OpticsMode
@@ -86,6 +90,46 @@ sealed interface CurriculumLaunchTarget {
     override val isExactTarget: Boolean = true
   }
 
+  /** Launches [GravitationScreen] at a specific verified [GravitationMode]. */
+  @Immutable
+  data class Gravitation(
+    val mode: GravitationMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Gravitation
+    override val key: String = "grav:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  /** Launches [FluidScreen] at a specific verified [FluidMode]. */
+  @Immutable
+  data class Fluids(
+    val mode: FluidMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Fluids
+    override val key: String = "fluids:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  /** Launches [ElectrostaticsScreen] at a specific verified [ElectrostaticsMode]. */
+  @Immutable
+  data class Electrostatics(
+    val mode: ElectrostaticsMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Electrostatics
+    override val key: String = "electro:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  /** Launches [CurrentElectricityScreen] at a specific verified [CurrentMode]. */
+  @Immutable
+  data class CurrentElectricity(
+    val mode: CurrentMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.CurrentElectricity
+    override val key: String = "current:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
   companion object {
     /** Safely resolves a serialized launch-target key; returns `null` for invalid or unknown keys. */
     fun fromKey(rawKey: String?): CurriculumLaunchTarget? {
@@ -131,6 +175,30 @@ sealed interface CurriculumLaunchTarget {
           val modeName = parts.getOrNull(1) ?: return null
           val mode = runCatching { MechanicsMode.valueOf(modeName) }.getOrNull() ?: return null
           Mechanics(mode = mode)
+        }
+
+        "grav" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { GravitationMode.valueOf(modeName) }.getOrNull() ?: return null
+          Gravitation(mode = mode)
+        }
+
+        "fluids" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { FluidMode.valueOf(modeName) }.getOrNull() ?: return null
+          Fluids(mode = mode)
+        }
+
+        "electro" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { ElectrostaticsMode.valueOf(modeName) }.getOrNull() ?: return null
+          Electrostatics(mode = mode)
+        }
+
+        "current" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { CurrentMode.valueOf(modeName) }.getOrNull() ?: return null
+          CurrentElectricity(mode = mode)
         }
 
         else -> null

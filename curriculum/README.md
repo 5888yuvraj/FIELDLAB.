@@ -8,6 +8,7 @@ This directory contains the versioned, machine-readable curriculum baseline for 
 
 - `fieldlab-curriculum-v1.json` — Machine-readable syllabus manifest (`schemaVersion: "1.0.0"`, `curriculumVersion: "1.0.0"`).
 - `README.md` — Schema documentation, source-integrity notes, and change-control rules.
+- `FIELDLAB_Complete_Physics_Syllabus_Corrected_Reconstruction_2026-12-24.md` — Verbatim reference copy of the 24 December 2026 reconstructed syllabus and reconciliation register (preserves open `DQI-001` record).
 - `../tools/test_curriculum_manifest.py` — Offline, standard-library-only validator and regression test suite.
 
 ## Organization & Summary Counts

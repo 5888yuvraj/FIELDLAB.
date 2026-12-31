@@ -1480,8 +1480,8 @@
     <!-- CI-1: Mechanics Branch Workspace (M-A Kinematics, M1–M20) -->
     <string name="module_mechanics">Mechanics</string>
     <string name="home_mod_mechanics_title">Mechanics</string>
-    <string name="home_mod_mechanics_desc">Interactive kinematics workbench covering linear motion, x–t/v–t/a–t graphs, SUVAT, relative frames, projectiles, circular, and polar motion.</string>
-    <string name="home_mod_mechanics_topics">KINEMATICS · PROJECTILES · POLAR</string>
+    <string name="home_mod_mechanics_desc">Interactive kinematics, dynamics, energy, momentum, and rotational mechanics workbench covering motion, Newton\'s laws, friction, drag, work, energy, collisions, centre of mass, torque, inertia, rolling, equilibrium, and gyroscopes.</string>
+    <string name="home_mod_mechanics_topics">KINEMATICS · DYNAMICS · ENERGY · ROTATION</string>
     <string name="cd_home_open_mechanics">Open Mechanics workbench</string>
 
     <string name="mech_group_all">All</string>
@@ -1490,12 +1490,27 @@
     <string name="mech_group_multi_d">2D/3D &amp; Rel.</string>
     <string name="mech_group_projectiles">Projectiles</string>
     <string name="mech_group_circular_polar">Circular &amp; Polar</string>
+    <string name="mech_group_newton_laws">Newton\'s Laws</string>
+    <string name="mech_group_friction_inclines">Friction &amp; Inclines</string>
+    <string name="mech_group_frames_pseudo">Frames &amp; Pseudo</string>
+    <string name="mech_group_drag_variable">Drag &amp; Variable</string>
+    <string name="mech_group_work_energy">Work &amp; Energy</string>
+    <string name="mech_group_conservation_power">Conservation &amp; Power</string>
+    <string name="mech_group_momentum_impulse">Momentum &amp; Impulse</string>
+    <string name="mech_group_collisions">Collisions</string>
+    <string name="mech_group_collisions_com">Collisions &amp; COM</string>
+    <string name="mech_group_angular_kinematics">Angular Kin.</string>
+    <string name="mech_group_rotational_dynamics">Rot. Dynamics</string>
+    <string name="mech_group_inertia_theorems">Inertia &amp; Axes</string>
+    <string name="mech_group_rolling_motion">Rolling</string>
+    <string name="mech_group_rotational_equilibrium">Equilibrium</string>
+    <string name="mech_group_gyroscopic_motion">Gyroscopes</string>
     <string name="mech_tab_controls">Controls</string>
     <string name="mech_tab_measurements">Metrics</string>
     <string name="mech_tab_theory">Theory</string>
     <string name="mech_reset_defaults">Reset defaults</string>
-    <string name="mech_search_hint">Search Mechanics (e.g., M14, projectile, polar)</string>
-    <string name="mech_empty_search">No matching Kinematics concepts.</string>
+    <string name="mech_search_hint">Search Mechanics (e.g., M14, M30, M48, collision)</string>
+    <string name="mech_empty_search">No matching Mechanics concepts.</string>
     <string name="mech_origin_exact">EXACT ANALYTICAL</string>
     <string name="mech_origin_numerical">NUMERICAL SOLVER</string>
     <string name="cd_mech_toggle_search">Toggle Mechanics concept search</string>
@@ -1584,4 +1599,1353 @@
     <string name="mech_m20_title">Motion in polar coordinates</string>
     <string name="mech_m20_short">Polar (r,θ)</string>
     <string name="mech_m20_summary">Rotating polar basis (r̂, θ̂) spiral trajectory visualizing centripetal −rθ̇² and Coriolis 2ṙθ̇ components.</string>
+
+    <!-- CI-2C: Mechanics Branch Workspace (M-B Newtonian Dynamics, M21–M40) -->
+    <string name="mech_m21_title">Newton\'s first law</string>
+    <string name="mech_m21_short">1st Law</string>
+    <string name="mech_m21_summary">Equilibrium force balance checking ΣF = 0, static vs dynamic inertia, and required balancing force.</string>
+
+    <string name="mech_m22_title">Newton\'s second law</string>
+    <string name="mech_m22_short">2nd Law</string>
+    <string name="mech_m22_summary">Resultant force and acceleration vector diagram demonstrating ΣF = ma, liftoff check, and momentum response.</string>
+
+    <string name="mech_m23_title">Newton\'s third law</string>
+    <string name="mech_m23_short">3rd Law</string>
+    <string name="mech_m23_summary">Equal and opposite action–reaction pair acting on two distinct masses with inverse-mass acceleration ratio.</string>
+
+    <string name="mech_m24_title">Free-body diagrams</string>
+    <string name="mech_m24_short">FBD</string>
+    <string name="mech_m24_summary">Isolated free-body force diagram displaying angled pull, resistance, weight, normal reaction, and equilibrant.</string>
+
+    <string name="mech_m25_title">Normal reaction</string>
+    <string name="mech_m25_short">Normal N</string>
+    <string name="mech_m25_summary">Self-adjusting perpendicular contact force across angled pull/push, accelerating elevator, and inclined plane cases.</string>
+
+    <string name="mech_m26_title">Tension</string>
+    <string name="mech_m26_short">Tension</string>
+    <string name="mech_m26_summary">Ideal massless rope tension comparing vertical accelerating cable (with slack limit) and twin symmetric suspension ropes.</string>
+
+    <string name="mech_m27_title">Static friction</string>
+    <string name="mech_m27_short">Static μₛ</string>
+    <string name="mech_m27_summary">Applied-force sweep contrasting static hold up to μₛN with sudden breakaway drop to kinetic friction μₖN.</string>
+
+    <string name="mech_m28_title">Kinetic friction</string>
+    <string name="mech_m28_short">Kinetic μₖ</string>
+    <string name="mech_m28_summary">Sliding friction FBD opposing motion direction with deceleration, stopping distance, and frictional power loss.</string>
+
+    <string name="mech_m29_title">Rolling friction</string>
+    <string name="mech_m29_short">Rolling</string>
+    <string name="mech_m29_summary">Rolling resistance coast-down curve compared directly against locked-wheel kinetic sliding deceleration.</string>
+
+    <string name="mech_m30_title">Inclined planes</string>
+    <string name="mech_m30_short">Incline</string>
+    <string name="mech_m30_summary">Ramp geometry resolving weight into mg sin θ and mg cos θ with friction, external force, and critical slip angle.</string>
+
+    <string name="mech_m31_title">Connected bodies</string>
+    <string name="mech_m31_short">Connected</string>
+    <string name="mech_m31_summary">Two horizontally coupled blocks under signed applied force and friction showing shared acceleration and internal link force.</string>
+
+    <string name="mech_m32_title">Pulley systems</string>
+    <string name="mech_m32_short">Pulleys</string>
+    <string name="mech_m32_summary">Ideal overhead Atwood machine and half-Atwood table pulley computing acceleration, tension, and mount reaction.</string>
+
+    <string name="mech_m33_title">Centripetal force</string>
+    <string name="mech_m33_short">Centripetal</string>
+    <string name="mech_m33_summary">Real inward net force sustaining circular path with flat-turn grip margin, skid warning, and ideal banking angle.</string>
+
+    <string name="mech_m34_title">Centrifugal force</string>
+    <string name="mech_m34_short">Centrifugal</string>
+    <string name="mech_m34_summary">Rotating-frame comparison showing outward fictitious centrifugal force balancing real inward force with artificial-g readout.</string>
+
+    <string name="mech_m35_title">Non-inertial reference frames</string>
+    <string name="mech_m35_short">Non-inertial</string>
+    <string name="mech_m35_summary">Accelerating-frame plumb bob tilted along apparent gravity W_eff = mg − ma_frame across full signed tilt range.</string>
+
+    <string name="mech_m36_title">Pseudo forces</string>
+    <string name="mech_m36_short">Pseudo Forces</string>
+    <string name="mech_m36_summary">Full four-term rotating-frame decomposition displaying translational, Coriolis, centrifugal, and Euler pseudo vectors.</string>
+
+    <string name="mech_m37_title">Variable forces</string>
+    <string name="mech_m37_short">Var. Forces</string>
+    <string name="mech_m37_summary">Dormand–Prince 5(4) ODE integration of spring, damped pulse, and 1/r² laws verifying impulse ∫F dt against Δp.</string>
+
+    <string name="mech_m38_title">Drag forces</string>
+    <string name="mech_m38_short">Drag Forces</string>
+    <string name="mech_m38_summary">Comparison of linear Stokes drag (bv) and quadratic drag (kv²) vs speed showing crossover v* = b/k and weight line.</string>
+
+    <string name="mech_m39_title">Terminal velocity</string>
+    <string name="mech_m39_short">Terminal vₜ</string>
+    <string name="mech_m39_summary">Asymptotic velocity approach curves comparing linear and quadratic terminal speeds with τ and t₉₀% milestones.</string>
+
+    <string name="mech_m40_title">Motion under resistance</string>
+    <string name="mech_m40_short">Resistance</string>
+    <string name="mech_m40_summary">Vertical fall with linear, quadratic, or combined drag contrasted against vacuum free fall including v₀ &gt; vₜ deceleration.</string>
+
+    <!-- CI-3C: Mechanics Branch Workspace (M-C Work, energy and momentum, M41–M55) -->
+    <string name="mech_m41_title">Work done by constant forces</string>
+    <string name="mech_m41_short">Const. Work</string>
+    <string name="mech_m41_summary">Evaluates W = F·Δr = |F||Δr|cos θ with angle decomposition and explicit positive, negative, and perpendicular zero-work regimes.</string>
+
+    <string name="mech_m42_title">Work done by variable forces</string>
+    <string name="mech_m42_short">Var. Work</string>
+    <string name="mech_m42_summary">Adaptive 1D quadrature and EF-2 2D/3D oriented line integrals displaying signed work areas and projected path tangents.</string>
+
+    <string name="mech_m43_title">Kinetic energy</string>
+    <string name="mech_m43_short">Kinetic E</string>
+    <string name="mech_m43_summary">Translational kinetic energy K = ½m|v|² comparing initial and final states with exact quadratic speed scaling.</string>
+
+    <string name="mech_m44_title">Potential energy</string>
+    <string name="mech_m44_short">Potential U</string>
+    <string name="mech_m44_summary">Uniform gravitational (mgh), Hookean spring (½kx²), and Newtonian gravitational (−GMm/r) potential wells with explicit reference zeroes.</string>
+
+    <string name="mech_m45_title">Conservative forces</string>
+    <string name="mech_m45_short">Conservative</string>
+    <string name="mech_m45_summary">EF-2 curl diagnostics comparing endpoint-matched paths and potential recovery ΔU = −∫F·dr across 2D and 3D fields.</string>
+
+    <string name="mech_m46_title">Non-conservative forces</string>
+    <string name="mech_m46_short">Non-conserv.</string>
+    <string name="mech_m46_summary">Coulomb friction, linear drag curve quadrature, and sampled-trajectory dissipative work preserving signed W_nc and sample-density limits.</string>
+
+    <string name="mech_m47_title">Work-energy theorem</string>
+    <string name="mech_m47_short">W–E Theorem</string>
+    <string name="mech_m47_summary">Energy accounting checking theorem residual |ΔK + ΔU − W_nc| ≤ tol independently of mechanical-energy conservation drift ΔE.</string>
+
+    <string name="mech_m48_title">Conservation of mechanical energy</string>
+    <string name="mech_m48_short">Energy Cons.</string>
+    <string name="mech_m48_summary">Harmonic-oscillator energy curves comparing adaptive DOPRI5 integration against EF-18 Velocity Verlet symplectic drift.</string>
+
+    <string name="mech_m49_title">Power</string>
+    <string name="mech_m49_short">Power</string>
+    <string name="mech_m49_summary">Instantaneous power P = F·v, average power W/Δt, and un-clamped efficiency including negative-output and over-unity classifications.</string>
+
+    <string name="mech_m50_title">Linear momentum</string>
+    <string name="mech_m50_short">Momentum</string>
+    <string name="mech_m50_summary">Individual particle momenta p = mv summed into total system momentum and centre-of-mass velocity vector.</string>
+
+    <string name="mech_m51_title">Impulse</string>
+    <string name="mech_m51_short">Impulse</string>
+    <string name="mech_m51_summary">Constant and subdivided oscillatory force-time impulse integrals preserving signed positive and negative cancelling lobes.</string>
+
+    <string name="mech_m52_title">Conservation of momentum</string>
+    <string name="mech_m52_short">Mom. Cons.</string>
+    <string name="mech_m52_summary">Before/after momentum balance accounting for external impulse J_ext with explicit vector residual and tolerance status.</string>
+
+    <string name="mech_m53_title">Elastic collisions</string>
+    <string name="mech_m53_short">Elastic (e=1)</string>
+    <string name="mech_m53_summary">Two-body smooth point-mass collision (e = 1) conserving both linear momentum and total kinetic energy with live playback.</string>
+
+    <string name="mech_m54_title">Inelastic collisions</string>
+    <string name="mech_m54_short">Inelastic</string>
+    <string name="mech_m54_summary">Partially inelastic two-body collision (0 &lt; e &lt; 1) showing conserved momentum alongside restitution-controlled kinetic-energy loss.</string>
+
+    <string name="mech_m55_title">Perfectly inelastic collisions</string>
+    <string name="mech_m55_short">Perf. Inel.</string>
+    <string name="mech_m55_summary">Coalescing two-body collision (e = 0) reaching a shared final velocity with maximum admissible kinetic-energy dissipation.</string>
+
+    <!-- CI-4C: Mechanics Branch Workspace (M56–M58 & M-D Rotational mechanics M59–M75) -->
+    <string name="mech_m56_title">Two-dimensional collisions</string>
+    <string name="mech_m56_short">2D Collisions</string>
+    <string name="mech_m56_summary">Smooth frictionless oblique point-mass collision in the XY plane resolved from impact parameter and contact normal.</string>
+
+    <string name="mech_m57_title">Explosions and recoil</string>
+    <string name="mech_m57_short">Recoil</string>
+    <string name="mech_m57_summary">Two-body internal energy release conserving linear momentum with mass-ratio speed partition in the COM frame.</string>
+
+    <string name="mech_m58_title">Centre of mass</string>
+    <string name="mech_m58_short">Centre of Mass</string>
+    <string name="mech_m58_summary">Mass-weighted centre of mass for discrete particle systems and composite extended bodies with external force acceleration.</string>
+
+    <string name="mech_m59_title">Angular displacement</string>
+    <string name="mech_m59_short">Ang. Disp.</string>
+    <string name="mech_m59_summary">Unwrapped and wrapped angular position θ(t), revolutions, and circular rim arc length s = rΔθ.</string>
+
+    <string name="mech_m60_title">Angular velocity</string>
+    <string name="mech_m60_short">Ang. Vel.</string>
+    <string name="mech_m60_summary">Angular rate ω(t) linking tangential rim speed v = rω across constant and variable angular acceleration profiles.</string>
+
+    <string name="mech_m61_title">Angular acceleration</string>
+    <string name="mech_m61_short">Ang. Accel.</string>
+    <string name="mech_m61_summary">Angular acceleration α(t) integrated analytically or via adaptive ODE solver across constant, ramp, and sinusoidal laws.</string>
+
+    <string name="mech_m62_title">Torque</string>
+    <string name="mech_m62_short">Torque</string>
+    <string name="mech_m62_summary">Cross-product torque τ = r × F showing perpendicular lever arm r_⊥, signed direction, and optional angular impulse.</string>
+
+    <string name="mech_m63_title">Moment of inertia</string>
+    <string name="mech_m63_short">Inertia</string>
+    <string name="mech_m63_summary">Principal inertia tensors across standard rigid-body shapes with positive-definite diagnostics for 3D rotation.</string>
+
+    <string name="mech_m64_title">Radius of gyration</string>
+    <string name="mech_m64_short">Gyration k</string>
+    <string name="mech_m64_summary">Effective mass-distribution radius k = √(I / M) visualized directly against each rigid-body shape.</string>
+
+    <string name="mech_m65_title">Angular momentum</string>
+    <string name="mech_m65_short">Ang. Mom.</string>
+    <string name="mech_m65_summary">Orbital pair angular momentum L = Σ rᵢ × (mᵢ vᵢ) and rigid-body spin angular momentum L = I ω.</string>
+
+    <string name="mech_m66_title">Conservation of angular momentum</string>
+    <string name="mech_m66_short">L Conserv.</string>
+    <string name="mech_m66_summary">Torque-free fixed-COM 3D Euler rotation verifying conservation of world-frame angular momentum and energy.</string>
+
+    <string name="mech_m67_title">Rotational kinetic energy</string>
+    <string name="mech_m67_short">Rot. KE</string>
+    <string name="mech_m67_summary">Breakdown of rotational kinetic energy ½ ωᵀ I ω alongside optional translational energy ½ M v².</string>
+
+    <string name="mech_m68_title">Rotational work and power</string>
+    <string name="mech_m68_short">Rot. Work</string>
+    <string name="mech_m68_summary">Constant and signed variable-torque work W = ∫ τ(θ) dθ via adaptive quadrature paired with power P = τ · ω.</string>
+
+    <string name="mech_m69_title">Rolling without slipping</string>
+    <string name="mech_m69_short">Pure Rolling</string>
+    <string name="mech_m69_summary">Pure rolling down an incline comparing shape factor c = I/(MR²), energy partition, and static-friction threshold.</string>
+
+    <string name="mech_m70_title">Rolling with slipping</string>
+    <string name="mech_m70_short">Slip Rolling</string>
+    <string name="mech_m70_summary">Horizontal slip-to-roll transition and incline rolling from rest under kinetic friction tracking v − ωR and heat loss.</string>
+
+    <string name="mech_m71_title">Rotational equilibrium</string>
+    <string name="mech_m71_short">Equilibrium</string>
+    <string name="mech_m71_summary">Simply supported beam reactions and pivot torque balance enforcing ΣF = 0 and Στ = 0 simultaneously.</string>
+
+    <string name="mech_m72_title">Parallel-axis theorem</string>
+    <string name="mech_m72_short">Parallel Axis</string>
+    <string name="mech_m72_summary">Steiner inertia shift I = I_com + M d² from the centre-of-mass frame to a displaced parallel axis.</string>
+
+    <string name="mech_m73_title">Perpendicular-axis theorem</string>
+    <string name="mech_m73_short">Perp. Axis</string>
+    <string name="mech_m73_summary">Planar lamina relation I_z = I_x + I_y for zero-thickness shapes lying strictly in the x–y plane.</string>
+
+    <string name="mech_m74_title">Gyroscopic motion</string>
+    <string name="mech_m74_short">Gyroscope</string>
+    <string name="mech_m74_summary">Steady gyroscopic precession Ω_p = τ / (I_s ω_s) with fast-spin validity ratio and torque-free rate separation.</string>
+
+    <string name="mech_m75_title">Precession and nutation</string>
+    <string name="mech_m75_short">Top / Nutation</string>
+    <string name="mech_m75_summary">Heavy symmetric top coupled precession φ(t) and nutation θ(t) in reduced Euler angles (θ = 0 upright +Z).</string>
+
+    <!-- CI-5: Group M-E — Advanced Classical Mechanics (M76–M92) -->
+    <string name="mech_group_pendulums_coupled">Pendulums &amp; Coupled</string>
+    <string name="mech_group_elasticity_moduli">Elasticity &amp; Moduli</string>
+    <string name="mech_group_analytical_mechanics">Analytical</string>
+    <string name="mech_group_rigid_body_dynamics">Rigid Body</string>
+
+    <string name="mech_m76_title">Coupled mechanical systems</string>
+    <string name="mech_m76_short">Coupled Mass</string>
+    <string name="mech_m76_summary">Two-mass, three-spring coupled oscillator showing normal modes, eigenfrequencies, beating, and energy exchange.</string>
+
+    <string name="mech_m77_title">Coupled pendulums</string>
+    <string name="mech_m77_short">Coupled Pend.</string>
+    <string name="mech_m77_summary">Two pendulums linked by a horizontal spring with symmetric/antisymmetric normal modes and beat transfer.</string>
+
+    <string name="mech_m78_title">Simple pendulum</string>
+    <string name="mech_m78_short">Simple Pend.</string>
+    <string name="mech_m78_summary">Nonlinear Velocity-Verlet pendulum vs small-angle SHM T₀ = 2π√(L/g) with elliptic-integral period correction.</string>
+
+    <string name="mech_m79_title">Physical pendulum</string>
+    <string name="mech_m79_short">Physical Pend.</string>
+    <string name="mech_m79_summary">Rigid-body oscillation satisfying I ≥ m·d² with equivalent simple length L_eq = I/(m·d) and phase-space portrait.</string>
+
+    <string name="mech_m80_title">Compound pendulum</string>
+    <string name="mech_m80_short">Compound Pend.</string>
+    <string name="mech_m80_summary">Reciprocal pivot symmetry of a compound body showing centre of oscillation d₂ = L_eq − d₁ and minimum-period offset.</string>
+
+    <string name="mech_m81_title">Elasticity and deformation</string>
+    <string name="mech_m81_short">Elasticity</string>
+    <string name="mech_m81_summary">Linear isotropic cantilever deflection, axial elongation, and thermal expansion verified for Voigt SPD admissibility.</string>
+
+    <string name="mech_m82_title">Stress and strain</string>
+    <string name="mech_m82_short">Stress/Strain</string>
+    <string name="mech_m82_summary">Symmetric 3D Cauchy stress and infinitesimal strain tensors with principal stresses, von Mises stress, and Mohr circle.</string>
+
+    <string name="mech_m83_title">Young\'s modulus</string>
+    <string name="mech_m83_short">Young\'s E</string>
+    <string name="mech_m83_summary">Uniaxial linear stress-strain response σ = E·ε, axial bar elongation ΔL = FL/(EA), and elastic strain energy.</string>
+
+    <string name="mech_m84_title">Bulk modulus</string>
+    <string name="mech_m84_short">Bulk K</string>
+    <string name="mech_m84_summary">Hydrostatic compression ΔV/V = −ΔP/K with compressibility β = 1/K and Poisson incompressibility limit ν → 0.5.</string>
+
+    <string name="mech_m85_title">Shear modulus</string>
+    <string name="mech_m85_short">Shear G</string>
+    <string name="mech_m85_summary">Circular shaft torsion φ = TL/(GJ) comparing peak shear stress, polar moment J, and torsional stiffness.</string>
+
+    <string name="mech_m86_title">Hooke\'s law</string>
+    <string name="mech_m86_short">Hooke\'s Law</string>
+    <string name="mech_m86_summary">Generalized 3D isotropic Hooke\'s law σ = λ tr(ε)I + 2Gε with inverse round-trip residual and strain energy density.</string>
+
+    <string name="mech_m87_title">Lagrangian mechanics</string>
+    <string name="mech_m87_short">Lagrangian</string>
+    <string name="mech_m87_summary">Euler–Lagrange generalized momenta, forces, and Dormand–Prince 5(4) trajectories for natural mechanical systems.</string>
+
+    <string name="mech_m88_title">Hamiltonian mechanics</string>
+    <string name="mech_m88_short">Hamiltonian</string>
+    <string name="mech_m88_summary">Legendre transform (q, p, H), Hamilton\'s equations, canonical Poisson bracket {q, p} = 1, and phase-space orbit.</string>
+
+    <string name="mech_m89_title">Generalized coordinates</string>
+    <string name="mech_m89_short">Gen. Coords</string>
+    <string name="mech_m89_summary">Planar polar mapping Jacobian, induced kinetic metric tensor M(q), and constrained Atwood Lagrange multiplier λ.</string>
+
+    <string name="mech_m90_title">Principle of least action</string>
+    <string name="mech_m90_short">Least Action</string>
+    <string name="mech_m90_summary">Action integral S[q] = ∫L dt via Simpson 1/3 quadrature comparing classical stationary paths to sinusoidal variations.</string>
+
+    <string name="mech_m91_title">Conservation laws and symmetries</string>
+    <string name="mech_m91_short">Symmetry</string>
+    <string name="mech_m91_summary">Cyclic coordinate test ∂L/∂φ = 0 and Noether invariant tracking for rotational symmetry in a central potential.</string>
+
+    <string name="mech_m92_title">Rigid-body dynamics</string>
+    <string name="mech_m92_short">Rigid Body</string>
+    <string name="mech_m92_summary">3D Euler rotational dynamics with unit-quaternion orientation evolution under optional body-frame torque.</string>
+
+    <!-- CI-5: Branch G — Fundamentals of Gravitation (G1–G3) -->
+    <string name="module_gravitation">Gravitation</string>
+    <string name="home_mod_gravitation_title">Gravitation</string>
+    <string name="home_mod_gravitation_desc">Universal gravitation, fields, potentials, Kepler\'s laws, satellites, transfers, tides, multi-body chaos, precession, galaxies, general relativity, cosmology, solar system, eclipses, rockets, re-entry, and space debris.</string>
+    <string name="home_mod_gravitation_topics">ORBITS · RELATIVITY · COSMOLOGY · SPACEFLIGHT</string>
+    <string name="cd_home_open_gravitation">Open Gravitation workbench</string>
+    <string name="grav_tab_controls">Controls</string>
+    <string name="grav_tab_measurements">Measurements</string>
+    <string name="grav_tab_theory">Theory</string>
+    <string name="grav_reset_defaults">Reset Defaults</string>
+
+    <string name="grav_g1_title">Newton\'s law of universal gravitation</string>
+    <string name="grav_g1_short">Universal Law</string>
+    <string name="grav_g1_summary">Inverse-square gravitational attraction F = Gm₁m₂/r² with CODATA G and doubled-distance scaling check.</string>
+
+    <string name="grav_g2_title">Gravitational force between two bodies</string>
+    <string name="grav_g2_short">Two-Body Force</string>
+    <string name="grav_g2_summary">Interactive 2D vector pair verifying F₁→₂ = −F₂→₁, potential energy U, escape speed, and circular-orbit period.</string>
+
+    <string name="grav_g3_title">Gravitational field</string>
+    <string name="grav_g3_short">Gravity Field</string>
+    <string name="grav_g3_summary">Superposed 2D gravitational vector field g(r) = −GM r̂/r² and scalar potential Φ(r) independent of test mass.</string>
+
+    <!-- CI-6: Branch G — Groups & G4–G23 -->
+    <string name="grav_group_all">All</string>
+    <string name="grav_group_law_field">Laws &amp; Field</string>
+    <string name="grav_group_potential">Potential &amp; Energy</string>
+    <string name="grav_group_spheres">Field Lines &amp; Spheres</string>
+    <string name="grav_group_variation">Gravity Variation</string>
+    <string name="grav_group_kepler">Kepler\'s Laws</string>
+    <string name="grav_group_orbits">Orbital Motion</string>
+    <string name="grav_group_geo">Geostationary</string>
+
+    <string name="grav_g4_title">Gravitational field strength</string>
+    <string name="grav_g4_short">Field Strength</string>
+    <string name="grav_g4_summary">Vector and magnitude field strength g = F/m₀ = −GM r̂/r² (N/kg ≡ m/s²) with inverse-square radial profile.</string>
+
+    <string name="grav_g5_title">Gravitational potential</string>
+    <string name="grav_g5_short">Potential Φ</string>
+    <string name="grav_g5_summary">Negative scalar potential Φ(r) = −GM/r with Φ(∞) = 0, finite-difference gradient check −dΦ/dr = g_r, and escape speed.</string>
+
+    <string name="grav_g6_title">Gravitational potential energy</string>
+    <string name="grav_g6_short">Potential Energy</string>
+    <string name="grav_g6_summary">Two-body potential energy U(r) = −Gm₁m₂/r, external work ΔU between radii, and near-surface mgΔr comparison.</string>
+
+    <string name="grav_g7_title">Gravitational field lines</string>
+    <string name="grav_g7_short">Field Lines</string>
+    <string name="grav_g7_summary">RK2-integrated field streamlines pointing inward toward mass sinks with two-body saddle-point marker.</string>
+
+    <string name="grav_g8_title">Superposition of gravitational fields</string>
+    <string name="grav_g8_short">Superposition</string>
+    <string name="grav_g8_summary">Vector addition g_net = Σgᵢ for up to three masses showing component vectors, cancellation, and null point.</string>
+
+    <string name="grav_g9_title">Gravitational acceleration</string>
+    <string name="grav_g9_short">Accel. g</string>
+    <string name="grav_g9_summary">Surface acceleration g₀ = GM/R² independent of test mass, plus uniform free-fall speed and drop-distance curves.</string>
+
+    <string name="grav_g10_title">Variation of gravity with altitude</string>
+    <string name="grav_g10_short">Altitude g(h)</string>
+    <string name="grav_g10_summary">Exact spherical inverse-square g(h) = g₀/(1+h/R)² compared against low-altitude linear approximation g₀(1−2h/R).</string>
+
+    <string name="grav_g11_title">Variation of gravity with depth</string>
+    <string name="grav_g11_short">Depth g(d)</string>
+    <string name="grav_g11_summary">Uniform-density interior model g(d) = g₀(1−d/R) alongside an idealized 2-layer core/mantle density profile.</string>
+
+    <string name="grav_g12_title">Variation of gravity with latitude</string>
+    <string name="grav_g12_short">Latitude g(φ)</string>
+    <string name="grav_g12_summary">Rotating spherical centrifugal model vs WGS84/IGF oblate ellipsoid reference with plumb-line deflection angle.</string>
+
+    <string name="grav_g13_title">Gravitational shielding misconceptions and field behavior</string>
+    <string name="grav_g13_short">Shielding Myth</string>
+    <string name="grav_g13_summary">Demonstrates why positive-mass barriers always strengthen gravity rather than blocking it, unlike electrostatic shielding.</string>
+
+    <string name="grav_g14_title">Gravitational potential of spherical bodies</string>
+    <string name="grav_g14_short">Sphere Potential</string>
+    <string name="grav_g14_summary">Continuous interior and exterior potential Φ(r) for a uniform solid sphere versus a hollow thin spherical shell.</string>
+
+    <string name="grav_g15_title">Gravitational field inside and outside a uniform sphere</string>
+    <string name="grav_g15_short">Sphere Field</string>
+    <string name="grav_g15_summary">Shell-theorem field g(r) rising linearly inside a solid sphere to surface continuity, versus zero inside a thin shell.</string>
+
+    <string name="grav_g16_title">Kepler\'s first law</string>
+    <string name="grav_g16_short">Kepler 1st</string>
+    <string name="grav_g16_summary">Elliptical planetary orbit r(ν) = p/(1+e cos ν) with primary body at one focus and constant focus-sum r₁+r₂ = 2a.</string>
+
+    <string name="grav_g17_title">Kepler\'s second law</string>
+    <string name="grav_g17_short">Kepler 2nd</string>
+    <string name="grav_g17_summary">Equal-time area sweep wedges near periapsis and apoapsis propagated by EF-7 confirming constant areal velocity dA/dt.</string>
+
+    <string name="grav_g18_title">Kepler\'s third law</string>
+    <string name="grav_g18_short">Kepler 3rd</string>
+    <string name="grav_g18_summary">Harmonic scaling T² = (4π²/GM)a³ across Solar System planets with log-log slope 3/2 and custom orbit marker.</string>
+
+    <string name="grav_g19_title">Circular orbits</string>
+    <string name="grav_g19_short">Circular Orbit</string>
+    <string name="grav_g19_summary">Constant-radius orbit v_c = √(μ/r) verifying centripetal gravity balance, virial energy ratios, and v_esc = √2 v_c.</string>
+
+    <string name="grav_g20_title">Elliptical orbits</string>
+    <string name="grav_g20_short">Elliptical Orbit</string>
+    <string name="grav_g20_summary">Strictly bound ellipse (0 &lt; e &lt; 1) showing periapsis/apoapsis speeds, vis-viva energy conservation, and flight-path angle.</string>
+
+    <string name="grav_g21_title">Orbital velocity</string>
+    <string name="grav_g21_short">Orbital Velocity</string>
+    <string name="grav_g21_summary">Comparison of circular, elliptical, parabolic, and hyperbolic launch speeds versus altitude using EF-7 vis-viva equations.</string>
+
+    <string name="grav_g22_title">Orbital period</string>
+    <string name="grav_g22_short">Orbital Period</string>
+    <string name="grav_g22_summary">Period curve T(a) = 2π√(a³/μ), mean motion, and orbits per day with LEO/MEO/GEO reference markers.</string>
+
+    <string name="grav_g23_title">Geostationary satellites</string>
+    <string name="grav_g23_short">Geostationary</string>
+    <string name="grav_g23_summary">Exact GEO conditions (circular, equatorial, prograde, sidereal day) with sub-satellite ground track distinguishing GEO vs GSO.</string>
+
+    <!-- CI-7: Branch G — Groups & G24–G43 -->
+    <string name="grav_group_sat_families">Satellite Families</string>
+    <string name="grav_group_escape_energy">Escape &amp; Energy</string>
+    <string name="grav_group_transfers">Transfers</string>
+    <string name="grav_group_geom_perturb">Geometry &amp; Perturb.</string>
+    <string name="grav_group_tidal_stability">Tides &amp; Limits</string>
+    <string name="grav_group_lagrange_flyby">Lagrange &amp; Flyby</string>
+    <string name="grav_group_multi_body">Multi-Body</string>
+    <string name="grav_group_chaos_precession">Chaos &amp; Prec.</string>
+    <string name="grav_group_nbody_systems">N-Body &amp; Gal.</string>
+    <string name="grav_group_relativity">Gen. Relativity</string>
+    <string name="grav_group_compact_objects">Compact Obj.</string>
+    <string name="grav_group_cosmology_waves">Waves &amp; Cosmo</string>
+    <string name="grav_group_solar_system">Solar System</string>
+
+    <string name="grav_g24_title">Polar satellites</string>
+    <string name="grav_g24_short">Polar</string>
+    <string name="grav_g24_summary">Near-polar ground track sweeping both poles as Earth rotates, with J₂ Sun-synchronous nodal precession readout.</string>
+
+    <string name="grav_g25_title">Low Earth orbit</string>
+    <string name="grav_g25_short">LEO</string>
+    <string name="grav_g25_summary">LEO altitude regime (160–2,000 km) comparing speed, period, orbital energy, and reference missions (ISS, Hubble, SSO).</string>
+
+    <string name="grav_g26_title">Medium Earth orbit</string>
+    <string name="grav_g26_short">MEO</string>
+    <string name="grav_g26_summary">MEO altitude regime (2,000–35,786 km) covering GNSS constellations (GLONASS, GPS, Galileo) and orbital energy.</string>
+
+    <string name="grav_g27_title">Geosynchronous orbits</string>
+    <string name="grav_g27_short">Geosync</string>
+    <string name="grav_g27_summary">Distinguishes geosynchronous orbits (inclined/eccentric 24 h analemmas) from strictly stationary GEO orbits.</string>
+
+    <string name="grav_g28_title">Escape velocity</string>
+    <string name="grav_g28_short">Escape Speed</string>
+    <string name="grav_g28_summary">Escape velocity v_esc = √(2μ/r) vs circular speed across configurable central bodies and launch altitudes.</string>
+
+    <string name="grav_g29_title">Escape energy</string>
+    <string name="grav_g29_short">Escape Energy</string>
+    <string name="grav_g29_summary">Minimum escape energy μ/r distinguishing mass-independent specific energy ε from total mechanical energy E = mε.</string>
+
+    <string name="grav_g30_title">Orbital energy</string>
+    <string name="grav_g30_short">Orbital Energy</string>
+    <string name="grav_g30_summary">Conic trajectories and energy sign across circular, elliptical (ε &lt; 0), parabolic (ε = 0), and hyperbolic (ε &gt; 0) orbits.</string>
+
+    <string name="grav_g31_title">Transfer orbits</string>
+    <string name="grav_g31_short">Transfers</string>
+    <string name="grav_g31_summary">Comparison of coplanar 2-burn Hohmann vs 3-burn bi-elliptic transfer orbits, Δv budgets, flight times, and energy jumps.</string>
+
+    <string name="grav_g32_title">Hohmann transfers</string>
+    <string name="grav_g32_short">Hohmann</string>
+    <string name="grav_g32_summary">Impulsive coplanar raising and lowering transfers with Δv₁, Δv₂, phase angle, velocities, and ideal propellant fraction.</string>
+
+    <string name="grav_g33_title">Orbital inclination</string>
+    <string name="grav_g33_short">Inclination</string>
+    <string name="grav_g33_summary">3D-projected orbital plane tilted relative to the equator, angular momentum vector h, and plane-change Δv curve.</string>
+
+    <string name="grav_g34_title">Orbital eccentricity</string>
+    <string name="grav_g34_short">Eccentricity</string>
+    <string name="grav_g34_summary">Conic family sharing periapsis r_p from circle (e = 0) through ellipse, parabola (e = 1), and hyperbola (e &gt; 1).</string>
+
+    <string name="grav_g35_title">Orbital perturbations</string>
+    <string name="grav_g35_short">Perturbations</string>
+    <string name="grav_g35_summary">Selectable J₂ oblateness, lunar third-body, and simplified exponential atmospheric drag models propagated via EF-7.</string>
+
+    <string name="grav_g36_title">Tidal forces</string>
+    <string name="grav_g36_short">Tidal Forces</string>
+    <string name="grav_g36_summary">Differential gravitational field across an extended body showing quadrupole stretching and 1/d³ distance scaling.</string>
+
+    <string name="grav_g37_title">Roche limit</string>
+    <string name="grav_g37_short">Roche Limit</string>
+    <string name="grav_g37_summary">Rigid vs fluid analytical Roche limit comparison across density ratios and satellite distance.</string>
+
+    <string name="grav_g38_title">Hill sphere</string>
+    <string name="grav_g38_short">Hill Sphere</string>
+    <string name="grav_g38_summary">Approximate gravitational dominance radius r_H = a(1−e)(m/3M)^(1/3) and eccentricity sweep.</string>
+
+    <string name="grav_g39_title">Lagrange points</string>
+    <string name="grav_g39_short">Lagrange Pts</string>
+    <string name="grav_g39_summary">All five CR3BP equilibria L₁–L₅ over effective potential shading with Routh triangular stability criterion.</string>
+
+    <string name="grav_g40_title">Gravitational slingshot manoeuvres</string>
+    <string name="grav_g40_short">Slingshot</string>
+    <string name="grav_g40_summary">Patched-conic flyby comparing conserved planet-frame |v_∞| with inertial energy gain (behind) or braking (ahead).</string>
+
+    <string name="grav_g41_title">Two-body problem</string>
+    <string name="grav_g41_short">Two-Body</string>
+    <string name="grav_g41_summary">Exact analytical barycentric orbits and reduced-mass formulation with conserved P, L, and Keplerian period.</string>
+
+    <string name="grav_g42_title">Three-body problem</string>
+    <string name="grav_g42_short">Three-Body</string>
+    <string name="grav_g42_summary">Bounded numerical 3-body trajectories comparing symplectic Yoshida-4 vs adaptive DOPRI5 with energy/L diagnostics.</string>
+
+    <string name="grav_g43_title">Restricted three-body problem</string>
+    <string name="grav_g43_short">CR3BP</string>
+    <string name="grav_g43_summary">Rotating synodic frame trajectory with forbidden zero-velocity regions, Lagrange markers, and Jacobi constant conservation.</string>
+    <string name="grav_g44_title">Chaotic orbital dynamics</string>
+    <string name="grav_g44_short">Chaos</string>
+    <string name="grav_g44_summary">Paired Yoshida-4 trajectories comparing initial-condition divergence against step-doubling numerical error and EF-19 Lorenz λ.</string>
+    <string name="grav_g45_title">Precession of orbits</string>
+    <string name="grav_g45_short">Precession</string>
+    <string name="grav_g45_summary">1PN Schwarzschild apsidal advance (Mercury ≈ 42.98″/cy) and EF-7 J₂ nodal/periapsis drift with exaggerated rosette view.</string>
+    <string name="grav_g46_title">N-body gravitational simulation</string>
+    <string name="grav_g46_short">N-Body</string>
+    <string name="grav_g46_summary">Softened multi-body propagation comparing symplectic Yoshida-4/Verlet vs DOPRI5 with energy, P, L, and encounter tracking.</string>
+    <string name="grav_g47_title">Barycentres</string>
+    <string name="grav_g47_short">Barycentres</string>
+    <string name="grav_g47_summary">Exact mass-weighted centre of mass vs geometric midpoint, revealing internal vs external barycentres.</string>
+    <string name="grav_g48_title">Binary star systems</string>
+    <string name="grav_g48_short">Binaries</string>
+    <string name="grav_g48_summary">Coplanar Keplerian binary orbiting the stationary barycentre with shared period and unequal orbital speeds.</string>
+    <string name="grav_g49_title">Star clusters</string>
+    <string name="grav_g49_short">Clusters</string>
+    <string name="grav_g49_summary">Deterministic softened N-body cluster tracking virial ratio 2K/|U|, crossing time, and bound vs escaping stars.</string>
+    <string name="grav_g50_title">Galactic rotation</string>
+    <string name="grav_g50_short">Gal. Rot.</string>
+    <string name="grav_g50_summary">Baryonic Hernquist rotation curve contrasted with EF-20 NFW and pseudo-isothermal dark-matter halo profiles.</string>
+    <string name="grav_g51_title">General relativity fundamentals</string>
+    <string name="grav_g51_short">GR Fund.</string>
+    <string name="grav_g51_summary">Exterior Schwarzschild metric components g_tt and g_rr, gravitational clock slowdown, and weak-field light deflection.</string>
+    <string name="grav_g52_title">Curved spacetime</string>
+    <string name="grav_g52_short">Curvature</string>
+    <string name="grav_g52_summary">Flamm\'s paraboloid constant-t equatorial spatial embedding and radial Schwarzschild effective potential curve.</string>
+    <string name="grav_g53_title">Gravitational time dilation</string>
+    <string name="grav_g53_short">Time Dil.</string>
+    <string name="grav_g53_summary">Exact Schwarzschild clock rate and redshift (EF-13) contrasted directly with special-relativistic kinematic dilation.</string>
+    <string name="grav_g54_title">Gravitational lensing</string>
+    <string name="grav_g54_short">Lensing</string>
+    <string name="grav_g54_summary">Point-mass thin-lens deflection, Einstein ring radius θ_E, split images θ±, and image magnification.</string>
+    <string name="grav_g55_title">Schwarzschild radius</string>
+    <string name="grav_g55_short">r_s Scale</string>
+    <string name="grav_g55_summary">Log-scale comparison of r_s = 2GM/c², photon sphere, and ISCO against physical radii of planets, stars, and black holes.</string>
+    <string name="grav_g56_title">Black holes</string>
+    <string name="grav_g56_short">Black Holes</string>
+    <string name="grav_g56_summary">Non-rotating Schwarzschild black hole with event horizon, photon sphere, ISCO, Hawking temperature, and conceptual disc.</string>
+    <string name="grav_g57_title">Event horizons</string>
+    <string name="grav_g57_short">Horizons</string>
+    <string name="grav_g57_summary">Tipping light cones c·dt/dr and tortoise coordinate r* alongside finite Kretschmann curvature K = 12r_s²/r⁶ across r_s.</string>
+    <string name="grav_g58_title">Neutron stars</string>
+    <string name="grav_g58_short">Neutron ★</string>
+    <string name="grav_g58_summary">Compactness GM/(Rc²), surface redshift, nuclear density ratio, and Buchdahl limit GM/(Rc²) &lt; 4/9 via EF-20 and EF-13.</string>
+    <string name="grav_g59_title">Gravitational waves</string>
+    <string name="grav_g59_short">Grav. Waves</string>
+    <string name="grav_g59_summary">Transverse-traceless plus, cross, and inspiral-chirp strain deforming a 16-particle free-mass ring with explicit amplification.</string>
+    <string name="grav_g60_title">Cosmological expansion</string>
+    <string name="grav_g60_short">Expansion</string>
+    <string name="grav_g60_summary">FLRW scale factor a(t), Hubble rate H(z), age, lookback, CMB temperature, and distance measures via EF-20.</string>
+    <string name="grav_g61_title">Dark matter and its gravitational effects</string>
+    <string name="grav_g61_short">Dark Matter</string>
+    <string name="grav_g61_summary">Enclosed dark-matter halo mass and outer dark-matter fraction sustaining flat galactic rotation speeds.</string>
+    <string name="grav_g62_title">Dark energy and cosmic expansion</string>
+    <string name="grav_g62_short">Dark Energy</string>
+    <string name="grav_g62_summary">Flat ΛCDM expansion compared against matter-only EdS and empty Milne with deceleration parameter q₀ and transition z_acc.</string>
+    <string name="grav_g63_title">Solar system dynamics</string>
+    <string name="grav_g63_short">Solar Sys.</string>
+    <string name="grav_g63_summary">Simplified coplanar barycentric Solar System via EF-7 showing planetary orbits and Jupiter-driven solar CM wobble.</string>
+
+    <!-- CI-9: Space & Astronomical Physics (G64–G75) -->
+    <string name="grav_group_planets_moons">Planets &amp; Moons</string>
+    <string name="grav_group_eclipses_tides">Eclipses &amp; Tides</string>
+    <string name="grav_group_small_bodies_spaceflight">Bodies &amp; Rockets</string>
+    <string name="grav_group_reentry_debris">Transfers &amp; Debris</string>
+
+    <string name="grav_g64_title">Planetary motion</string>
+    <string name="grav_g64_short">Planetary</string>
+    <string name="grav_g64_summary">Heliocentric elliptical planetary orbits via EF-7 compared with an optional Jupiter perturbation run.</string>
+    <string name="grav_g65_title">Moon and natural satellite motion</string>
+    <string name="grav_g65_short">Moons</string>
+    <string name="grav_g65_summary">Mutual two-body barycentric motion for Earth–Moon, Galilean, Titan, and Phobos satellite systems.</string>
+    <string name="grav_g66_title">Lunar and solar eclipses</string>
+    <string name="grav_g66_short">Eclipses</string>
+    <string name="grav_g66_summary">Conical umbra, penumbra, and antumbra geometry classifying total, annular, partial, and penumbral eclipses.</string>
+    <string name="grav_g67_title">Tides and tidal locking</string>
+    <string name="grav_g67_short">Tidal Lock</string>
+    <string name="grav_g67_summary">Differential tidal gradient via EF-7 with lagged bulge torque and synchronous despin timescale estimate.</string>
+    <string name="grav_g68_title">Comets and asteroids</string>
+    <string name="grav_g68_short">Comets/Ast.</string>
+    <string name="grav_g68_summary">Small-body heliocentric orbits contrasting near-circular asteroids and eccentric frost-line-crossing comets.</string>
+    <string name="grav_g69_title">Meteor trajectories</string>
+    <string name="grav_g69_short">Meteors</string>
+    <string name="grav_g69_summary">Bounded atmospheric entry with exponential drag and simple ablation distinguishing meteoroid, meteor, and meteorite.</string>
+    <string name="grav_g70_title">Spacecraft trajectories</string>
+    <string name="grav_g70_short">Spacecraft</string>
+    <string name="grav_g70_summary">Central gravity with selectable J₂ nodal regression, Hohmann raise Δv, and residual atmospheric drag decay.</string>
+    <string name="grav_g71_title">Rocket propulsion fundamentals</string>
+    <string name="grav_g71_short">Propulsion</string>
+    <string name="grav_g71_summary">Thrust, specific impulse, total impulse, and ideal Tsiolkovsky Δv with separate ascent loss estimates.</string>
+    <string name="grav_g72_title">Multi-stage rockets</string>
+    <string name="grav_g72_short">Multi-Stage</string>
+    <string name="grav_g72_summary">Sequential 1–3 stage mass-ratio budgets demonstrating the Δv advantage over an equivalent SSTO vehicle.</string>
+    <string name="grav_g73_title">Interplanetary trajectories</string>
+    <string name="grav_g73_short">Interplanet.</string>
+    <string name="grav_g73_summary">Patched-conic Hohmann mission planning with synodic launch windows, departure C₃, v_∞, and ideal Δv budgets.</string>
+    <string name="grav_g74_title">Re-entry dynamics</string>
+    <string name="grav_g74_short">Re-entry</string>
+    <string name="grav_g74_summary">Ballistic atmospheric entry profiles tracking deceleration g-load and Sutton–Graves stagnation heat-flux indicator.</string>
+    <string name="grav_g75_title">Space debris and collision modelling</string>
+    <string name="grav_g75_short">Debris/Pc</string>
+    <string name="grav_g75_summary">Relative conjunction geometry via EF-7 and simplified 2D-Gaussian collision probability P_c screening.</string>
+
+    <!-- CI-9–CI-12: Fluid Mechanics Workbench (F-A F1–F16, F-B F17–F34, F-C F35–F49, F-D F50–F59, F-E F60–F68) -->
+    <string name="module_fluids">Fluids</string>
+    <string name="home_mod_fluids_title">Fluids</string>
+    <string name="home_mod_fluids_desc">Complete Fluid Mechanics bench (F1–F79): hydrostatics, buoyancy, Bernoulli, Navier–Stokes, viscosity, turbulence, surface tension, potential flow, supersonic &amp; hypersonic shocks, cavitation, instabilities, CFD, multiphase, FSI, shallow water, open channels, and hydraulic jumps.</string>
+    <string name="home_mod_fluids_topics">HYDROSTATICS · POTENTIAL FLOW · CFD · OPEN CHANNELS</string>
+    <string name="cd_home_open_fluids">Open Fluids workbench</string>
+
+    <string name="fluid_tab_controls">Controls</string>
+    <string name="fluid_tab_measurements">Metrics</string>
+    <string name="fluid_tab_theory">Theory</string>
+    <string name="fluid_group_all">All</string>
+    <string name="fluid_group_matter_density">Matter &amp; Density</string>
+    <string name="fluid_group_pressure_hydrostatics">Hydrostatics</string>
+    <string name="fluid_group_pascal_hydraulics">Pascal &amp; Press</string>
+
+    <string name="fluid_f1_title">States of matter and fluids</string>
+    <string name="fluid_f1_short">Matter/Fluids</string>
+    <string name="fluid_f1_summary">Compares solid elastic shear resistance against liquid and gas continuous flow and compressibility β = 1/K.</string>
+    <string name="fluid_f2_title">Density</string>
+    <string name="fluid_f2_short">Density</string>
+    <string name="fluid_f2_summary">Mass-to-volume density ρ = m/V with unit conversions and optional linear depth stratification.</string>
+    <string name="fluid_f3_title">Relative density</string>
+    <string name="fluid_f3_short">Rel. Density</string>
+    <string name="fluid_f3_summary">Dimensionless ratio RD = ρ/ρ_ref comparing samples against selectable reference fluids to predict flotation.</string>
+    <string name="fluid_f4_title">Pressure</string>
+    <string name="fluid_f4_short">Pressure</string>
+    <string name="fluid_f4_summary">Normal force per unit area P = F/A separating gauge from absolute pressure across SI, bar, atm, and psi.</string>
+    <string name="fluid_f5_title">Hydrostatic pressure</string>
+    <string name="fluid_f5_short">Hydrostatic</string>
+    <string name="fluid_f5_summary">Multi-layer static fluid column pressure P(h) = P₀ + Σρᵢghᵢ computed via EF-8 FluidMechanicsEngine.</string>
+    <string name="fluid_f6_title">Pressure variation with depth</string>
+    <string name="fluid_f6_short">P(h) Compare</string>
+    <string name="fluid_f6_summary">Side-by-side comparison of gauge and absolute pressure variation with depth reusing the F5 hydrostatic solver.</string>
+    <string name="fluid_f7_title">Pascal\'s law</string>
+    <string name="fluid_f7_short">Pascal\'s Law</string>
+    <string name="fluid_f7_summary">Uniform pressure transmission ΔP = F₁/A₁ across an enclosed fluid with conserved displaced volume A₁d₁ = A₂d₂.</string>
+    <string name="fluid_f8_title">Hydraulic press</string>
+    <string name="fluid_f8_short">Hydraulic Press</string>
+    <string name="fluid_f8_summary">Multi-stroke hydraulic press comparing IMA, AMA, cumulative lift, and work conservation by reusing F7.</string>
+
+    <string name="fluid_group_atmos_manometers">Atmosphere &amp; Manometers</string>
+    <string name="fluid_group_buoyancy_stability">Buoyancy &amp; Stability</string>
+    <string name="fluid_group_flow_kinematics_regimes">Flow Kinematics &amp; Regimes</string>
+    <string name="fluid_group_flow_conservation_bernoulli">Conservation &amp; Bernoulli</string>
+
+    <string name="fluid_f9_title">Atmospheric pressure</string>
+    <string name="fluid_f9_short">Atmosphere</string>
+    <string name="fluid_f9_summary">1976 U.S. Standard Atmosphere profile P(h), T(h), and ρ(h) from 0–20 km cross-checked with EF-8 variable-density hydrostatics.</string>
+    <string name="fluid_f10_title">Manometers</string>
+    <string name="fluid_f10_short">Manometers</string>
+    <string name="fluid_f10_summary">U-tube, differential, inclined, and multi-fluid manometers via EF-8 with explicit upward-positive Δz sign convention.</string>
+    <string name="fluid_f11_title">Buoyancy</string>
+    <string name="fluid_f11_short">Buoyancy</string>
+    <string name="fluid_f11_summary">Upward buoyant force F_b = ρ_f g V_sub versus body weight W with net vertical force and equilibrium state.</string>
+    <string name="fluid_f12_title">Archimedes\' principle</string>
+    <string name="fluid_f12_short">Archimedes</string>
+    <string name="fluid_f12_summary">Verifies F_b = W_displaced = (ρ_f V_sub) g directly by reusing the F11 EF-8 buoyancy solver.</string>
+    <string name="fluid_f13_title">Floating and sinking</string>
+    <string name="fluid_f13_short">Float / Sink</string>
+    <string name="fluid_f13_summary">Density ratio ρ_obj/ρ_f predicting floating draft fraction, neutral buoyancy, or sinking acceleration via F11.</string>
+    <string name="fluid_f14_title">Apparent weight in fluids</string>
+    <string name="fluid_f14_short">Apparent Wt.</string>
+    <string name="fluid_f14_summary">Scale reading W_app = max(0, W_true − F_b) compared against true air weight and displaced fluid mass via F11.</string>
+    <string name="fluid_f15_title">Centre of buoyancy</string>
+    <string name="fluid_f15_short">Centre B</string>
+    <string name="fluid_f15_summary">Centroid B of displaced volume for a wall-sided hull showing lateral shift Δx_B ≈ BM tanθ under heel angle θ.</string>
+    <string name="fluid_f16_title">Stability of floating bodies</string>
+    <string name="fluid_f16_short">Stability (GM)</string>
+    <string name="fluid_f16_summary">Metacentric height GM = BM − BG and small-angle righting moment M_R = W·GM·sinθ reusing F15.</string>
+
+    <string name="fluid_f17_title">Streamlines</string>
+    <string name="fluid_f17_short">Streamlines</string>
+    <string name="fluid_f17_summary">Instantaneous 2D potential-flow curves tangent to v(r,t₀) traced with Dormand–Prince 5(4) via EF-8.</string>
+    <string name="fluid_f18_title">Pathlines</string>
+    <string name="fluid_f18_short">Pathlines</string>
+    <string name="fluid_f18_summary">Lagrangian particle trajectories dx/dt = v(x,t) integrated with RK4 in a time-dependent 2D velocity field.</string>
+    <string name="fluid_f19_title">Streaklines</string>
+    <string name="fluid_f19_short">Streaklines</string>
+    <string name="fluid_f19_summary">Dye locus emitted sequentially from a fixed nozzle compared against pathline and instantaneous streamline.</string>
+    <string name="fluid_f20_title">Steady and unsteady flow</string>
+    <string name="fluid_f20_short">Steady/Unst.</string>
+    <string name="fluid_f20_summary">Separates local acceleration ∂v/∂t from convective acceleration (v·∇)v at a fixed Eulerian probe point.</string>
+    <string name="fluid_f21_title">Laminar flow</string>
+    <string name="fluid_f21_short">Laminar</string>
+    <string name="fluid_f21_summary">Parabolic Hagen–Poiseuille velocity profile u(r) = 2U(1−r²/R²), Darcy factor f = 64/Re, and pressure drop.</string>
+    <string name="fluid_f22_title">Turbulent flow</string>
+    <string name="fluid_f22_short">Turbulent</string>
+    <string name="fluid_f22_summary">Blunted 1/7-power mean profile and Colebrook–White friction factor with illustrative bounded fluctuations (non-CFD).</string>
+    <string name="fluid_f23_title">Compressible flow</string>
+    <string name="fluid_f23_short">Compressible</string>
+    <string name="fluid_f23_summary">1D ideal-gas isentropic stagnation ratios and Rankine–Hugoniot normal shock jumps via EF-8.</string>
+    <string name="fluid_f24_title">Incompressible flow</string>
+    <string name="fluid_f24_short">Incompress.</string>
+    <string name="fluid_f24_summary">Evaluates gas density variation and weak liquid compressibility against the M ≤ 0.3 incompressibility criterion.</string>
+    <string name="fluid_f25_title">Equation of continuity</string>
+    <string name="fluid_f25_short">Continuity</string>
+    <string name="fluid_f25_summary">Control-volume mass conservation ρ₁A₁v₁ = ρ₂A₂v₂ across contracting or expanding sections via EF-8.</string>
+    <string name="fluid_f26_title">Volume flow rate</string>
+    <string name="fluid_f26_short">Vol. Flow Q</string>
+    <string name="fluid_f26_summary">Area-averaged discharge Q = A·v_mean with circular or rectangular ducts and SI, L/s, L/min, and m³/h conversions.</string>
+    <string name="fluid_f27_title">Mass flow rate</string>
+    <string name="fluid_f27_short">Mass Flow ṁ</string>
+    <string name="fluid_f27_summary">Compares conserved mass flow ṁ = ρQ across density shifts where volumetric flow Q₁ ≠ Q₂.</string>
+    <string name="fluid_f28_title">Bernoulli\'s principle</string>
+    <string name="fluid_f28_short">Bernoulli</string>
+    <string name="fluid_f28_summary">Tracks pressure, velocity, and elevation heads along a streamline with optional viscous head loss h_L via EF-8.</string>
+
+    <string name="fluid_group_venturi_efflux_pitot">Venturi, Efflux &amp; Pitot</string>
+    <string name="fluid_group_euler_navier_stokes">Euler &amp; Navier–Stokes</string>
+    <string name="fluid_group_viscosity_rheology">Viscosity &amp; Rheology</string>
+    <string name="fluid_group_pipe_flow_drag">Pipe Flow &amp; Drag</string>
+    <string name="fluid_group_boundary_layer_separation">Boundary Layers &amp; Skin</string>
+
+    <string name="fluid_f29_title">Venturi effect</string>
+    <string name="fluid_f29_short">Venturi</string>
+    <string name="fluid_f29_summary">Horizontal converging–diverging throat pressure drop, diffuser recovery, discharge coefficient C_d, and cavitation margin via EF-8.</string>
+    <string name="fluid_f30_title">Torricelli\'s theorem</string>
+    <string name="fluid_f30_short">Torricelli</string>
+    <string name="fluid_f30_summary">Tank efflux speed v = C_v√(2gh) comparing ideal vs C_v, C_c, and C_d jet trajectories and drain times via EF-8.</string>
+    <string name="fluid_f31_title">Dynamic pressure</string>
+    <string name="fluid_f31_short">Dyn. Press.</string>
+    <string name="fluid_f31_summary">Decomposes stagnation pressure P₀ = P_s + ½ρv² into static and dynamic components with low-Mach compressibility check.</string>
+    <string name="fluid_f32_title">Pitot tube</string>
+    <string name="fluid_f32_short">Pitot Tube</string>
+    <string name="fluid_f32_summary">Infers flow speed v = √[2(P₀ − P_s)/ρ] from Pitot-static pressure difference and equivalent mmH₂O head via EF-8.</string>
+    <string name="fluid_f33_title">Euler\'s equation of fluid motion</string>
+    <string name="fluid_f33_short">Euler Eq.</string>
+    <string name="fluid_f33_summary">Steady inviscid 1D momentum balance comparing inertial acceleration, pressure gradient −∇p, and body force ρg_s.</string>
+    <string name="fluid_f34_title">Navier–Stokes equations</string>
+    <string name="fluid_f34_short">Navier–Stokes</string>
+    <string name="fluid_f34_summary">1D exact Couette–Poiseuille viscous term balance and bounded 11×11 ω–ψ lid-driven cavity benchmark via EF-8.</string>
+
+    <string name="fluid_f35_title">Viscosity</string>
+    <string name="fluid_f35_short">Viscosity</string>
+    <string name="fluid_f35_summary">Parallel-plate Couette shear flow illustrating internal viscous resistance, linear velocity gradient, and shear force F = τA.</string>
+    <string name="fluid_f36_title">Dynamic viscosity</string>
+    <string name="fluid_f36_short">Dyn. Visc. μ</string>
+    <string name="fluid_f36_summary">Relates shear stress to velocity gradient τ = μ(du/dy) with Pa·s, Poise, and cP conversions across reference fluids.</string>
+    <string name="fluid_f37_title">Kinematic viscosity</string>
+    <string name="fluid_f37_short">Kin. Visc. ν</string>
+    <string name="fluid_f37_summary">Computes momentum diffusivity ν = μ/ρ in m²/s, St, and cSt, showing why air has higher ν than water.</string>
+    <string name="fluid_f38_title">Newtonian fluids</string>
+    <string name="fluid_f38_short">Newtonian</string>
+    <string name="fluid_f38_summary">Demonstrates constant viscosity μ(γ̇) producing a strictly linear shear stress versus shear rate curve via EF-8.</string>
+    <string name="fluid_f39_title">Non-Newtonian fluids</string>
+    <string name="fluid_f39_short">Non-Newtonian</string>
+    <string name="fluid_f39_summary">Compares shear-thinning, shear-thickening, Bingham plastic, and Herschel–Bulkley τ(γ̇) and apparent viscosity curves.</string>
+    <string name="fluid_f40_title">Poiseuille\'s law</string>
+    <string name="fluid_f40_short">Poiseuille</string>
+    <string name="fluid_f40_summary">Laminar pipe discharge Q = πR⁴ΔP/(8μL) emphasizing R⁴ sensitivity and hydraulic resistance R_h via EF-8.</string>
+    <string name="fluid_f41_title">Hagen–Poiseuille flow</string>
+    <string name="fluid_f41_short">Hagen–Pois.</string>
+    <string name="fluid_f41_summary">Parabolic velocity profile u(r) = 2U(1−r²/R²) paired with linear shear stress τ(r) and wall shear τ_w via EF-8.</string>
+    <string name="fluid_f42_title">Stokes\' law</string>
+    <string name="fluid_f42_short">Stokes\' Law</string>
+    <string name="fluid_f42_summary">Creeping sphere drag F_d = 6πμRv compared against Schiller–Naumann with Re_d > 0.5 validity warning via EF-8.</string>
+    <string name="fluid_f43_title">Terminal velocity in fluids</string>
+    <string name="fluid_f43_short">Terminal v_t</string>
+    <string name="fluid_f43_summary">Force balance for settling or rising spheres showing analytic relaxation v(t) toward Stokes terminal speed v_t.</string>
+    <string name="fluid_f44_title">Reynolds number</string>
+    <string name="fluid_f44_short">Reynolds Re</string>
+    <string name="fluid_f44_summary">Inertial-to-viscous ratio Re = ρvL/μ classified against geometry-specific thresholds for pipe, flat plate, and sphere.</string>
+    <string name="fluid_f45_title">Drag coefficient</string>
+    <string name="fluid_f45_short">Drag C_D</string>
+    <string name="fluid_f45_summary">Drag force F_D = ½ρv²AC_D and C_D(Re) comparison across sphere, disk, cylinder, and streamlined body.</string>
+    <string name="fluid_f46_title">Boundary layers</string>
+    <string name="fluid_f46_short">Bound. Layer</string>
+    <string name="fluid_f46_summary">Flat-plate laminar Blasius vs turbulent 1/7-power velocity profiles and thickness growth δ(x) via EF-8.</string>
+    <string name="fluid_f47_title">Flow separation</string>
+    <string name="fluid_f47_short">Separation</string>
+    <string name="fluid_f47_summary">Illustrative adverse-pressure-gradient profiles showing wall-shear drop, inflection point, and reverse flow (non-CFD).</string>
+    <string name="fluid_f48_title">Skin friction</string>
+    <string name="fluid_f48_short">Skin Friction</string>
+    <string name="fluid_f48_summary">Local and average flat-plate skin-friction coefficients C_f, wall shear τ_w, and drag per unit span via EF-8.</string>
+
+    <string name="fluid_group_turbulence_vortices">Turbulence &amp; Vortices</string>
+    <string name="fluid_group_surface_tension_energy">Surface Tension &amp; Films</string>
+    <string name="fluid_group_wetting_capillarity">Wetting &amp; Capillarity</string>
+    <string name="fluid_group_vorticity_potential">Vorticity &amp; Potential</string>
+    <string name="fluid_group_aerodynamic_forces">Lift, Magnus &amp; Wings</string>
+    <string name="fluid_group_compressible_supersonic">Shocks &amp; Supersonic</string>
+
+    <string name="fluid_f49_title">Turbulence and vortices</string>
+    <string name="fluid_f49_short">Turb/Vortex</string>
+    <string name="fluid_f49_summary">Contrasts a laminar Rankine vortex against illustrative turbulent coherent eddies with bounded harmonic fluctuations (non-CFD).</string>
+
+    <string name="fluid_f50_title">Surface tension</string>
+    <string name="fluid_f50_short">Surf. Tension</string>
+    <string name="fluid_f50_summary">Interfacial force per unit length γ = F/L and temperature sensitivity across water, soap, ethanol, oil, and mercury.</string>
+    <string name="fluid_f51_title">Surface energy</string>
+    <string name="fluid_f51_short">Surf. Energy</string>
+    <string name="fluid_f51_summary">Work ΔE = γ·ΔA required to enlarge droplet (single-interface) versus bubble/film (two-interface) surface area.</string>
+    <string name="fluid_f52_title">Cohesion and adhesion</string>
+    <string name="fluid_f52_short">Coh/Adh</string>
+    <string name="fluid_f52_summary">Balances liquid–liquid cohesion against liquid–solid adhesion to switch between concave wetting and convex non-wetting.</string>
+    <string name="fluid_f53_title">Contact angle</string>
+    <string name="fluid_f53_short">Contact θ</string>
+    <string name="fluid_f53_summary">Young\'s equilibrium equation cos θ = (γ_SV − γ_SL)/γ_LV classifying hydrophilic, neutral, and hydrophobic surfaces.</string>
+    <string name="fluid_f54_title">Capillary rise and depression</string>
+    <string name="fluid_f54_short">Capillary h</string>
+    <string name="fluid_f54_summary">Jurin\'s law h = 2γ cosθ/(ρgr) with Bond number Bo validity check for wetting rise and non-wetting depression.</string>
+    <string name="fluid_f55_title">Meniscus formation</string>
+    <string name="fluid_f55_short">Meniscus</string>
+    <string name="fluid_f55_summary">Spherical-cap equilibrium curvature R_m = r/cosθ distinguishing concave, flat, and convex menisci.</string>
+    <string name="fluid_f56_title">Excess pressure inside liquid drops</string>
+    <string name="fluid_f56_short">Drop ΔP</string>
+    <string name="fluid_f56_summary">Single-interface Young–Laplace excess pressure ΔP = 2γ/r contrasted against same-radius soap bubbles.</string>
+    <string name="fluid_f57_title">Excess pressure inside soap bubbles</string>
+    <string name="fluid_f57_short">Bubble ΔP</string>
+    <string name="fluid_f57_summary">Two-interface Young–Laplace excess pressure ΔP = 4γ/r (inner + outer surfaces), double that of a drop.</string>
+    <string name="fluid_f58_title">Soap films</string>
+    <string name="fluid_f58_short">Soap Films</string>
+    <string name="fluid_f58_summary">Two-surface wire-frame tension force F = 2γL, stretching work W = 2γLΔx, and total film energy E = 2γA.</string>
+    <string name="fluid_f59_title">Capillary action in tubes</string>
+    <string name="fluid_f59_short">Cap. Tubes</string>
+    <string name="fluid_f59_summary">Side-by-side comparison of two capillary radii confirming inverse-bore Jurin scaling h_A/h_B = r_B/r_A.</string>
+
+    <string name="fluid_f60_title">Vorticity</string>
+    <string name="fluid_f60_short">Vorticity</string>
+    <string name="fluid_f60_summary">Local 2D rotation ω_z = ∂v/∂x − ∂u/∂y across free vortex, solid-body rotation, shear, and uniform flows via EF-8.</string>
+    <string name="fluid_f61_title">Circulation</string>
+    <string name="fluid_f61_short">Circulation</string>
+    <string name="fluid_f61_summary">Closed CCW contour integral Γ = ∮u·ds via EF-8 adaptive Simpson quadrature cross-checked with Stokes\' theorem.</string>
+    <string name="fluid_f62_title">Irrotational and rotational flow</string>
+    <string name="fluid_f62_short">Rot/Irrot</string>
+    <string name="fluid_f62_summary">Compares irrotational free vortex (ω = 0 outside core, Γ ≠ 0) with rotational solid-body spin (ω = 2Ω).</string>
+    <string name="fluid_f63_title">Potential flow</string>
+    <string name="fluid_f63_short">Potential φ/ψ</string>
+    <string name="fluid_f63_summary">2D inviscid superposition of uniform stream, source, sink, doublet, and vortex solving ∇²φ = ∇²ψ = 0 via EF-8.</string>
+    <string name="fluid_f64_title">Lift and drag</string>
+    <string name="fluid_f64_short">Lift &amp; Drag</string>
+    <string name="fluid_f64_summary">Decomposes aerodynamic resultant into lift L (⊥ flow) and drag D (∥ flow) from C_L, C_D, and ½ρv²A via EF-8.</string>
+    <string name="fluid_f65_title">Magnus effect</string>
+    <string name="fluid_f65_short">Magnus</string>
+    <string name="fluid_f65_summary">Idealized rotating-cylinder Kutta–Joukowski transverse force L\' = ρUΓ_cw showing spin direction via EF-8.</string>
+    <string name="fluid_f66_title">Aerofoil and wing dynamics</string>
+    <string name="fluid_f66_short">Aerofoil</string>
+    <string name="fluid_f66_summary">Educational thin-aerofoil polar C_L(α), Prandtl finite-wing induced drag, L/D, and stall above α = 14° (not design CFD).</string>
+    <string name="fluid_f67_title">Shock waves in compressible fluids</string>
+    <string name="fluid_f67_short">Normal Shock</string>
+    <string name="fluid_f67_summary">Rankine–Hugoniot normal-shock jumps across M₁ ≥ 1 including M₂, P₂/P₁, T₂/T₁, and entropy rise Δs/R via EF-8.</string>
+    <string name="fluid_f68_title">Supersonic flow</string>
+    <string name="fluid_f68_short">Supersonic</string>
+    <string name="fluid_f68_summary">1D isentropic ideal-gas ratios and Mach cone half-angle μ = arcsin(1/M) for M ≥ 1 via EF-8.</string>
+    <!-- CI-13 Fluid Mechanics F69–F79 -->
+    <string name="fluid_group_high_speed_cavitation">Hypersonic &amp; Cavitation</string>
+    <string name="fluid_group_instabilities">Fluid Instabilities</string>
+    <string name="fluid_group_cfd_multiphase_fsi">CFD, Multiphase &amp; FSI</string>
+    <string name="fluid_group_open_channel_hydraulics">Open Channels &amp; Jumps</string>
+    <string name="fluid_f69_title">Hypersonic flow</string>
+    <string name="fluid_f69_short">Hypersonic</string>
+    <string name="fluid_f69_summary">Ideal-gas hypersonic regime, stagnation &amp; recovery temperatures, EF-8 normal shock, and illustrative Sutton–Graves heating.</string>
+    <string name="fluid_f70_title">Cavitation</string>
+    <string name="fluid_f70_short">Cavitation</string>
+    <string name="fluid_f70_summary">Venturi local-pressure dip versus vapor pressure P_v and EF-8 cavitation number σ inception check.</string>
+    <string name="fluid_f71_title">Fluid instabilities</string>
+    <string name="fluid_f71_short">Instabilities</string>
+    <string name="fluid_f71_summary">Illustrative linear normal-mode growth/decay separating stable, marginal, and unstable regimes.</string>
+    <string name="fluid_f72_title">Rayleigh–Taylor instability</string>
+    <string name="fluid_f72_short">Rayleigh–Taylor</string>
+    <string name="fluid_f72_summary">Heavy-over-light linear Atwood-number instability with surface-tension cutoff wavenumber k_c.</string>
+    <string name="fluid_f73_title">Kelvin–Helmholtz instability</string>
+    <string name="fluid_f73_short">Kelvin–Helmholtz</string>
+    <string name="fluid_f73_summary">Two-layer velocity shear linear threshold ΔU_crit with gravity and surface-tension stabilization.</string>
+    <string name="fluid_f74_title">Computational fluid dynamics (CFD)</string>
+    <string name="fluid_f74_short">2D CFD Cavity</string>
+    <string name="fluid_f74_summary">Bounded 2D ω–ψ lid-driven cavity benchmark reusing EF-5 Poisson2DSolver with CFL and residual history.</string>
+    <string name="fluid_f75_title">Multiphase flow</string>
+    <string name="fluid_f75_short">Multiphase</string>
+    <string name="fluid_f75_summary">Gas–liquid, liquid–liquid, and solid–fluid drift-flux mixture density, slip velocity, and Bond indicator.</string>
+    <string name="fluid_f76_title">Fluid-structure interaction</string>
+    <string name="fluid_f76_short">FSI</string>
+    <string name="fluid_f76_summary">Reduced-order 1-DOF RK4 model contrasting one-way versus two-way aerodynamic damping.</string>
+    <string name="fluid_f77_title">Shallow-water equations</string>
+    <string name="fluid_f77_short">Shallow Water</string>
+    <string name="fluid_f77_summary">1D conservative finite-volume Rusanov dam-break transient with CFL restriction and mass conservation check.</string>
+    <string name="fluid_f78_title">Open-channel flow</string>
+    <string name="fluid_f78_short">Open Channel</string>
+    <string name="fluid_f78_summary">Steady uniform Manning flow via EF-8 comparing rectangular vs 1:1 trapezoidal normal depth and Froude regime.</string>
+    <string name="fluid_f79_title">Hydraulic jumps</string>
+    <string name="fluid_f79_short">Hydraulic Jump</string>
+    <string name="fluid_f79_summary">Rectangular Bélanger momentum jump from supercritical Fr₁ &gt; 1 to subcritical Fr₂ with irreversible head loss.</string>
+    <!-- CI-13 Oscillations W1–W4, W6–W9 (W5 reuses SHM) -->
+    <string name="osc_mode_periodic_motion">Periodic motion</string>
+    <string name="osc_sum_periodic_motion">Compares harmonic sine (SHM) with triangle, square, and sawtooth periodic waves repeating every period T.</string>
+    <string name="osc_mode_oscillatory_motion">Oscillatory motion</string>
+    <string name="osc_sum_oscillatory_motion">To-and-fro restoring motion about equilibrium comparing linear SHM with anharmonic springs.</string>
+    <string name="osc_mode_amp_period_freq">Amplitude, period and frequency</string>
+    <string name="osc_sum_amp_period_freq">Unit-aware relations A, T (s/ms), f = 1/T (Hz), and ω = 2πf (rad/s) with live waveform markers.</string>
+    <string name="osc_mode_ang_freq_phase">Angular frequency and phase</string>
+    <string name="osc_sum_ang_freq_phase">Compares two oscillations with wrapped phase difference Δφ in [−π, π] and lead/lag indicator.</string>
+    <string name="osc_mode_shm_displacement">Displacement in SHM</string>
+    <string name="osc_sum_shm_displacement">Position x(t) = A cos(ωt + φ) with equilibrium and extreme-position markers via OscillationEngine.</string>
+    <string name="osc_mode_shm_velocity">Velocity in SHM</string>
+    <string name="osc_sum_shm_velocity">Velocity v(t) = −Aω sin(ωt + φ) and v² = ω²(A² − x²) identity check via OscillationEngine.</string>
+    <string name="osc_mode_shm_acceleration">Acceleration in SHM</string>
+    <string name="osc_sum_shm_acceleration">Acceleration a(t) = −ω²x(t) demonstrating exact antiphase restoring acceleration via OscillationEngine.</string>
+    <string name="osc_mode_shm_force">Force in SHM</string>
+    <string name="osc_sum_shm_force">Linear Hooke restoring force F = −kx = −mω²x with F–x line and assumption limits.</string>
+    <!-- CI-14 Oscillations W10–W39 (16 new; 14 reused) -->
+    <string name="osc_mode_shm_energy">Energy in SHM</string>
+    <string name="osc_sum_shm_energy">Tracks kinetic energy K, potential energy U, and constant total mechanical energy E = ½kA².</string>
+    <string name="osc_mode_mass_spring_systems">Mass-spring systems</string>
+    <string name="osc_sum_mass_spring_systems">Single, series, and parallel ideal Hooke springs comparing k_eff and period T = 2π√(m/k_eff).</string>
+    <string name="osc_mode_vertical_spring">Vertical spring oscillations</string>
+    <string name="osc_sum_vertical_spring">Static gravity sag x_eq = mg/k demonstrating period invariance with respect to gravity g.</string>
+    <string name="osc_mode_underdamped_oscillations">Underdamped oscillations</string>
+    <string name="osc_sum_underdamped_oscillations">Light viscous damping (0 &lt; ζ &lt; 1) showing decaying sinusoid and exponential ±Ae^(−γt) envelope.</string>
+    <string name="osc_mode_critically_damped_motion">Critically damped motion</string>
+    <string name="osc_sum_critically_damped_motion">Threshold damping ζ = 1 giving the fastest non-oscillatory return compared with ζ = 0.5 and 1.8.</string>
+    <string name="osc_mode_overdamped_motion">Overdamped motion</string>
+    <string name="osc_sum_overdamped_motion">Heavy viscous damping (ζ &gt; 1) with two real negative characteristic roots and sluggish decay.</string>
+    <string name="osc_mode_logarithmic_decrement">Logarithmic decrement</string>
+    <string name="osc_sum_logarithmic_decrement">Measures δ = ln(x_n/x_{n+1}) across peaks and recovers damping ratio ζ = δ/√(4π² + δ²).</string>
+    <string name="osc_mode_quality_factor">Quality factor</string>
+    <string name="osc_sum_quality_factor">Connects oscillator sharpness Q = ω₀/(2γ) = 1/(2ζ) to bandwidth Δω and energy lost per cycle.</string>
+    <string name="osc_mode_resonance_curves">Resonance curves</string>
+    <string name="osc_sum_resonance_curves">Steady-state amplitude sweep comparing active damping with low and heavy damping curves.</string>
+    <string name="osc_mode_forced_phase_difference">Phase difference in forced oscillations</string>
+    <string name="osc_sum_forced_phase_difference">Steady-state phase lag δ(ω) = atan2(bω, k − mω²) crossing exactly 90° at ω = ω₀.</string>
+    <string name="osc_mode_mechanical_impedance">Mechanical impedance</string>
+    <string name="osc_sum_mechanical_impedance">Complex velocity impedance Z(ω) = b + i(mω − k/ω) with minimum |Z| and peak P_avg at resonance.</string>
+    <string name="osc_mode_parametric_resonance">Parametric resonance</string>
+    <string name="osc_sum_parametric_resonance">Damped Mathieu equation RK4 response with Floquet monodromy stability and Ince–Strutt tongue grid.</string>
+    <string name="osc_mode_nonlinear_oscillations">Nonlinear oscillations</string>
+    <string name="osc_sum_nonlinear_oscillations">Anharmonic cubic restoring force showing amplitude-dependent period T(A) via Velocity Verlet.</string>
+    <string name="osc_mode_duffing_oscillator">Duffing oscillator</string>
+    <string name="osc_sum_duffing_oscillator">Forced damped hardening, softening, and double-well Duffing phase portraits and potential U(x).</string>
+    <string name="osc_mode_chaotic_oscillations">Chaotic oscillations</string>
+    <string name="osc_sum_chaotic_oscillations">Illustrative double-well Duffing Poincaré section and dual-trajectory sensitivity diagnostic.</string>
+    <string name="osc_mode_progressive_waves">Progressive waves</string>
+    <string name="osc_sum_progressive_waves">Traveling wave crest propagation versus local particle speed with two-probe phase lag Δφ.</string>
+    <!-- CI-15 Oscillations W40–W41 (W42–W69 reused unchanged) -->
+    <string name="osc_mode_wave_speed">Wave speed</string>
+    <string name="osc_sum_wave_speed">Compares taut string √(T/μ), shallow water √(gh), and dry air √(γRT/M) wave speeds with travel time t = d/v.</string>
+    <string name="osc_mode_wavelength_frequency">Wavelength and frequency</string>
+    <string name="osc_sum_wavelength_frequency">Explores v = fλ = ω/k across fixed-speed, fixed-wavelength, and fixed-frequency modes with λ–f hyperbola.</string>
+    <!-- CI-16 Oscillations W70, W84, W96 (other 27 in W70–W99 reused unchanged) -->
+    <string name="osc_mode_acoustic_beats">Beats in sound</string>
+    <string name="osc_sum_acoustic_beats">Audible two-tone beats showing f_beat = |f₁ − f₂|, carrier envelope, and roughness transition.</string>
+    <string name="osc_mode_acoustic_interference">Acoustic interference</string>
+    <string name="osc_sum_acoustic_interference">Two-speaker coherent vs. incoherent SPL interference in 20 °C air with path difference and null zones.</string>
+    <string name="osc_mode_mechanical_dispersion">Mechanical wave dispersion</string>
+    <string name="osc_sum_mechanical_dispersion">Compares stiff-string, deep-water, waveguide, and nondispersive ω(k), v_p(k), and v_g(k) branches.</string>
+
+    <!-- CI-17 & CI-18 Electrostatics Precision Bench (E1–E14, E17–E43, E45–E59; E15, E16 & E44 reused in EM sandbox) -->
+    <string name="module_electrostatics">Electrostatics</string>
+    <string name="home_mod_electrostatics_title">Electrostatics</string>
+    <string name="home_mod_electrostatics_desc">Electric charge, Coulomb\'s law, dipoles, Gauss\'s law, potential, equipotentials, conductors, shielding, dielectrics, and capacitors (E1–E59).</string>
+    <string name="home_mod_electrostatics_topics">CHARGE · GAUSS · POTENTIAL · CAPACITORS</string>
+    <string name="cd_home_open_electrostatics">Open Electrostatics workbench</string>
+
+    <string name="electro_tab_controls">Controls</string>
+    <string name="electro_tab_metrics">Metrics</string>
+    <string name="electro_tab_theory">Theory</string>
+    <string name="electro_group_all">All</string>
+    <string name="electro_group_charge_principles">E-A Charge &amp; Coulomb</string>
+    <string name="electro_group_electric_fields">E-B Fields &amp; Gauss</string>
+    <string name="electro_group_potential_energy">E-C Potential &amp; Energy</string>
+    <string name="electro_group_conductors_caps">E-D Conductors &amp; Caps</string>
+
+    <string name="electro_e1_title">Electric charge</string>
+    <string name="electro_e1_short">Charge</string>
+    <string name="electro_e1_summary">Signed scalar charge Q, equivalent electron count n = Q/e, mass shift, and point-charge field at 1 m.</string>
+    <string name="electro_e2_title">Positive and negative charges</string>
+    <string name="electro_e2_short">Polarity</string>
+    <string name="electro_e2_summary">Demonstrates attraction between unlike charges and repulsion between like charges with signed force arrows.</string>
+    <string name="electro_e3_title">Conservation of electric charge</string>
+    <string name="electro_e3_short">Conservation</string>
+    <string name="electro_e3_summary">Transfers Δq between two isolated bodies while confirming total charge Q_total remains strictly unchanged.</string>
+    <string name="electro_e4_title">Quantization of charge</string>
+    <string name="electro_e4_short">Quantization</string>
+    <string name="electro_e4_summary">Tests q = n·e against exact 2019 SI elementary charge e and highlights forbidden fractional multiples.</string>
+    <string name="electro_e5_title">Conductors and insulators</string>
+    <string name="electro_e5_short">Cond/Insul</string>
+    <string name="electro_e5_summary">Compares bulk conductivity σ, resistivity ρ, and charge relaxation time τ ≈ ε/σ from metals to PTFE.</string>
+    <string name="electro_e6_title">Charging by friction</string>
+    <string name="electro_e6_short">Friction</string>
+    <string name="electro_e6_summary">Illustrative triboelectric pairs showing equal and opposite charge transfer with cumulative stroke count.</string>
+    <string name="electro_e7_title">Charging by conduction</string>
+    <string name="electro_e7_short">Conduction</string>
+    <string name="electro_e7_summary">Charge redistribution between connected conducting spheres of radii r₁ and r₂ reaching equal potential V.</string>
+    <string name="electro_e8_title">Charging by induction</string>
+    <string name="electro_e8_short">Induction</string>
+    <string name="electro_e8_summary">Interactive 4-step sequence: approach rod, ground conductor, disconnect ground, and withdraw rod.</string>
+    <string name="electro_e9_title">Electrostatic equilibrium</string>
+    <string name="electro_e9_short">Equilibrium</string>
+    <string name="electro_e9_summary">Ideal conducting sphere showing E = 0 inside, surface field σ/ε₀, surface potential, and outward pressure σ²/(2ε₀).</string>
+    <string name="electro_e10_title">Coulomb\'s law</string>
+    <string name="electro_e10_short">Coulomb</string>
+    <string name="electro_e10_summary">Inverse-square electrostatic force F = k_e q₁q₂/(ε_r r²) with r/2 and 2r scaling comparisons.</string>
+    <string name="electro_e11_title">Principle of superposition of electric forces</string>
+    <string name="electro_e11_short">Superposition</string>
+    <string name="electro_e11_summary">Vector sum of three independent pairwise Coulomb forces acting on a movable test charge q₀.</string>
+    <string name="electro_e12_title">Continuous charge distributions</string>
+    <string name="electro_e12_short">Cont. Force</string>
+    <string name="electro_e12_summary">Net electrostatic force on q₀ from a uniform finite line segment integrated via adaptive Simpson quadrature.</string>
+
+    <string name="electro_e13_title">Electric field</string>
+    <string name="electro_e13_short">E = F / q₀</string>
+    <string name="electro_e13_summary">Demonstrates proportionality of F to test charge q₀ while electric field E = F/q₀ stays invariant.</string>
+    <string name="electro_e14_title">Electric field strength</string>
+    <string name="electro_e14_short">|E| Strength</string>
+    <string name="electro_e14_summary">Inverse-square electric field magnitude |E| = k_e |Q|/(ε_r r²) with medium permittivity scaling.</string>
+    <string name="electro_e17_title">Electric dipoles</string>
+    <string name="electro_e17_short">Dipoles</string>
+    <string name="electro_e17_summary">Equal and opposite point charges ±q separated by d showing axial and equatorial field samples.</string>
+    <string name="electro_e18_title">Electric field of a dipole</string>
+    <string name="electro_e18_short">Dipole Field</string>
+    <string name="electro_e18_summary">Compares exact two-charge field magnitude against point-dipole far-field 2k_ep/r³ (axial) and k_ep/r³ (equatorial).</string>
+    <string name="electro_e19_title">Dipole moment</string>
+    <string name="electro_e19_short">Moment p</string>
+    <string name="electro_e19_summary">Explores dipole vector p = q·d directed from −q to +q along with Cartesian components p_x and p_y.</string>
+    <string name="electro_e20_title">Dipole in a uniform electric field</string>
+    <string name="electro_e20_short">Uniform E</string>
+    <string name="electro_e20_summary">Shows zero net force and orientation potential energy U = −pE cosθ across stable (0°) and unstable (180°) states.</string>
+    <string name="electro_e21_title">Torque on an electric dipole</string>
+    <string name="electro_e21_short">Torque τ</string>
+    <string name="electro_e21_summary">Restoring torque τ = p × E with peak magnitude pE at θ = ±90° and zero torque at equilibrium angles.</string>
+    <string name="electro_e22_title">Electric field due to a line charge</string>
+    <string name="electro_e22_short">Line Charge</string>
+    <string name="electro_e22_summary">Compares numerical finite-segment field against Gauss\'s infinite-line result λ/(2πε₀r).</string>
+    <string name="electro_e23_title">Electric field due to a charged ring</string>
+    <string name="electro_e23_short">Ring Field</string>
+    <string name="electro_e23_summary">On-axis electric field E_z = k_eQz/(R²+z²)^(3/2) vanishing at center and peaking at z = ±R/√2.</string>
+    <string name="electro_e24_title">Electric field due to a charged disc</string>
+    <string name="electro_e24_short">Disc Field</string>
+    <string name="electro_e24_summary">On-axis charged disc field approaching the uniform infinite sheet limit σ/(2ε₀) near z = 0.</string>
+    <string name="electro_e25_title">Electric field due to a plane sheet</string>
+    <string name="electro_e25_short">Plane Sheet</string>
+    <string name="electro_e25_summary">Distance-independent field magnitude σ/(2ε₀ε_r) reversing direction across the charged plane sheet.</string>
+    <string name="electro_e26_title">Electric field due to continuous distributions</string>
+    <string name="electro_e26_short">Dist. Compare</string>
+    <string name="electro_e26_summary">Side-by-side comparison of finite line, ring, disc, and infinite sheet fields at equal total charge Q and scale R.</string>
+    <string name="electro_e27_title">Electric field lines</string>
+    <string name="electro_e27_short">Field Lines</string>
+    <string name="electro_e27_summary">Bounded RK2 streamline tracer visualizing dipole, monopole, and like-pair field topology.</string>
+    <string name="electro_e28_title">Electric flux</string>
+    <string name="electro_e28_short">Electric Flux</string>
+    <string name="electro_e28_summary">Computes Φ_E = E·A = EA cosθ across surface tilt angles verified by an 8×8 numerical patch sum.</string>
+    <string name="electro_e29_title">Gauss\'s law</string>
+    <string name="electro_e29_short">Gauss\'s Law</string>
+    <string name="electro_e29_summary">Verifies ∮E·dA = Q_enc/(ε₀ε_r) via spherical quadrature including zero net contribution from outside charges.</string>
+
+    <string name="electro_e30_title">Applications of Gauss\'s law</string>
+    <string name="electro_e30_short">Gauss Apps</string>
+    <string name="electro_e30_summary">Applies Gauss\'s law to spherical, cylindrical, and planar symmetries to relate enclosed charge, flux, and |E|.</string>
+    <string name="electro_e31_title">Spherical charge distributions</string>
+    <string name="electro_e31_short">Spheres</string>
+    <string name="electro_e31_summary">Compares solid uniform, hollow shell, and non-uniform (ρ∝r) radial E(r) and V(r) profiles across r = R.</string>
+    <string name="electro_e32_title">Cylindrical charge distributions</string>
+    <string name="electro_e32_short">Cylinders</string>
+    <string name="electro_e32_summary">Radial electric field and surface-referenced potential difference for solid uniform and hollow conducting cylinders.</string>
+    <string name="electro_e33_title">Infinite plane charge distributions</string>
+    <string name="electro_e33_short">Planes</string>
+    <string name="electro_e33_summary">Piecewise uniform E_z(z) for a single sheet, conducting slab, opposite sheet pair, and like-charge sheet pair.</string>
+
+    <string name="electro_e34_title">Electric potential</string>
+    <string name="electro_e34_short">Potential V</string>
+    <string name="electro_e34_summary">Scalar electric potential V(r) = k_e Q / r referenced to zero at infinity alongside E_x(r).</string>
+    <string name="electro_e35_title">Electric potential difference</string>
+    <string name="electro_e35_short">Voltage ΔV</string>
+    <string name="electro_e35_summary">Path-independent potential difference ΔV = V_B − V_A between two radii around a source charge.</string>
+    <string name="electro_e36_title">Electric potential energy</string>
+    <string name="electro_e36_short">Energy U</string>
+    <string name="electro_e36_summary">Electrostatic potential energy U = q₀ V at positions A and B relative to infinite separation.</string>
+    <string name="electro_e37_title">Potential due to a point charge</string>
+    <string name="electro_e37_short">Point V(r)</string>
+    <string name="electro_e37_summary">Explores 1/r point-charge potential decay with an adjustable finite reference radius r_ref.</string>
+    <string name="electro_e38_title">Potential due to multiple charges</string>
+    <string name="electro_e38_short">Multi-Q V</string>
+    <string name="electro_e38_summary">Algebraic scalar superposition of three point charges evaluated along a horizontal probe line.</string>
+    <string name="electro_e39_title">Potential due to continuous charge distributions</string>
+    <string name="electro_e39_short">Cont. V(z)</string>
+    <string name="electro_e39_summary">On-axis potential for ring, disc, and finite line segment compared against the point-charge limit k_e Q/z.</string>
+    <string name="electro_e40_title">Potential due to an electric dipole</string>
+    <string name="electro_e40_short">Dipole V</string>
+    <string name="electro_e40_summary">Compares exact two-charge dipole potential against the far-field approximation k_e p cosθ / r².</string>
+    <string name="electro_e41_title">Equipotential surfaces</string>
+    <string name="electro_e41_short">Equipotential</string>
+    <string name="electro_e41_summary">2D potential slice with contour bands for monopole and dipole fields where E intersects perpendicularly.</string>
+    <string name="electro_e42_title">Relationship between electric field and potential</string>
+    <string name="electro_e42_short">E = −∇V</string>
+    <string name="electro_e42_summary">Verifies central-difference negative potential gradient matches the exact analytic electric field vector.</string>
+    <string name="electro_e43_title">Work done by an electric field</string>
+    <string name="electro_e43_short">Field Work</string>
+    <string name="electro_e43_summary">Computes conservative electric work W_field = q₀(V_A − V_B) = −ΔU and opposing external work W_ext.</string>
+    <string name="electro_e45_title">Electrostatic potential energy of charge systems</string>
+    <string name="electro_e45_short">System U</string>
+    <string name="electro_e45_summary">Pairwise assembly energy U = Σᵢ&lt;ⱼ k_e qᵢqⱼ/rᵢⱼ summed across the 3 unique pairs without double-counting.</string>
+
+    <string name="electro_e46_title">Properties of conductors in electrostatic equilibrium</string>
+    <string name="electro_e46_short">Cond. Props</string>
+    <string name="electro_e46_summary">Equipotential connected conductors illustrating E_in = 0, common voltage V, and surface field σ/ε₀.</string>
+    <string name="electro_e47_title">Charge distribution on conductors</string>
+    <string name="electro_e47_short">Curvature σ</string>
+    <string name="electro_e47_summary">Demonstrates inverse radius charge density scaling σ₁/σ₂ = r₂/r₁ between connected conducting spheres.</string>
+    <string name="electro_e48_title">Electrostatic shielding</string>
+    <string name="electro_e48_short">Shielding</string>
+    <string name="electro_e48_summary">15×15 Dirichlet Laplace solve proving constant interior potential V_in = V_wall and zero cavity field.</string>
+    <string name="electro_e49_title">Faraday cage</string>
+    <string name="electro_e49_short">Faraday Cage</string>
+    <string name="electro_e49_summary">Closed-cavity Laplace solution paired with an illustrative aperture leakage fraction for open-mesh cages.</string>
+    <string name="electro_e50_title">Electrostatic induction</string>
+    <string name="electro_e50_short">Images σ(x)</string>
+    <string name="electro_e50_summary">Method of images for a point charge above a grounded conducting plane and induced surface density σ(x).</string>
+    <string name="electro_e51_title">Dielectric materials</string>
+    <string name="electro_e51_short">Dielectrics</string>
+    <string name="electro_e51_summary">Compares field reduction E_slab = E₀/ε_r across seven representative linear isotropic dielectric materials.</string>
+    <string name="electro_e52_title">Polarization of dielectrics</string>
+    <string name="electro_e52_short">Polarization</string>
+    <string name="electro_e52_summary">Evaluates polarization vector P = ε₀χ_e E and induced bound surface charge σ_b across media.</string>
+    <string name="electro_e53_title">Electric susceptibility</string>
+    <string name="electro_e53_short">Suscept. χ_e</string>
+    <string name="electro_e53_summary">Linear susceptibility χ_e = ε_r − 1 controlling polarization response from vacuum (χ_e = 0) to water.</string>
+    <string name="electro_e54_title">Permittivity</string>
+    <string name="electro_e54_short">Permittivity</string>
+    <string name="electro_e54_summary">Total permittivity ε = ε₀ε_r linking displacement field D = εE = ε₀E + P to the internal field.</string>
+    <string name="electro_e55_title">Capacitance</string>
+    <string name="electro_e55_short">C = Q / V</string>
+    <string name="electro_e55_summary">Linear charge-voltage sweep verifying capacitance C = Q/V is fixed by geometry and dielectric.</string>
+    <string name="electro_e56_title">Parallel-plate capacitors</string>
+    <string name="electro_e56_short">Parallel Plate</string>
+    <string name="electro_e56_summary">Uniform-field capacitance C = ε₀ε_r A/d, stored charge Q = CV, and electrostatic energy U = ½CV².</string>
+    <string name="electro_e57_title">Cylindrical capacitors</string>
+    <string name="electro_e57_short">Cylindrical C</string>
+    <string name="electro_e57_summary">Coaxial capacitor C = 2πε₀ε_r L/ln(b/a) with radial field profile peaking at the inner conductor r = a.</string>
+    <string name="electro_e58_title">Spherical capacitors</string>
+    <string name="electro_e58_short">Spherical C</string>
+    <string name="electro_e58_summary">Concentric spherical capacitor C = 4πε₀ε_r ab/(b−a) compared with the isolated-sphere limit 4πε₀ε_r a.</string>
+    <string name="electro_e59_title">Capacitors in series</string>
+    <string name="electro_e59_short">Series Caps</string>
+    <string name="electro_e59_summary">Three-capacitor series network showing 1/C_eq, common charge Q, voltage division, and energy conservation.</string>
+
+    <!-- CI-19: Electrostatics Completion (E60–E77) -->
+    <string name="electro_group_advanced">Advanced E-E</string>
+
+    <string name="electro_e60_title">Capacitors in parallel</string>
+    <string name="electro_e60_short">Parallel Caps</string>
+    <string name="electro_e60_summary">Three-capacitor parallel network verifying C_eq = C₁+C₂+C₃, common voltage V, charge split, and energy balance.</string>
+    <string name="electro_e61_title">Capacitors with dielectrics</string>
+    <string name="electro_e61_short">Dielectric Cap</string>
+    <string name="electro_e61_summary">Partial dielectric slab insertion comparing fixed-V vs fixed-Q behavior alongside a two-layer series limit.</string>
+    <string name="electro_e62_title">Energy stored in capacitors</string>
+    <string name="electro_e62_short">Cap Energy</string>
+    <string name="electro_e62_summary">Cross-checks ½CV², Q²/(2C), and ½QV for stored electrostatic energy in an ideal linear capacitor.</string>
+    <string name="electro_e63_title">Energy density of electric fields</string>
+    <string name="electro_e63_short">Energy Density</string>
+    <string name="electro_e63_summary">Field energy per unit volume u_e = ½ε₀ε_r E² and total energy integrated over the uniform plate gap.</string>
+    <string name="electro_e64_title">Electrostatic breakdown</string>
+    <string name="electro_e64_short">Breakdown</string>
+    <string name="electro_e64_summary">Applied electric field versus nominal room-temperature handbook dielectric breakdown thresholds and safety margin.</string>
+    <string name="electro_e65_title">Method of images</string>
+    <string name="electro_e65_short">Images</string>
+    <string name="electro_e65_summary">Image-charge solution for a point charge near a grounded conducting plane or sphere verifying V ≈ 0 on the conductor.</string>
+    <string name="electro_e66_title">Boundary conditions for electric fields</string>
+    <string name="electro_e66_short">Boundaries</string>
+    <string name="electro_e66_summary">Planar dielectric interface enforcing E_1t = E_2t and D_2n − D_1n = σ_free with bound surface charge readout.</string>
+    <string name="electro_e67_title">Poisson\'s equation</string>
+    <string name="electro_e67_short">Poisson BVP</string>
+    <string name="electro_e67_summary">2D Dirichlet boundary-value solve for ∇²V = −ρ/ε with uniform volume charge density via EF-5 sparse solver.</string>
+    <string name="electro_e68_title">Laplace\'s equation</string>
+    <string name="electro_e68_short">Laplace BVP</string>
+    <string name="electro_e68_summary">Charge-free 2D harmonic potential ∇²V = 0 demonstrating that extrema lie strictly on the boundary.</string>
+    <string name="electro_e69_title">Uniqueness theorem</string>
+    <string name="electro_e69_short">Uniqueness</string>
+    <string name="electro_e69_summary">Compares identical versus perturbed Dirichlet boundary runs to verify uniqueness of the electrostatic potential.</string>
+    <string name="electro_e70_title">Multipole expansion</string>
+    <string name="electro_e70_short">Multipole</string>
+    <string name="electro_e70_summary">Monopole, dipole, and quadrupole expansion error compared against exact discrete potential versus r/a.</string>
+    <string name="electro_e71_title">Electric quadrupoles</string>
+    <string name="electro_e71_short">Quadrupole</string>
+    <string name="electro_e71_summary">Linear and square symmetric quadrupoles with zero net charge and dipole moment yielding pure 1/r³ angular lobes.</string>
+    <string name="electro_e72_title">Electrostatic forces on conductors</string>
+    <string name="electro_e72_short">Cond. Forces</string>
+    <string name="electro_e72_summary">Normal attractive force F = ½ε₀ε_r A E² on charged parallel-plate conductors neglecting fringing fields.</string>
+    <string name="electro_e73_title">Electrostatic pressure</string>
+    <string name="electro_e73_short">Elec. Pressure</string>
+    <string name="electro_e73_summary">Outward electrostatic pressure comparing P = σ²/(2ε) against local electric field energy density ½εE².</string>
+    <string name="electro_e74_title">Electrostatic energy minimization</string>
+    <string name="electro_e74_short">Energy Min</string>
+    <string name="electro_e74_summary">Bounded golden-section optimization locating zero-gradient equilibrium for a free charge or two-capacitor charge split.</string>
+    <string name="electro_e75_title">Numerical solutions of electrostatic fields</string>
+    <string name="electro_e75_short">Num. Fields</string>
+    <string name="electro_e75_summary">Manufactured sinusoidal Poisson benchmark tracking max error and residual across selectable grid refinements.</string>
+    <string name="electro_e76_title">Finite-difference electrostatic simulation</string>
+    <string name="electro_e76_short">FD Solver</string>
+    <string name="electro_e76_summary">5-point finite-difference Poisson discretization on a uniform Cartesian grid using EF-5 Poisson2DSolver.</string>
+    <string name="electro_e77_title">Finite-element electrostatic simulation</string>
+    <string name="electro_e77_short">P1 FEM</string>
+    <string name="electro_e77_summary">Genuine 2D P1 linear triangular finite-element assembly with exact Dirichlet elimination solved via LU decomposition.</string>
+
+    <!-- CI-19: Current Electricity Foundations (C1–C12) -->
+    <string name="module_current">Current Electricity</string>
+    <string name="home_mod_current_title">Current Electricity</string>
+    <string name="home_mod_current_desc">Interactive charge flow, carrier drift, material conductivity, resistance geometry, Ohm\'s law, and V-I characteristics bench.</string>
+    <string name="home_mod_current_topics">CURRENT · DRIFT · RESISTANCE · V-I CURVES</string>
+    <string name="cd_home_open_current">Open Current Electricity workbench</string>
+
+    <string name="current_group_all">All</string>
+    <string name="current_group_charge_flow">Charge Flow</string>
+    <string name="current_group_materials">Materials &amp; R</string>
+    <string name="current_group_ohms_vi">Ohm &amp; V-I</string>
+    <string name="current_tab_controls">Controls</string>
+    <string name="current_tab_metrics">Metrics</string>
+    <string name="current_tab_theory">Theory</string>
+
+    <string name="current_c1_title">Electric current</string>
+    <string name="current_c1_short">Current I</string>
+    <string name="current_c1_summary">Average electric current I = ΔQ/Δt through a wire cross-section with elementary electron rate readout.</string>
+    <string name="current_c2_title">Conventional current and electron flow</string>
+    <string name="current_c2_short">Conv. vs e⁻</string>
+    <string name="current_c2_summary">Visualizes opposite directions of positive conventional current and negatively charged free-electron drift in metals.</string>
+    <string name="current_c3_title">Current density</string>
+    <string name="current_c3_short">Density J</string>
+    <string name="current_c3_summary">Uniform cross-sectional current density J = I/A linked to the internal electric field E = J/σ.</string>
+    <string name="current_c4_title">Drift velocity</string>
+    <string name="current_c4_short">Drift v_d</string>
+    <string name="current_c4_summary">Free-electron average drift velocity v_d = I/(nqA) across metals and doped semiconductors.</string>
+    <string name="current_c5_title">Mobility of charge carriers</string>
+    <string name="current_c5_short">Mobility μ</string>
+    <string name="current_c5_summary">Effective single-carrier mobility μ = v_d/E = σ/(nq) at nominal room temperature.</string>
+    <string name="current_c6_title">Current and charge relationship</string>
+    <string name="current_c6_short">Q(t) = ∫I dt</string>
+    <string name="current_c6_summary">Cumulative charge integrated from constant, linear ramp, half-sine, and exponentially decaying currents.</string>
+    <string name="current_c7_title">Conductors, semiconductors and insulators</string>
+    <string name="current_c7_short">Mat. Classes</string>
+    <string name="current_c7_summary">Representative room-temperature conductivity catalog spanning conductors, semiconductors, and insulators.</string>
+    <string name="current_c8_title">Electrical conductivity</string>
+    <string name="current_c8_short">Cond. σ</string>
+    <string name="current_c8_summary">Bulk electrical conductivity σ = 1/ρ with log-scale comparison across seven materials.</string>
+    <string name="current_c9_title">Electrical resistivity</string>
+    <string name="current_c9_short">Resist. ρ</string>
+    <string name="current_c9_summary">Intrinsic bulk resistivity ρ = 1/σ independent of conductor length or cross-sectional area.</string>
+    <string name="current_c10_title">Resistance</string>
+    <string name="current_c10_short">Resistance R</string>
+    <string name="current_c10_summary">Geometric wire resistance R = ρL/A illustrating linear length and inverse-area scaling.</string>
+    <string name="current_c11_title">Ohm\'s law</string>
+    <string name="current_c11_short">Ohm\'s Law</string>
+    <string name="current_c11_summary">Linear voltage-current proportionality V = IR with live power dissipation P = VI.</string>
+    <string name="current_c12_title">V-I characteristics</string>
+    <string name="current_c12_short">V-I Curves</string>
+    <string name="current_c12_summary">Compares static R = V/I and dynamic dV/dI across an ohmic resistor, tungsten filament, and Shockley diode.</string>
+
+    <!-- CI-20: Current Electricity Conductors, DC Circuits & RC Foundations (C13–C42) -->
+    <string name="current_group_sources_networks">Sources &amp; Nets</string>
+    <string name="current_group_analysis_theorems">Analysis &amp; Thm.</string>
+    <string name="current_group_bridges_meters">Bridges &amp; Meters</string>
+    <string name="current_group_rc_transients">RC Transients</string>
+
+    <string name="current_c13_title">Linear and nonlinear conductors</string>
+    <string name="current_c13_short">Lin/Nonlin</string>
+    <string name="current_c13_summary">Side-by-side comparison of ohmic resistor, tungsten filament, and scaled Shockley diode static and dynamic resistance.</string>
+    <string name="current_c14_title">Temperature dependence of resistance</string>
+    <string name="current_c14_short">R(T)</string>
+    <string name="current_c14_summary">Linear metallic PTC approximation (200–600 K) and idealized semiconductor NTC B-parameter curve.</string>
+    <string name="current_c15_title">Superconductivity fundamentals</string>
+    <string name="current_c15_short">Supercond.</string>
+    <string name="current_c15_summary">Phenomenological Type-I and Type-II transition model with critical T_c, B_c(T), and I_c flags.</string>
+    <string name="current_c16_title">Electromotive force (EMF)</string>
+    <string name="current_c16_short">EMF ε</string>
+    <string name="current_c16_summary">Ideal open-circuit electromotive force compared against a loaded real source with internal resistance.</string>
+    <string name="current_c17_title">Internal resistance</string>
+    <string name="current_c17_short">Internal r</string>
+    <string name="current_c17_summary">Lumped source resistance r showing internal voltage drop Ir, heat loss I²r, and efficiency.</string>
+    <string name="current_c18_title">Terminal voltage</string>
+    <string name="current_c18_short">V_term</string>
+    <string name="current_c18_summary">Terminal voltage droop V_term = ε − Ir from open-circuit EMF down to short-circuit zero.</string>
+    <string name="current_c19_title">Cells in series</string>
+    <string name="current_c19_short">Cells Series</string>
+    <string name="current_c19_summary">Aiding and opposing series cells computing equivalent EMF, total internal resistance, and load current.</string>
+    <string name="current_c20_title">Cells in parallel</string>
+    <string name="current_c20_short">Cells Parallel</string>
+    <string name="current_c20_summary">Millman parallel-cell equivalent model rejecting conflicting ideal unequal sources (r = 0 Ω).</string>
+    <string name="current_c21_title">Resistors in series</string>
+    <string name="current_c21_short">R Series</string>
+    <string name="current_c21_summary">Three-resistor series combination verifying shared current, voltage division, and KVL balance.</string>
+    <string name="current_c22_title">Resistors in parallel</string>
+    <string name="current_c22_short">R Parallel</string>
+    <string name="current_c22_summary">Three-resistor parallel combination verifying shared voltage, current division, and KCL balance.</string>
+    <string name="current_c23_title">Mixed resistor networks</string>
+    <string name="current_c23_short">Mixed Nets</string>
+    <string name="current_c23_summary">Switches between a reducible ladder and an irreducible 5-resistor bridge cross-checked via Δ→Y and MNA.</string>
+    <string name="current_c24_title">Kirchhoff\'s current law</string>
+    <string name="current_c24_short">KCL</string>
+    <string name="current_c24_summary">MNA-solved junction verifying algebraic charge conservation ΣI_in − ΣI_out = 0.</string>
+    <string name="current_c25_title">Kirchhoff\'s voltage law</string>
+    <string name="current_c25_short">KVL</string>
+    <string name="current_c25_summary">Two-loop DC circuit verifying closed-loop potential sum ΣV = 0 around every mesh.</string>
+    <string name="current_c26_title">Loop and node analysis</string>
+    <string name="current_c26_short">Loop &amp; Node</string>
+    <string name="current_c26_summary">Cross-checks LU mesh currents against MNA nodal voltages on the same multi-source network.</string>
+    <string name="current_c27_title">Mesh analysis</string>
+    <string name="current_c27_short">Mesh</string>
+    <string name="current_c27_summary">Planar two-mesh KVL linear system solved with partial-pivoting LU decomposition.</string>
+    <string name="current_c28_title">Nodal analysis</string>
+    <string name="current_c28_short">Nodal</string>
+    <string name="current_c28_summary">Reference-node KCL formulation with stamped voltage sources solved via Modified Nodal Analysis.</string>
+    <string name="current_c29_title">Wheatstone bridge</string>
+    <string name="current_c29_short">Wheatstone</string>
+    <string name="current_c29_summary">Bridge balance check R₁R₄ = R₂R₃, detector current, and exact MNA cross-verification.</string>
+    <string name="current_c30_title">Meter bridge</string>
+    <string name="current_c30_short">Meter Bridge</string>
+    <string name="current_c30_summary">100 cm uniform slide-wire bridge with optional end-correction offsets and balance sensitivity.</string>
+    <string name="current_c31_title">Potentiometer</string>
+    <string name="current_c31_short">Potentiometer</string>
+    <string name="current_c31_summary">Zero-current null balance comparing two EMFs and measuring cell internal resistance.</string>
+    <string name="current_c32_title">Galvanometer</string>
+    <string name="current_c32_short">Galvanometer</string>
+    <string name="current_c32_summary">Linear moving-coil deflection dial with coil voltage drop, dissipation, and over-range alert.</string>
+    <string name="current_c33_title">Ammeter and voltmeter</string>
+    <string name="current_c33_short">Meters</string>
+    <string name="current_c33_summary">Quantifies finite-resistance instrument loading error plus 1 A shunt and 10 V multiplier sizing.</string>
+    <string name="current_c34_title">Electrical power</string>
+    <string name="current_c34_short">Power P</string>
+    <string name="current_c34_summary">Steady power dissipation P = VI = I²R = V²/R obeying Passive Sign Convention.</string>
+    <string name="current_c35_title">Joule heating</string>
+    <string name="current_c35_short">Joule Heat</string>
+    <string name="current_c35_summary">Resistive heating Q = I_rms²Rt comparing steady DC against equivalent sinusoidal AC RMS.</string>
+    <string name="current_c36_title">Electrical energy consumption</string>
+    <string name="current_c36_short">Energy kWh</string>
+    <string name="current_c36_summary">Energy accumulated in joules and kWh with an illustrative configurable tariff cost estimate.</string>
+    <string name="current_c37_title">Maximum power transfer theorem</string>
+    <string name="current_c37_short">Max Power</string>
+    <string name="current_c37_summary">Load-resistance sweep proving peak power at R_L = R_th where efficiency is exactly 50%.</string>
+    <string name="current_c38_title">Thevenin\'s theorem</string>
+    <string name="current_c38_short">Thevenin</string>
+    <string name="current_c38_summary">Extracts V_th and R_th directly from MNA open- and short-circuit port solves and checks load equivalence.</string>
+    <string name="current_c39_title">Norton\'s theorem</string>
+    <string name="current_c39_short">Norton</string>
+    <string name="current_c39_summary">Source-transformed Norton dual cross-checked against the loaded original MNA network.</string>
+    <string name="current_c40_title">Superposition theorem</string>
+    <string name="current_c40_short">Superposition</string>
+    <string name="current_c40_summary">Decomposes independent V and I sources while keeping an active dependent VCCS enabled in every run.</string>
+    <string name="current_c41_title">Charging of capacitors</string>
+    <string name="current_c41_short">RC Charge</string>
+    <string name="current_c41_summary">Analytic RC charging cross-checked with MNA transient integration and 50/50 stored-vs-heat energy accounting.</string>
+    <string name="current_c42_title">Discharging of capacitors</string>
+    <string name="current_c42_short">RC Discharge</string>
+    <string name="current_c42_summary">Source-free RC decay showing signed negative current, heat dissipation, and MNA transient cross-check.</string>
 </resources>

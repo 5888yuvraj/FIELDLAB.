@@ -249,8 +249,11 @@ object NewtonianDynamicsLabEngine {
 
   /** M21 — Newton's first law (inertia, equilibrium, zero net force). */
   fun evaluateFirstLaw(p: NewtonLawsParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || !p.massKg.isFinite()) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be finite and > 0"))
+    }
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 < 0.0 || !p.initialVelMPerS.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("gravityMPerS2 must be finite and >= 0, initialVelMPerS finite"))
     }
     val w = p.massKg * p.gravityMPerS2
     val forces = buildList {
@@ -301,8 +304,14 @@ object NewtonianDynamicsLabEngine {
 
   /** M22 — Newton's second law (`ΣF = m a`). */
   fun evaluateSecondLaw(p: NewtonLawsParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || !p.massKg.isFinite()) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be finite and > 0"))
+    }
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 < 0.0 ||
+      !p.appliedForceN.isFinite() || !p.appliedAngleDeg.isFinite() ||
+      !p.opposingForceN.isFinite() || !p.initialVelMPerS.isFinite() || !p.tProbeS.isFinite()
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Force, angle, velocity, gravity (>= 0), and tProbeS must be finite"))
     }
     val th = p.appliedAngleDeg * PI / 180.0
     val fx = p.appliedForceN * cos(th)
@@ -345,8 +354,8 @@ object NewtonianDynamicsLabEngine {
 
   /** M23 — Newton's third law action-reaction pair on two distinct masses. */
   fun evaluateThirdLaw(p: NewtonLawsParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.massBKg <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Both masses must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.massBKg.isFinite() || p.massBKg <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Both masses must be finite and > 0"))
     }
     val pair = when (val r = NewtonianDynamics.actionReactionPair(Vec3(p.appliedForceN, 0.0, 0.0))) {
       is MechanicsResult.Ok -> r.value
@@ -377,8 +386,13 @@ object NewtonianDynamicsLabEngine {
 
   /** M24 — General free-body diagram builder with Cartesian sum and equilibrant. */
   fun evaluateFreeBodyDiagram(p: NewtonLawsParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg must be finite and > 0"))
+    }
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 < 0.0 ||
+      !p.appliedForceN.isFinite() || !p.appliedAngleDeg.isFinite() || !p.opposingForceN.isFinite()
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Force, angle, and gravity (>= 0) must be finite"))
     }
     val th = p.appliedAngleDeg * PI / 180.0
     val pull = Vec3(p.appliedForceN * cos(th), p.appliedForceN * sin(th), 0.0)
@@ -422,8 +436,11 @@ object NewtonianDynamicsLabEngine {
 
   /** M25 — Normal reaction across horizontal angled force, elevator, and inclined plane. */
   fun evaluateNormalReaction(p: ContactTensionParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.gravityMPerS2 <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.appliedForceN.isFinite() || !p.angleDeg.isFinite() || !p.elevatorAccelMPerS2.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Force, angle, and elevator acceleration must be finite"))
     }
     val w = p.massKg * p.gravityMPerS2
     val th = p.angleDeg * PI / 180.0
@@ -460,12 +477,23 @@ object NewtonianDynamicsLabEngine {
         if (normalRaw <= 1e-6) edge = "Downward acceleration reaches or exceeds g: apparent weight drops to 0 N."
       }
       NormalScenario.INCLINE -> {
-        val inc = (NewtonianDynamics.inclinedPlane(p.massKg, th.coerceIn(0.0, 0.5 * PI), gravityMPerS2 = p.gravityMPerS2) as MechanicsResult.Ok).value
-        normalRaw = inc.normalForceN
+        val clampedAngleDeg = p.angleDeg.coerceIn(0.0, 90.0)
+        val clampedAngleRad = clampedAngleDeg * PI / 180.0
+        val inc = when (
+          val r = NewtonianDynamics.inclinedPlane(p.massKg, clampedAngleRad, gravityMPerS2 = p.gravityMPerS2)
+        ) {
+          is MechanicsResult.Ok -> r.value
+          is MechanicsResult.Err -> return r
+        }
+        val clampNote = if (p.angleDeg != clampedAngleDeg) {
+          "Angle clamped to [0°, 90°] (using ${fmt(clampedAngleDeg)}°)."
+        } else if (clampedAngleDeg >= 89.0) {
+          "Vertical wall limit (θ → 90°): normal force vanishes."
+        } else null
         return MechanicsResult.Ok(
           DynamicsLabSnapshot(
             visual = DynamicsVisualPayload.InclinedPlaneDiagram(
-              angleDeg = p.angleDeg,
+              angleDeg = clampedAngleDeg,
               normalN = inc.normalForceN,
               weightN = w,
               wParallelN = inc.weightParallelN,
@@ -482,15 +510,17 @@ object NewtonianDynamicsLabEngine {
             ),
             regimeLabel = "INCLINED CONTACT",
             interpretation = "Normal reaction is always perpendicular to the contact surface; on a ramp N = mg cos θ shrinks to zero at θ = 90°.",
-            edgeNote = if (p.angleDeg >= 89.0) "Vertical wall limit (θ → 90°): normal force vanishes." else null,
+            edgeNote = clampNote,
           ),
         )
       }
     }
     val n = normalRaw.coerceAtLeast(0.0)
+    val netFx = arrows.sumOf { it.fx }
+    val netFy = arrows.sumOf { it.fy }
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
-        visual = DynamicsVisualPayload.VectorDiagram(arrows, 0.0, n - w, "Normal Reaction", p.normalScenario.label),
+        visual = DynamicsVisualPayload.VectorDiagram(arrows, netFx, netFy, "Normal Reaction", p.normalScenario.label),
         metrics = listOf(
           LabMetricValue("Normal N", n, "N", 2, true),
           LabMetricValue("Weight mg", w, "N", 2),
@@ -506,8 +536,11 @@ object NewtonianDynamicsLabEngine {
 
   /** M26 — Tension in ideal massless ropes (vertical elevator & symmetric twin ropes). */
   fun evaluateTension(p: ContactTensionParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.gravityMPerS2 <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.angleDeg.isFinite() || !p.elevatorAccelMPerS2.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Angle and elevator acceleration must be finite"))
     }
     val w = p.massKg * p.gravityMPerS2
     return if (p.tensionScenario == TensionScenario.VERTICAL_ELEVATOR) {
@@ -570,8 +603,14 @@ object NewtonianDynamicsLabEngine {
 
   /** M27 — Static friction (`f_s ≤ μ_s N`). */
   fun evaluateStaticFriction(p: FrictionInclineParams): MechanicsResult<DynamicsLabSnapshot> {
-    val muS = p.muStatic.coerceAtLeast(0.0)
-    val muK = p.muKinetic.coerceIn(0.0, muS)
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.muStatic.isFinite() || p.muStatic < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0 || !p.appliedForceN.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Friction coefficients must be finite and >= 0, appliedForceN finite"))
+    }
+    val muS = p.muStatic
+    val muK = p.muKinetic.coerceAtMost(muS)
     val normal = p.massKg * p.gravityMPerS2
     val fric = when (val r = NewtonianDynamics.evaluateFriction(normal, muS, muK, p.appliedForceN, velocityTangentMPerS = 0.0)) {
       is MechanicsResult.Ok -> r.value
@@ -610,8 +649,16 @@ object NewtonianDynamicsLabEngine {
 
   /** M28 — Kinetic friction during active sliding. */
   fun evaluateKineticFriction(p: FrictionInclineParams): MechanicsResult<DynamicsLabSnapshot> {
-    val muS = p.muStatic.coerceAtLeast(p.muKinetic)
-    val muK = p.muKinetic.coerceAtLeast(0.0)
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.muStatic.isFinite() || p.muStatic < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0 ||
+      !p.appliedForceN.isFinite() || !p.initialSpeedMPerS.isFinite()
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Friction coefficients must be finite and >= 0; force and velocity finite"))
+    }
+    val muK = p.muKinetic
+    val muS = p.muStatic.coerceAtLeast(muK)
     val normal = p.massKg * p.gravityMPerS2
     val vDir = if (abs(p.initialSpeedMPerS) > 1e-6) p.initialSpeedMPerS else 1.0
     val fric = when (val r = NewtonianDynamics.evaluateFriction(normal, muS, muK, p.appliedForceN, velocityTangentMPerS = vDir)) {
@@ -619,7 +666,10 @@ object NewtonianDynamicsLabEngine {
       is MechanicsResult.Err -> return r
     }
     val accel = fric.slipNetForceN / p.massKg
-    val stopDist = if (accel < -1e-6 && p.initialSpeedMPerS > 0.0) (p.initialSpeedMPerS * p.initialSpeedMPerS) / (2.0 * abs(accel)) else Double.NaN
+    val signedAccelAlongMotion = if (vDir >= 0.0) accel else -accel
+    val stopDist = if (signedAccelAlongMotion < -1e-6 && abs(p.initialSpeedMPerS) > 1e-9) {
+      (p.initialSpeedMPerS * p.initialSpeedMPerS) / (2.0 * abs(accel))
+    } else Double.NaN
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
         visual = DynamicsVisualPayload.VectorDiagram(
@@ -642,18 +692,26 @@ object NewtonianDynamicsLabEngine {
           LabMetricValue("Power Loss f_k·v", abs(fric.frictionForceN * p.initialSpeedMPerS), "W", 1),
         ),
         regimeLabel = when {
-          accel < -1e-3 -> "DECELERATING"
-          accel > 1e-3 -> "ACCELERATING SLIP"
+          signedAccelAlongMotion < -1e-3 -> "DECELERATING"
+          signedAccelAlongMotion > 1e-3 -> "ACCELERATING SLIP"
           else -> "CONSTANT SLIDE"
         },
         interpretation = "Kinetic friction opposes the instantaneous sliding velocity with nearly constant magnitude f_k = μ_k N, converting kinetic energy into heat.",
-        edgeNote = if (stopDist.isNaN()) "Net force is ≥ 0 along motion: block will not stop unless applied force is reduced." else "Coasting deceleration stops the block in ${fmt(stopDist)} m.",
+        edgeNote = if (stopDist.isNaN()) "Net force does not oppose current motion: block will not stop unless applied force is changed." else "Coasting deceleration stops the block in ${fmt(stopDist)} m.",
       ),
     )
   }
 
   /** M29 — Rolling resistance vs kinetic sliding. */
   fun evaluateRollingFriction(p: FrictionInclineParams): MechanicsResult<DynamicsLabSnapshot> {
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.rollingCoeff.isFinite() || p.rollingCoeff < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0 ||
+      !p.initialSpeedMPerS.isFinite() || p.initialSpeedMPerS < 0.0
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("rollingCoeff, muKinetic, and initialSpeedMPerS must be finite and >= 0"))
+    }
     val normal = p.massKg * p.gravityMPerS2
     val fRoll = when (val r = NewtonianDynamics.rollingResistanceForce(normal, p.rollingCoeff)) {
       is MechanicsResult.Ok -> r.value
@@ -700,9 +758,18 @@ object NewtonianDynamicsLabEngine {
 
   /** M30 — Inclined plane with weight decomposition and critical slip angle. */
   fun evaluateInclinedPlane(p: FrictionInclineParams): MechanicsResult<DynamicsLabSnapshot> {
-    val muS = p.muStatic.coerceAtLeast(0.0)
-    val muK = p.muKinetic.coerceIn(0.0, muS)
-    val angleRad = (p.inclineAngleDeg.coerceIn(0.0, 89.0)) * PI / 180.0
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and gravity must be finite and > 0"))
+    }
+    if (!p.muStatic.isFinite() || p.muStatic < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0 ||
+      !p.inclineAngleDeg.isFinite() || !p.appliedForceN.isFinite()
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Friction coefficients must be finite and >= 0; angle and applied force finite"))
+    }
+    val muS = p.muStatic
+    val muK = p.muKinetic.coerceAtMost(muS)
+    val clampedAngleDeg = p.inclineAngleDeg.coerceIn(0.0, 89.0)
+    val angleRad = clampedAngleDeg * PI / 180.0
     val inc = when (
       val r = NewtonianDynamics.inclinedPlane(
         massKg = p.massKg,
@@ -747,19 +814,34 @@ object NewtonianDynamicsLabEngine {
 
   /** M31 — Connected two-block system pushed/pulled horizontally with friction. */
   fun evaluateConnectedBodies(p: ConnectedPulleyParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.m1Kg <= 0.0 || p.m2Kg <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Masses must be > 0"))
+    if (!p.m1Kg.isFinite() || p.m1Kg <= 0.0 || !p.m2Kg.isFinite() || p.m2Kg <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Masses must be finite and > 0"))
+    }
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("gravityMPerS2 must be finite and > 0"))
+    }
+    if (!p.muStatic.isFinite() || p.muStatic < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0 || !p.appliedForceN.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Friction coefficients must be finite and >= 0; appliedForceN finite"))
     }
     val mTot = p.m1Kg + p.m2Kg
-    val muS = p.muStatic.coerceAtLeast(0.0)
-    val muK = p.muKinetic.coerceIn(0.0, muS)
+    val muS = p.muStatic
+    val muK = p.muKinetic.coerceAtMost(muS)
     val fric = when (val r = NewtonianDynamics.evaluateFriction(mTot * p.gravityMPerS2, muS, muK, p.appliedForceN, 0.0)) {
       is MechanicsResult.Ok -> r.value
       is MechanicsResult.Err -> return r
     }
     val a = if (fric.isStatic) 0.0 else fric.slipNetForceN / mTot
-    val f2Fric = if (fric.isStatic) p.appliedForceN * (p.m2Kg / mTot) else muK * p.m2Kg * p.gravityMPerS2
-    val tension = p.m2Kg * a + f2Fric
+    // Signed friction acting on trailing block m2 shares the same direction as total friction:
+    // + when resisting leftward (-x) motion/tendency, - when resisting rightward (+x) motion/tendency.
+    val f2Signed = fric.frictionForceN * (p.m2Kg / mTot)
+    // m2 * a = T_signed + f2Signed  ==>  T_signed = m2 * a - f2Signed (= F_applied * m2 / (m1 + m2))
+    val linkForceSigned = p.m2Kg * a - f2Signed
+    val edge = when {
+      p.muKinetic > p.muStatic -> "μ_k was capped at μ_s to satisfy physical Coulomb constraint μ_k ≤ μ_s."
+      p.appliedForceN < 0.0 && !fric.isStatic -> "Negative applied force: kinetic friction acts in +x, yielding negative acceleration and link force on m₂."
+      p.appliedForceN < 0.0 && fric.isStatic -> "Negative applied force held by static friction acting in +x."
+      else -> null
+    }
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
         visual = DynamicsVisualPayload.PulleyDiagram(
@@ -767,30 +849,34 @@ object NewtonianDynamicsLabEngine {
           m1Kg = p.m1Kg,
           m2Kg = p.m2Kg,
           accelMPerS2 = a,
-          tensionN = tension.coerceAtLeast(0.0),
+          tensionN = abs(linkForceSigned),
           frictionN = abs(fric.frictionForceN),
           isStatic = fric.isStatic,
         ),
         metrics = listOf(
           LabMetricValue("System Accel a", a, "m/s²", 2, true),
-          LabMetricValue("Link Force / T", tension.coerceAtLeast(0.0), "N", 2, true),
+          LabMetricValue("Link Force / T", linkForceSigned, "N", 2, true),
           LabMetricValue("Total Mass M", mTot, "kg", 2),
           LabMetricValue("Total Friction", abs(fric.frictionForceN), "N", 2),
           LabMetricValue("Share on m₂", (p.m2Kg / mTot) * 100.0, "%", 1),
         ),
         regimeLabel = if (fric.isStatic) "LOCKED STATIC" else "COUPLED ACCEL",
-        interpretation = "Ideal connected bodies share a single acceleration a = F_net / (m₁ + m₂); internal tension depends only on the trailing block's inertia and friction.",
+        interpretation = "Ideal connected bodies share a single acceleration a = F_net / (m₁ + m₂); internal link force depends on the trailing block's inertia and signed friction.",
+        edgeNote = edge,
       ),
     )
   }
 
   /** M32 — Ideal Atwood and Half-Atwood table-pulley systems. */
   fun evaluatePulleySystem(p: ConnectedPulleyParams): MechanicsResult<DynamicsLabSnapshot> {
-    val muS = p.muStatic.coerceAtLeast(0.0)
-    val muK = p.muKinetic.coerceIn(0.0, muS)
+    if (p.pulleyType == PulleySystemType.TABLE_PULLEY) {
+      if (!p.muStatic.isFinite() || p.muStatic < 0.0 || !p.muKinetic.isFinite() || p.muKinetic < 0.0) {
+        return MechanicsResult.Err(MechanicsFailure.InvalidInput("Friction coefficients must be finite and >= 0"))
+      }
+    }
     val res = when (p.pulleyType) {
       PulleySystemType.ATWOOD -> NewtonianDynamics.atwoodMachine(p.m1Kg, p.m2Kg, p.gravityMPerS2)
-      PulleySystemType.TABLE_PULLEY -> NewtonianDynamics.tablePulleySystem(p.m1Kg, p.m2Kg, muS, muK, p.gravityMPerS2)
+      PulleySystemType.TABLE_PULLEY -> NewtonianDynamics.tablePulleySystem(p.m1Kg, p.m2Kg, p.muStatic, p.muKinetic, p.gravityMPerS2)
     }
     val cb = when (res) {
       is MechanicsResult.Ok -> res.value
@@ -828,6 +914,12 @@ object NewtonianDynamicsLabEngine {
 
   /** M33 — Centripetal force for curved turns & ideal banking angle. */
   fun evaluateCentripetalForce(p: FramesForcesParams): MechanicsResult<DynamicsLabSnapshot> {
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("gravityMPerS2 must be finite and > 0"))
+    }
+    if (!p.muAvailable.isFinite() || p.muAvailable < 0.0 || !p.tProbeS.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("muAvailable must be finite and >= 0; tProbeS finite"))
+    }
     val fc = when (val r = NewtonianDynamics.centripetalForceN(p.massKg, p.speedMPerS, p.radiusM)) {
       is MechanicsResult.Ok -> r.value
       is MechanicsResult.Err -> return r
@@ -835,7 +927,7 @@ object NewtonianDynamicsLabEngine {
     val muMin = (p.speedMPerS * p.speedMPerS) / (p.gravityMPerS2 * p.radiusM)
     val bankDeg = atan(muMin) * 180.0 / PI
     val vMax = sqrt(p.muAvailable * p.gravityMPerS2 * p.radiusM)
-    val willSkid = p.speedMPerS > vMax + 1e-6
+    val willSkid = abs(p.speedMPerS) > vMax + 1e-6
     val omega = p.speedMPerS / p.radiusM
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
@@ -864,6 +956,15 @@ object NewtonianDynamicsLabEngine {
 
   /** M34 — Centrifugal (rotating-frame fictitious) force vs inertial centripetal force. */
   fun evaluateCentrifugalForce(p: FramesForcesParams): MechanicsResult<DynamicsLabSnapshot> {
+    if (!p.radiusM.isFinite() || p.radiusM <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("radiusM must be finite and > 0"))
+    }
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("gravityMPerS2 must be finite and > 0"))
+    }
+    if (!p.omegaZRadPerS.isFinite() || !p.tProbeS.isFinite()) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("omegaZRadPerS and tProbeS must be finite"))
+    }
     val omega = Vec3(0.0, 0.0, p.omegaZRadPerS)
     val pos = Vec3(p.radiusM, 0.0, 0.0)
     val res = when (val r = NewtonianDynamics.nonInertialPseudoForces(p.massKg, pos, Vec3.ZERO, omegaRadPerS = omega)) {
@@ -899,6 +1000,9 @@ object NewtonianDynamicsLabEngine {
 
   /** M35 — Linearly accelerating non-inertial reference frame (apparent gravity / plumb bob). */
   fun evaluateNonInertialFrame(p: FramesForcesParams): MechanicsResult<DynamicsLabSnapshot> {
+    if (!p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("gravityMPerS2 must be finite and > 0"))
+    }
     val aFrame = Vec3(p.frameAccelXMPerS2, p.frameAccelYMPerS2, 0.0)
     val res = when (val r = NewtonianDynamics.nonInertialPseudoForces(p.massKg, Vec3.ZERO, Vec3.ZERO, frameAccelMPerS2 = aFrame)) {
       is MechanicsResult.Ok -> r.value
@@ -907,7 +1011,15 @@ object NewtonianDynamicsLabEngine {
     val w = Vec3(0.0, -p.massKg * p.gravityMPerS2, 0.0)
     val effWeight = w + res.translationalPseudoN
     val gEff = effWeight.magnitude() / p.massKg
-    val tiltDeg = atan2(-res.translationalPseudoN.x, -effWeight.y.coerceAtLeast(1e-6)) * 180.0 / PI
+    // Apparent vertical points along effWeight = (-m*a_x, -m*(g + a_y)).
+    // Use unclamped signed denominator -effWeight.y = m*(g + a_y) so tilt spans full (-180°, 180°].
+    val tiltDeg = if (gEff < 1e-12) 0.0 else atan2(-res.translationalPseudoN.x, -effWeight.y) * 180.0 / PI
+    val edge = when {
+      gEff < 1e-6 -> "Exact free-fall frame (g_eff = 0): apparent weight vanishes."
+      effWeight.y > 0.0 -> "Extreme downward frame acceleration (a_y < −g): effective gravity reverses!"
+      abs(effWeight.y) <= 1e-6 && abs(effWeight.x) > 0.0 -> "Downward frame acceleration matches g (a_y = −g): apparent gravity is purely horizontal (±90°)."
+      else -> null
+    }
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
         visual = DynamicsVisualPayload.RotatingFrameDiagram(
@@ -931,7 +1043,7 @@ object NewtonianDynamicsLabEngine {
         ),
         regimeLabel = "ACCELERATING FRAME",
         interpretation = "Inside a frame accelerating at a_frame, Newton's law requires adding −m a_frame to real forces, tilting the apparent vertical opposite the horizontal acceleration.",
-        edgeNote = if (effWeight.y >= 0.0) "Extreme downward frame acceleration (a_y ≤ −g): effective gravity reverses!" else null,
+        edgeNote = edge,
       ),
     )
   }
@@ -976,13 +1088,21 @@ object NewtonianDynamicsLabEngine {
 
   /** M37 — Variable forces integrated numerically with EF-6A [MechanicsSimulator] (Dormand–Prince 5(4)). */
   fun evaluateVariableForce(p: VariableForceParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.durationS <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and durationS must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 || !p.durationS.isFinite() || p.durationS <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("massKg and durationS must be finite and > 0"))
+    }
+    if (!p.forceScale.isFinite() || !p.x0M.isFinite() || !p.v0MPerS.isFinite() ||
+      !p.decayTauS.isFinite() || !p.pulseFreqHz.isFinite() || !p.tProbeS.isFinite()
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Variable-force parameters must be finite"))
+    }
+    if (p.law == VariableForceLaw.DAMPED_PULSE && p.decayTauS <= 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("decayTauS must be > 0 for DAMPED_PULSE"))
     }
     val forceFn: (Double, Vec3, Vec3) -> Vec3 = when (p.law) {
       VariableForceLaw.HOOKE_SPRING -> { _, r, _ -> Vec3(-p.forceScale * r.x, 0.0, 0.0) }
       VariableForceLaw.DAMPED_PULSE -> { t, _, _ ->
-        Vec3(p.forceScale * sin(2.0 * PI * p.pulseFreqHz * t) * exp(-t / p.decayTauS.coerceAtLeast(0.2)), 0.0, 0.0)
+        Vec3(p.forceScale * sin(2.0 * PI * p.pulseFreqHz * t) * exp(-t / p.decayTauS), 0.0, 0.0)
       }
       VariableForceLaw.INVERSE_SQUARE -> { _, r, _ ->
         val dist = max(0.35, r.x + 0.5)
@@ -1000,7 +1120,7 @@ object NewtonianDynamicsLabEngine {
       positionM = Vec3(p.x0M, 0.0, 0.0),
       velocityMPerS = Vec3(p.v0MPerS, 0.0, 0.0),
     )
-    val dtOut = (p.durationS / 60.0).coerceIn(0.02, 0.25)
+    val dtOut = (p.durationS / 60.0).coerceIn(1e-5, 0.25)
     val sim = when (
       val r = MechanicsSimulator.simulate(
         initialState = initState,
@@ -1014,20 +1134,63 @@ object NewtonianDynamicsLabEngine {
       is MechanicsResult.Ok -> r.value
       is MechanicsResult.Err -> return r
     }
-    val impulse = when (
-      val q = Quadrature.adaptiveSimpson(
-        { t ->
-          val st = sim.states.minByOrNull { abs(it.timeS - t) } ?: initState
-          forceFn(t, st.positionM, st.velocityMPerS).x
-        },
-        0.0,
-        p.durationS,
-        1e-4,
-        1e-3,
-      )
-    ) {
-      is QuadratureResult.Succeeded -> q.value
-      is QuadratureResult.Failed -> sim.finalMomentumKgMPerS.x - sim.initialMomentumKgMPerS.x
+    val impulse = if (p.law == VariableForceLaw.DAMPED_PULSE) {
+      // Subdivide over simulation steps (and at least ~8 segments per cycle) so adaptive Simpson
+      // cannot terminate early by sampling exact zero crossings of sin(2πft).
+      val cycleSegs = if (abs(p.pulseFreqHz) > 0.0) {
+        kotlin.math.ceil(8.0 * abs(p.pulseFreqHz) * p.durationS).toInt().coerceIn(1, 2048)
+      } else 1
+      val segCount = maxOf(sim.states.size - 1, cycleSegs)
+      var totalImpulse = 0.0
+      for (i in 0 until segCount) {
+        val t0 = p.durationS * i / segCount
+        val t1 = p.durationS * (i + 1) / segCount
+        val seg = Quadrature.adaptiveSimpson({ t -> forceFn(t, Vec3.ZERO, Vec3.ZERO).x }, t0, t1, 1e-8, 1e-7)
+        totalImpulse += when (seg) {
+          is QuadratureResult.Succeeded -> seg.value
+          is QuadratureResult.Failed -> return MechanicsResult.Err(MechanicsFailure.NumericalFailure("Impulse quadrature failed: ${seg.failure}"))
+        }
+      }
+      totalImpulse
+    } else {
+      // Smooth piecewise cubic Hermite interpolation of (x, v) on each output interval [t_i, t_{i+1}]
+      // avoids nearest-neighbor step discontinuities inside adaptive Simpson quadrature.
+      var totalImpulse = 0.0
+      for (i in 0 until sim.states.size - 1) {
+        val s0 = sim.states[i]
+        val s1 = sim.states[i + 1]
+        val h = s1.timeS - s0.timeS
+        if (h <= 0.0) continue
+        val x0 = s0.positionM.x
+        val v0 = s0.velocityMPerS.x
+        val a0 = forceFn(s0.timeS, s0.positionM, s0.velocityMPerS).x / p.massKg
+        val x1 = s1.positionM.x
+        val v1 = s1.velocityMPerS.x
+        val a1 = forceFn(s1.timeS, s1.positionM, s1.velocityMPerS).x / p.massKg
+        val segResult = Quadrature.adaptiveSimpson(
+          { t ->
+            val u = ((t - s0.timeS) / h).coerceIn(0.0, 1.0)
+            val u2 = u * u
+            val u3 = u2 * u
+            val h00 = 2.0 * u3 - 3.0 * u2 + 1.0
+            val h10 = u3 - 2.0 * u2 + u
+            val h01 = -2.0 * u3 + 3.0 * u2
+            val h11 = u3 - u2
+            val xInterp = h00 * x0 + h10 * h * v0 + h01 * x1 + h11 * h * v1
+            val vInterp = h00 * v0 + h10 * h * a0 + h01 * v1 + h11 * h * a1
+            forceFn(t, Vec3(xInterp, 0.0, 0.0), Vec3(vInterp, 0.0, 0.0)).x
+          },
+          s0.timeS,
+          s1.timeS,
+          1e-8,
+          1e-7,
+        )
+        totalImpulse += when (segResult) {
+          is QuadratureResult.Succeeded -> segResult.value
+          is QuadratureResult.Failed -> return MechanicsResult.Err(MechanicsFailure.NumericalFailure("Impulse quadrature failed: ${segResult.failure}"))
+        }
+      }
+      totalImpulse
     }
     val deltaP = sim.finalMomentumKgMPerS.x - sim.initialMomentumKgMPerS.x
     val xPts = sim.states.map { MotionPoint2D(it.timeS, it.timeS, it.positionM.x) }
@@ -1065,8 +1228,13 @@ object NewtonianDynamicsLabEngine {
 
   /** M38 — Linear vs quadratic drag force scaling with speed. */
   fun evaluateDragForces(p: DragResistanceParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.linearCoeffNsPerM <= 0.0 || p.quadraticCoeffKgPerM <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("mass and drag coefficients must be > 0"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 ||
+      !p.linearCoeffNsPerM.isFinite() || p.linearCoeffNsPerM <= 0.0 ||
+      !p.quadraticCoeffKgPerM.isFinite() || p.quadraticCoeffKgPerM <= 0.0 ||
+      !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0 ||
+      !p.speedMPerS.isFinite() || p.speedMPerS < 0.0
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("mass, gravity, and drag coefficients must be finite and > 0; speed finite and >= 0"))
     }
     val w = p.massKg * p.gravityMPerS2
     val fLin = p.linearCoeffNsPerM * p.speedMPerS
@@ -1112,6 +1280,9 @@ object NewtonianDynamicsLabEngine {
 
   /** M39 — Terminal velocity and approach curves (`v_t = mg/b` vs `√(mg/k)`). */
   fun evaluateTerminalVelocity(p: DragResistanceParams): MechanicsResult<DynamicsLabSnapshot> {
+    if (!p.durationS.isFinite() || p.durationS <= 0.0 || !p.tProbeS.isFinite() || p.tProbeS < 0.0) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("durationS must be finite and > 0; tProbeS finite and >= 0"))
+    }
     val vtLin = when (val r = NewtonianDynamics.terminalSpeedLinearDrag(p.massKg, p.linearCoeffNsPerM, p.gravityMPerS2)) {
       is MechanicsResult.Ok -> r.value
       is MechanicsResult.Err -> return r
@@ -1123,16 +1294,21 @@ object NewtonianDynamicsLabEngine {
     val tauLin = p.massKg / p.linearCoeffNsPerM
     val tauQuad = vtQuad / p.gravityMPerS2
     val t90Lin = tauLin * ln(10.0)
-    val t90Quad = tauQuad * 1.47221948958 // atanh(0.9)
-    val linPts = List(CURVE_SAMPLES) { i ->
+    val t90Quad = tauQuad * 1.4722194895832204 // atanh(0.9)
+    val linPts = ArrayList<MotionPoint2D>(CURVE_SAMPLES)
+    val quadPts = ArrayList<MotionPoint2D>(CURVE_SAMPLES)
+    for (i in 0 until CURVE_SAMPLES) {
       val t = p.durationS * i / (CURVE_SAMPLES - 1)
-      val v = (NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, t, p.gravityMPerS2) as MechanicsResult.Ok).value.first
-      MotionPoint2D(t, t, v)
-    }
-    val quadPts = List(CURVE_SAMPLES) { i ->
-      val t = p.durationS * i / (CURVE_SAMPLES - 1)
-      val v = (NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, t, p.gravityMPerS2) as MechanicsResult.Ok).value.first
-      MotionPoint2D(t, t, v)
+      val vLin = when (val r = NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, t, p.gravityMPerS2)) {
+        is MechanicsResult.Ok -> r.value.first
+        is MechanicsResult.Err -> return r
+      }
+      val vQuad = when (val r = NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, t, p.gravityMPerS2)) {
+        is MechanicsResult.Ok -> r.value.first
+        is MechanicsResult.Err -> return r
+      }
+      linPts.add(MotionPoint2D(t, t, vLin))
+      quadPts.add(MotionPoint2D(t, t, vQuad))
     }
     val series = when (p.law) {
       DragLawMode.LINEAR -> listOf(PlotSeries2D("Linear v(t)", linPts))
@@ -1165,63 +1341,118 @@ object NewtonianDynamicsLabEngine {
     )
   }
 
-  /** M40 — Full vertical motion under resistance vs vacuum free fall (with general v₀ support via [MechanicsSimulator]). */
+  /** M40 — Full vertical motion under resistance vs vacuum free fall (linear, quadratic, and combined drag). */
   fun evaluateMotionUnderResistance(p: DragResistanceParams): MechanicsResult<DynamicsLabSnapshot> {
-    if (p.massKg <= 0.0 || p.linearCoeffNsPerM <= 0.0 || p.quadraticCoeffKgPerM <= 0.0 || p.durationS <= 0.0) {
-      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Invalid resistance parameters"))
+    if (!p.massKg.isFinite() || p.massKg <= 0.0 ||
+      !p.gravityMPerS2.isFinite() || p.gravityMPerS2 <= 0.0 ||
+      !p.durationS.isFinite() || p.durationS <= 0.0 ||
+      !p.v0DownMPerS.isFinite() || !p.tProbeS.isFinite() || p.tProbeS < 0.0
+    ) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Invalid resistance parameters: mass, gravity, and duration must be finite and > 0; v0 finite, tProbeS >= 0"))
     }
-    val useQuad = p.law != DragLawMode.LINEAR
-    val useClosedForm = abs(p.v0DownMPerS) < 1e-6
+    val validCoeffs = when (p.law) {
+      DragLawMode.LINEAR -> p.linearCoeffNsPerM.isFinite() && p.linearCoeffNsPerM > 0.0 && p.quadraticCoeffKgPerM.isFinite() && p.quadraticCoeffKgPerM >= 0.0
+      DragLawMode.QUADRATIC -> p.quadraticCoeffKgPerM.isFinite() && p.quadraticCoeffKgPerM > 0.0 && p.linearCoeffNsPerM.isFinite() && p.linearCoeffNsPerM >= 0.0
+      DragLawMode.BOTH -> p.linearCoeffNsPerM.isFinite() && p.linearCoeffNsPerM > 0.0 && p.quadraticCoeffKgPerM.isFinite() && p.quadraticCoeffKgPerM > 0.0
+    }
+    if (!validCoeffs) {
+      return MechanicsResult.Err(MechanicsFailure.InvalidInput("Drag coefficients for mode ${p.law.name} must be finite and > 0"))
+    }
+
+    val tProbeRequested = p.tProbeS.coerceIn(0.0, p.durationS)
+    val useClosedForm = p.law != DragLawMode.BOTH && abs(p.v0DownMPerS) < 1e-6
     val vacPts = List(CURVE_SAMPLES) { i ->
       val t = p.durationS * i / (CURVE_SAMPLES - 1)
       MotionPoint2D(t, t, p.v0DownMPerS * t + 0.5 * p.gravityMPerS2 * t * t)
     }
+
     val resPts: List<MotionPoint2D>
     val vNow: Double
     val yNow: Double
+    val tProbeEff: Double
     val origin: SolutionOrigin
     if (useClosedForm) {
       origin = SolutionOrigin.EXACT_ANALYTICAL
-      resPts = List(CURVE_SAMPLES) { i ->
+      val pts = ArrayList<MotionPoint2D>(CURVE_SAMPLES)
+      for (i in 0 until CURVE_SAMPLES) {
         val t = p.durationS * i / (CURVE_SAMPLES - 1)
-        val pair = if (useQuad) {
-          (NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, t, p.gravityMPerS2) as MechanicsResult.Ok).value
-        } else {
-          (NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, t, p.gravityMPerS2) as MechanicsResult.Ok).value
+        val pair = when (p.law) {
+          DragLawMode.LINEAR -> when (val r = NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, t, p.gravityMPerS2)) {
+            is MechanicsResult.Ok -> r.value
+            is MechanicsResult.Err -> return r
+          }
+          DragLawMode.QUADRATIC -> when (val r = NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, t, p.gravityMPerS2)) {
+            is MechanicsResult.Ok -> r.value
+            is MechanicsResult.Err -> return r
+          }
+          DragLawMode.BOTH -> error("BOTH mode must use numerical ODE integration")
         }
-        MotionPoint2D(t, t, pair.second)
+        pts.add(MotionPoint2D(t, t, pair.second))
       }
-      val nowPair = if (useQuad) {
-        (NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, p.tProbeS, p.gravityMPerS2) as MechanicsResult.Ok).value
-      } else {
-        (NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, p.tProbeS, p.gravityMPerS2) as MechanicsResult.Ok).value
+      resPts = pts
+      val nowPair = when (p.law) {
+        DragLawMode.LINEAR -> when (val r = NewtonianDynamics.verticalDropLinearDragFromRest(p.massKg, p.linearCoeffNsPerM, tProbeRequested, p.gravityMPerS2)) {
+          is MechanicsResult.Ok -> r.value
+          is MechanicsResult.Err -> return r
+        }
+        DragLawMode.QUADRATIC -> when (val r = NewtonianDynamics.verticalDropQuadraticDragFromRest(p.massKg, p.quadraticCoeffKgPerM, tProbeRequested, p.gravityMPerS2)) {
+          is MechanicsResult.Ok -> r.value
+          is MechanicsResult.Err -> return r
+        }
+        DragLawMode.BOTH -> error("BOTH mode must use numerical ODE integration")
       }
       vNow = nowPair.first
       yNow = nowPair.second
+      tProbeEff = tProbeRequested
     } else {
       origin = SolutionOrigin.NUMERICAL_APPROXIMATION
       val forceFn: (Double, Vec3, Vec3) -> Vec3 = { _, _, v ->
-        val drag = if (useQuad) p.quadraticCoeffKgPerM * abs(v.y) * v.y else p.linearCoeffNsPerM * v.y
+        val drag = signedDragForce(p.law, p.linearCoeffNsPerM, p.quadraticCoeffKgPerM, v.y)
         Vec3(0.0, p.massKg * p.gravityMPerS2 - drag, 0.0)
       }
-      val sim = (MechanicsSimulator.simulate(
-        initialState = ParticleState("drop", p.massKg, Vec3.ZERO, Vec3(0.0, p.v0DownMPerS, 0.0)),
-        durationS = p.durationS,
-        outputStepS = (p.durationS / 60.0).coerceIn(0.02, 0.25),
-        forceModel = forceFn,
-      ) as MechanicsResult.Ok).value
+      val sim = when (
+        val r = MechanicsSimulator.simulate(
+          initialState = ParticleState("drop", p.massKg, Vec3.ZERO, Vec3(0.0, p.v0DownMPerS, 0.0)),
+          durationS = p.durationS,
+          outputStepS = (p.durationS / 60.0).coerceIn(1e-5, 0.25),
+          forceModel = forceFn,
+        )
+      ) {
+        is MechanicsResult.Ok -> r.value
+        is MechanicsResult.Err -> return r
+      }
       resPts = sim.states.map { MotionPoint2D(it.timeS, it.timeS, it.positionM.y) }
-      val st = sim.states.minByOrNull { abs(it.timeS - p.tProbeS) } ?: sim.states.last()
+      val st = sim.states.minByOrNull { abs(it.timeS - tProbeRequested) } ?: sim.states.last()
       vNow = st.velocityMPerS.y
       yNow = st.positionM.y
+      tProbeEff = st.timeS
     }
-    val yVacNow = p.v0DownMPerS * p.tProbeS + 0.5 * p.gravityMPerS2 * p.tProbeS * p.tProbeS
-    val vt = if (useQuad) {
-      (NewtonianDynamics.terminalSpeedQuadraticDrag(p.massKg, p.quadraticCoeffKgPerM, p.gravityMPerS2) as MechanicsResult.Ok).value
-    } else {
-      (NewtonianDynamics.terminalSpeedLinearDrag(p.massKg, p.linearCoeffNsPerM, p.gravityMPerS2) as MechanicsResult.Ok).value
+
+    val yVacNow = p.v0DownMPerS * tProbeEff + 0.5 * p.gravityMPerS2 * tProbeEff * tProbeEff
+    val vt = when (p.law) {
+      DragLawMode.LINEAR -> when (val r = NewtonianDynamics.terminalSpeedLinearDrag(p.massKg, p.linearCoeffNsPerM, p.gravityMPerS2)) {
+        is MechanicsResult.Ok -> r.value
+        is MechanicsResult.Err -> return r
+      }
+      DragLawMode.QUADRATIC -> when (val r = NewtonianDynamics.terminalSpeedQuadraticDrag(p.massKg, p.quadraticCoeffKgPerM, p.gravityMPerS2)) {
+        is MechanicsResult.Ok -> r.value
+        is MechanicsResult.Err -> return r
+      }
+      DragLawMode.BOTH -> {
+        val mg = p.massKg * p.gravityMPerS2
+        val b = p.linearCoeffNsPerM
+        val k = p.quadraticCoeffKgPerM
+        // Stable positive root of k*vt^2 + b*vt - m*g = 0
+        (2.0 * mg) / (b + sqrt(b * b + 4.0 * k * mg))
+      }
     }
-    val aNow = p.gravityMPerS2 - (if (useQuad) p.quadraticCoeffKgPerM * abs(vNow) * vNow else p.linearCoeffNsPerM * vNow) / p.massKg
+    val aNow = p.gravityMPerS2 - signedDragForce(p.law, p.linearCoeffNsPerM, p.quadraticCoeffKgPerM, vNow) / p.massKg
+    val edge = when {
+      vNow > vt -> "Launched faster than v_t: drag exceeds weight so object decelerates down toward terminal velocity."
+      p.law == DragLawMode.BOTH -> "Combined drag F_d = -(bv + k|v|v) solved via Dormand–Prince 5(4) ODE integrator; v_t satisfies kv_t² + bv_t = mg."
+      useClosedForm -> "Exact analytical solution from rest."
+      else -> "Non-zero initial speed solved via Dormand–Prince 5(4) ODE integrator."
+    }
     return MechanicsResult.Ok(
       DynamicsLabSnapshot(
         visual = DynamicsVisualPayload.CurvePlot(
@@ -1231,7 +1462,7 @@ object NewtonianDynamicsLabEngine {
             PlotSeries2D("With drag", resPts),
             PlotSeries2D("Vacuum free fall", vacPts, isDashed = true),
           ),
-          probeX = p.tProbeS,
+          probeX = tProbeEff,
         ),
         metrics = listOf(
           LabMetricValue("Drop y(t)", yNow, "m", 2, true),
@@ -1243,12 +1474,18 @@ object NewtonianDynamicsLabEngine {
         ),
         regimeLabel = if (vNow > vt) "DECEL TO v_t" else "RESISTED FALL",
         interpretation = "Air resistance shrinks drop distance relative to vacuum and reduces acceleration smoothly toward zero as v → v_t.",
-        edgeNote = if (vNow > vt) "Launched faster than v_t: drag exceeds weight so object decelerates down toward terminal velocity." else if (useClosedForm) "Exact analytical solution from rest." else "Non-zero initial speed solved via Dormand–Prince 5(4) ODE integrator.",
+        edgeNote = edge,
         origin = origin,
-        tProbeS = p.tProbeS,
+        tProbeS = tProbeEff,
         tMaxS = p.durationS,
       ),
     )
+  }
+
+  private fun signedDragForce(law: DragLawMode, b: Double, k: Double, v: Double): Double = when (law) {
+    DragLawMode.LINEAR -> b * v
+    DragLawMode.QUADRATIC -> k * abs(v) * v
+    DragLawMode.BOTH -> b * v + k * abs(v) * v
   }
 
   private fun fmt(value: Double): String = String.format(java.util.Locale.US, "%.2f", value)

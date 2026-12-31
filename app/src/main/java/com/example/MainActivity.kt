@@ -49,9 +49,17 @@ import com.example.curriculum.CurriculumSearchFilter
 import com.example.ui.SandboxScreen
 import com.example.ui.acoustics.AcousticsExperience
 import com.example.ui.acoustics.AcousticsScreen
+import com.example.ui.circuits.CurrentElectricityScreen
+import com.example.ui.circuits.CurrentMode
 import com.example.ui.curriculum.CurriculumExplorerScreen
 import com.example.ui.designsystem.LabBranchId
 import com.example.ui.designsystem.LabTokens
+import com.example.ui.electrostatics.ElectrostaticsMode
+import com.example.ui.electrostatics.ElectrostaticsScreen
+import com.example.ui.fluids.FluidMode
+import com.example.ui.fluids.FluidScreen
+import com.example.ui.gravitation.GravitationMode
+import com.example.ui.gravitation.GravitationScreen
 import com.example.ui.home.HomeDashboardScreen
 import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.mechanics.MechanicsScreen
@@ -72,6 +80,7 @@ enum class FieldLabModule {
   ACOUSTICS,
   OPTICS,
   MECHANICS,
+  GRAVITATION,
 }
 
 class MainActivity : ComponentActivity() {
@@ -185,6 +194,38 @@ fun FieldLabRoot(
           )
         }
 
+        FieldLabRoute.Gravitation -> {
+          val gravTarget = activeLaunch?.target as? CurriculumLaunchTarget.Gravitation
+          GravitationScreen(
+            initialMode = gravTarget?.mode ?: GravitationMode.UNIVERSAL_LAW,
+            launchKey = activeLaunch?.launchKey?.takeIf { gravTarget != null },
+          )
+        }
+
+        FieldLabRoute.Fluids -> {
+          val fluidTarget = activeLaunch?.target as? CurriculumLaunchTarget.Fluids
+          FluidScreen(
+            initialMode = fluidTarget?.mode ?: FluidMode.STATES_OF_MATTER,
+            launchKey = activeLaunch?.launchKey?.takeIf { fluidTarget != null },
+          )
+        }
+
+        FieldLabRoute.Electrostatics -> {
+          val electroTarget = activeLaunch?.target as? CurriculumLaunchTarget.Electrostatics
+          ElectrostaticsScreen(
+            initialMode = electroTarget?.mode ?: ElectrostaticsMode.ELECTRIC_CHARGE,
+            launchKey = activeLaunch?.launchKey?.takeIf { electroTarget != null },
+          )
+        }
+
+        FieldLabRoute.CurrentElectricity -> {
+          val currentTarget = activeLaunch?.target as? CurriculumLaunchTarget.CurrentElectricity
+          CurrentElectricityScreen(
+            initialMode = currentTarget?.mode ?: CurrentMode.ELECTRIC_CURRENT,
+            launchKey = activeLaunch?.launchKey?.takeIf { currentTarget != null },
+          )
+        }
+
         is FieldLabRoute.Curriculum -> {
           val restoredFilter = runCatching {
             CurriculumSearchFilter.valueOf(savedCurriculumFilterName)
@@ -236,6 +277,10 @@ private fun FieldLabShellTopBar(
     FieldLabRoute.Acoustics -> R.string.module_acoustics to LabBranchId.ACOUSTICS
     FieldLabRoute.Optics -> R.string.module_optics to LabBranchId.OPTICS
     FieldLabRoute.Mechanics -> R.string.module_mechanics to LabBranchId.MECHANICS
+    FieldLabRoute.Gravitation -> R.string.module_gravitation to LabBranchId.GRAVITATION
+    FieldLabRoute.Fluids -> R.string.module_fluids to LabBranchId.FLUIDS
+    FieldLabRoute.Electrostatics -> R.string.module_electrostatics to LabBranchId.ELECTROMAGNETISM
+    FieldLabRoute.CurrentElectricity -> R.string.module_current to LabBranchId.CIRCUITS
     is FieldLabRoute.Curriculum -> R.string.module_curriculum to LabBranchId.MATH_FOUNDATIONS
     FieldLabRoute.Home -> R.string.app_name to LabBranchId.ELECTROMAGNETISM
   }

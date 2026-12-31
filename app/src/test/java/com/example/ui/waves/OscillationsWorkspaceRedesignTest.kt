@@ -34,8 +34,8 @@ class OscillationsWorkspaceRedesignTest {
 
   @Test
   fun modeCatalogCoversAll68ModesWithUniqueTags() {
-    assertEquals(68, OscillationsMode.entries.size)
-    assertEquals(68, OSCILLATIONS_MODE_CATALOG.size)
+    assertEquals(97, OscillationsMode.entries.size)
+    assertEquals(97, OSCILLATIONS_MODE_CATALOG.size)
     assertEquals(
       OscillationsMode.entries.toSet(),
       OSCILLATIONS_MODE_CATALOG.map { it.mode }.toSet(),
@@ -95,12 +95,12 @@ class OscillationsWorkspaceRedesignTest {
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNodeWithTag("shm_mode_content").assertIsDisplayed()
 
-    // Open searchable 68-mode browser sheet.
+    // Open searchable 97-mode browser sheet.
     composeTestRule.onNodeWithTag("osc_open_mode_picker_button").performClick()
     settleSheetAnimation()
     composeTestRule.onNodeWithTag("osc_mode_browser_sheet").assertIsDisplayed()
     composeTestRule.onNode(
-      hasText("68/68") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
+      hasText("97/97") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
       useUnmergedTree = true,
     ).assertIsDisplayed()
 
@@ -108,14 +108,14 @@ class OscillationsWorkspaceRedesignTest {
     composeTestRule.onNodeWithTag("osc_cat_boundaries").performClick()
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNode(
-      hasText("5/68") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
+      hasText("5/97") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
       useUnmergedTree = true,
     ).assertIsDisplayed()
 
     composeTestRule.onNodeWithTag("osc_mode_search_input").performTextInput("polarization")
     composeTestRule.mainClock.advanceTimeByFrame()
     composeTestRule.onNode(
-      hasText("1/68") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
+      hasText("1/97") and hasAnyAncestor(hasTestTag("osc_mode_browser_count")),
       useUnmergedTree = true,
     ).assertIsDisplayed()
 

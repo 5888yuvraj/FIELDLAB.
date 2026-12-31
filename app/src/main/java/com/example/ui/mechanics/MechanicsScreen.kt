@@ -70,7 +70,7 @@ import kotlinx.coroutines.isActive
 import java.util.Locale
 
 /**
- * Dedicated Precision Bench workspace for **Branch M, Group `M-A` — Kinematics (`M1–M20`)**.
+ * Dedicated Precision Bench workspace for **Branch M — Mechanics (`M-A` Kinematics & `M-B` Newtonian Dynamics)**.
  *
  * Mirrors the established `OpticsScreen` architecture:
  * - Grouped filter chips and toggleable inline search.
@@ -96,23 +96,29 @@ fun MechanicsScreen(
   var showInspectorSheet by rememberSaveable { mutableStateOf(false) }
   var isPlaying by rememberSaveable { mutableStateOf(false) }
   var isLifecycleResumed by remember { mutableStateOf(true) }
+  var playbackProbeFrac by remember { mutableStateOf<Float?>(null) }
 
   LaunchedEffect(launchKey, initialMode) {
     if (launchKey != null && launchKey != appliedLaunchKey) {
       appliedLaunchKey = launchKey
       activeMode = initialMode
       isPlaying = false
+      playbackProbeFrac = null
     }
   }
 
   val lifecycleOwner = LocalLifecycleOwner.current
-  DisposableEffect(lifecycleOwner) {
+  DisposableEffect(lifecycleOwner, activeMode) {
     val observer = LifecycleEventObserver { _, event ->
       when (event) {
         Lifecycle.Event.ON_RESUME -> isLifecycleResumed = true
         Lifecycle.Event.ON_PAUSE, Lifecycle.Event.ON_STOP -> {
           isLifecycleResumed = false
           isPlaying = false
+          playbackProbeFrac?.let { frac ->
+            workspaceViewModel.setProbeFraction(activeMode, frac)
+            playbackProbeFrac = null
+          }
         }
         else -> Unit
       }
@@ -127,24 +133,38 @@ fun MechanicsScreen(
     MechanicsMode.filterModes(group = selectedGroup, query = searchQuery)
   }
 
-  val canAnimate = activeMode != MechanicsMode.DISTANCE_DISPLACEMENT && snapshot.tMaxS > 0.0
+  val canAnimate = activeMode.supportsPlayback && snapshot.tMaxS > 0.0 && snapshot.errorMessage == null
   val probeFraction = if (snapshot.tMaxS > 1e-9) {
     (snapshot.tProbeS / snapshot.tMaxS).toFloat().coerceIn(0f, 1f)
   } else {
     0f
   }
+  val usesDeferredPlayback =
+    activeMode.isDynamicsMode ||
+      activeMode.isWorkEnergyMode ||
+      activeMode.isAdvancedMechanicsMode ||
+      activeMode.isExtendedMechanicsMode
+  val displayProbeFraction = if (usesDeferredPlayback && playbackProbeFrac != null) {
+    playbackProbeFrac!!
+  } else {
+    probeFraction
+  }
 
   LaunchedEffect(isPlaying, isLifecycleResumed, activeMode, snapshot.tMaxS) {
     if (!isPlaying || !isLifecycleResumed || !canAnimate) return@LaunchedEffect
     var lastNanos = 0L
-    var currentFrac = probeFraction
+    var currentFrac = displayProbeFraction
     while (isActive) {
       withFrameNanos { frameNanos ->
         if (lastNanos != 0L) {
           val dtSec = ((frameNanos - lastNanos) / 1_000_000_000.0).coerceIn(0.0, 0.05)
           val speed = 1.0 / snapshot.tMaxS.coerceIn(2.0, 12.0)
           currentFrac = ((currentFrac + dtSec * speed) % 1.0).toFloat()
-          workspaceViewModel.setProbeFraction(activeMode, currentFrac)
+          if (usesDeferredPlayback) {
+            playbackProbeFrac = currentFrac
+          } else {
+            workspaceViewModel.setProbeFraction(activeMode, currentFrac)
+          }
         }
         lastNanos = frameNanos
       }
@@ -296,6 +316,7 @@ fun MechanicsScreen(
                   onClick = {
                     activeMode = mode
                     isPlaying = false
+                    playbackProbeFrac = null
                   },
                   accentColor = mechAccent,
                   testTag = "mechanics_mode_chip_${mode.curriculumId.lowercase()}",
@@ -339,6 +360,7 @@ fun MechanicsScreen(
                 snapshot = snapshot,
                 accentColor = mechAccent,
                 contentDescription = stringResource(activeMode.summaryRes),
+                playbackProbeFrac = if (usesDeferredPlayback) playbackProbeFrac else null,
               )
             }
           }
@@ -355,7 +377,15 @@ fun MechanicsScreen(
                 horizontalArrangement = Arrangement.spacedBy(spacing.xs),
               ) {
                 IconButton(
-                  onClick = { isPlaying = !isPlaying },
+                  onClick = {
+                    if (isPlaying && usesDeferredPlayback) {
+                      playbackProbeFrac?.let { frac ->
+                        workspaceViewModel.setProbeFraction(activeMode, frac)
+                      }
+                      playbackProbeFrac = null
+                    }
+                    isPlaying = !isPlaying
+                  },
                   modifier = Modifier.testTag("mechanics_play_pause_button"),
                 ) {
                   Icon(
@@ -369,6 +399,7 @@ fun MechanicsScreen(
                 IconButton(
                   onClick = {
                     isPlaying = false
+                    playbackProbeFrac = null
                     workspaceViewModel.setProbeFraction(activeMode, 0f)
                   },
                   modifier = Modifier.testTag("mechanics_replay_button"),
@@ -380,9 +411,10 @@ fun MechanicsScreen(
                   )
                 }
                 Slider(
-                  value = probeFraction,
+                  value = displayProbeFraction,
                   onValueChange = {
                     isPlaying = false
+                    playbackProbeFrac = null
                     workspaceViewModel.setProbeFraction(activeMode, it)
                   },
                   colors = SliderDefaults.colors(
@@ -396,7 +428,7 @@ fun MechanicsScreen(
                     .testTag("mechanics_time_scrubber"),
                 )
                 Text(
-                  text = "${String.format(Locale.US, "%.2f", snapshot.tProbeS)} s",
+                  text = "${String.format(Locale.US, "%.2f", displayProbeFraction * snapshot.tMaxS)} s",
                   style = LabTokens.typography.telemetryValue,
                   color = mechAccent,
                 )

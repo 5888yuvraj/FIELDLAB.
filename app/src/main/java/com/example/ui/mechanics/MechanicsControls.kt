@@ -287,6 +287,36 @@ fun MechanicsControlsPanel(
           viewModel.updatePolar { it.copy(thetaDDotRadPerS2 = v) }
         }
       }
+
+      else -> if (mode.isWorkEnergyMode) {
+        WorkEnergyControlsPanel(
+          mode = mode,
+          uiState = uiState,
+          accentColor = accentColor,
+          viewModel = viewModel,
+        )
+      } else if (mode.isAdvancedMechanicsMode) {
+        RotationalControlsPanel(
+          mode = mode,
+          uiState = uiState,
+          accentColor = accentColor,
+          viewModel = viewModel,
+        )
+      } else if (mode.isExtendedMechanicsMode) {
+        ExtendedMechanicsControlsPanel(
+          mode = mode,
+          uiState = uiState,
+          accentColor = accentColor,
+          viewModel = viewModel,
+        )
+      } else {
+        DynamicsControlsPanel(
+          mode = mode,
+          uiState = uiState,
+          accentColor = accentColor,
+          viewModel = viewModel,
+        )
+      }
     }
 
     OutlinedButton(
@@ -417,7 +447,7 @@ private fun PresetStrip(
 }
 
 @Composable
-private fun LabSliderRow(
+internal fun LabSliderRow(
   label: String,
   value: Double,
   range: ClosedFloatingPointRange<Double>,

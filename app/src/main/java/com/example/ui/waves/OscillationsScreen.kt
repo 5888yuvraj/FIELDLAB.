@@ -111,6 +111,39 @@ enum class OscillationsMode {
   SURFACE_WAVES,
   PERIODIC_MEDIA,
   PHONON_LATTICE,
+  // CI-13 W-A fundamentals (W1–W4, W6–W9; W5 reuses SHM)
+  PERIODIC_MOTION,
+  OSCILLATORY_MOTION,
+  AMPLITUDE_PERIOD_FREQUENCY,
+  ANGULAR_FREQUENCY_PHASE,
+  SHM_DISPLACEMENT,
+  SHM_VELOCITY,
+  SHM_ACCELERATION,
+  SHM_FORCE,
+  // CI-14 W10–W39 completion (16 new; 14 reused)
+  SHM_ENERGY,
+  MASS_SPRING_SYSTEMS,
+  VERTICAL_SPRING,
+  UNDERDAMPED_OSCILLATIONS,
+  CRITICALLY_DAMPED_MOTION,
+  OVERDAMPED_MOTION,
+  LOGARITHMIC_DECREMENT,
+  QUALITY_FACTOR,
+  RESONANCE_CURVES,
+  FORCED_PHASE_DIFFERENCE,
+  MECHANICAL_IMPEDANCE,
+  PARAMETRIC_RESONANCE,
+  NONLINEAR_OSCILLATIONS,
+  DUFFING_OSCILLATOR,
+  CHAOTIC_OSCILLATIONS,
+  PROGRESSIVE_WAVES,
+  // CI-15 W40–W41 completion (W42–W69 reused unchanged)
+  WAVE_SPEED,
+  WAVELENGTH_FREQUENCY,
+  // CI-16 W70, W84, W96 completion (other 27 in W70–W99 reused unchanged)
+  ACOUSTIC_BEATS,
+  ACOUSTIC_INTERFERENCE,
+  MECHANICAL_DISPERSION,
 }
 
 /** Internal sub-experience selector inside the existing String Waves mode. */
@@ -478,6 +511,55 @@ fun OscillationsScreen(
             )
             OscillationsMode.PHONON_LATTICE -> PhononLatticeContent(
               controller = phononLatticeController ?: viewModel<PhononLatticeViewModel>().controller,
+            )
+            OscillationsMode.PERIODIC_MOTION,
+            OscillationsMode.OSCILLATORY_MOTION,
+            OscillationsMode.AMPLITUDE_PERIOD_FREQUENCY,
+            OscillationsMode.ANGULAR_FREQUENCY_PHASE,
+            OscillationsMode.SHM_DISPLACEMENT,
+            OscillationsMode.SHM_VELOCITY,
+            OscillationsMode.SHM_ACCELERATION,
+            OscillationsMode.SHM_FORCE,
+            -> OscillationFundamentalsContent(
+              mode = activeMode,
+              vm = viewModel<OscillationFundamentalsViewModel>(),
+            )
+            OscillationsMode.SHM_ENERGY,
+            OscillationsMode.MASS_SPRING_SYSTEMS,
+            OscillationsMode.VERTICAL_SPRING,
+            OscillationsMode.UNDERDAMPED_OSCILLATIONS,
+            OscillationsMode.CRITICALLY_DAMPED_MOTION,
+            OscillationsMode.OVERDAMPED_MOTION,
+            OscillationsMode.LOGARITHMIC_DECREMENT,
+            OscillationsMode.QUALITY_FACTOR,
+            OscillationsMode.PROGRESSIVE_WAVES,
+            -> OscillationSystemsCi14Content(
+              mode = activeMode,
+              vm = viewModel<OscillationSystemsCi14ViewModel>(),
+            )
+            OscillationsMode.RESONANCE_CURVES,
+            OscillationsMode.FORCED_PHASE_DIFFERENCE,
+            OscillationsMode.MECHANICAL_IMPEDANCE,
+            OscillationsMode.PARAMETRIC_RESONANCE,
+            OscillationsMode.NONLINEAR_OSCILLATIONS,
+            OscillationsMode.DUFFING_OSCILLATOR,
+            OscillationsMode.CHAOTIC_OSCILLATIONS,
+            -> DrivenNonlinearCi14Content(
+              mode = activeMode,
+              vm = viewModel<DrivenNonlinearCi14ViewModel>(),
+            )
+            OscillationsMode.WAVE_SPEED,
+            OscillationsMode.WAVELENGTH_FREQUENCY,
+            -> WaveQuantitiesCi15Content(
+              mode = activeMode,
+              vm = viewModel<WaveQuantitiesCi15ViewModel>(),
+            )
+            OscillationsMode.ACOUSTIC_BEATS,
+            OscillationsMode.ACOUSTIC_INTERFERENCE,
+            OscillationsMode.MECHANICAL_DISPERSION,
+            -> AcousticWaveQuantitiesCi16Content(
+              mode = activeMode,
+              vm = viewModel<AcousticWaveQuantitiesCi16ViewModel>(),
             )
           }
         }

@@ -43,8 +43,54 @@ fun MechanicsStageCanvas(
   snapshot: MechanicsDisplaySnapshot,
   accentColor: Color,
   contentDescription: String,
+  playbackProbeFrac: Float? = null,
   modifier: Modifier = Modifier,
 ) {
+  if (mode.isDynamicsMode) {
+    DynamicsStageCanvas(
+      mode = mode,
+      snapshot = snapshot,
+      accentColor = accentColor,
+      contentDescription = contentDescription,
+      playbackProbeFrac = playbackProbeFrac,
+      modifier = modifier,
+    )
+    return
+  }
+  if (mode.isWorkEnergyMode) {
+    WorkEnergyStageCanvas(
+      mode = mode,
+      snapshot = snapshot,
+      accentColor = accentColor,
+      contentDescription = contentDescription,
+      playbackProbeFrac = playbackProbeFrac,
+      modifier = modifier,
+    )
+    return
+  }
+  if (mode.isAdvancedMechanicsMode) {
+    RotationalStageCanvas(
+      mode = mode,
+      snapshot = snapshot,
+      accentColor = accentColor,
+      contentDescription = contentDescription,
+      playbackProbeFrac = playbackProbeFrac,
+      modifier = modifier,
+    )
+    return
+  }
+  if (mode.isExtendedMechanicsMode) {
+    ExtendedMechanicsStageCanvas(
+      mode = mode,
+      snapshot = snapshot,
+      accentColor = accentColor,
+      contentDescription = contentDescription,
+      playbackProbeFrac = playbackProbeFrac,
+      modifier = modifier,
+    )
+    return
+  }
+
   val colors = LabTokens.colors
   val gridColor = colors.borderSubtle.copy(alpha = 0.45f)
   val axisColor = colors.textMuted.copy(alpha = 0.72f)
@@ -172,6 +218,8 @@ fun MechanicsStageCanvas(
           probeColor = textPrimary,
         )
       }
+
+      else -> Unit
     }
   }
 }
