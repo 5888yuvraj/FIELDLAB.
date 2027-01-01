@@ -53,7 +53,7 @@ import com.example.ui.designsystem.LabPresetChip
 import com.example.ui.designsystem.LabTokens
 
 /**
- * Current Electricity Precision Bench covering Branch `C` concepts `C1–C42` (`42` modes).
+ * Current Electricity Precision Bench covering Branch `C` modes `C1–C72` (`72` modes).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -260,6 +260,7 @@ fun OpticsScreen(
   val singlePhResult by workspaceViewModel.singlePhoton.result.collectAsStateWithLifecycle()
   val trapParams by workspaceViewModel.opticalTrapping.params.collectAsStateWithLifecycle()
   val trapResult by workspaceViewModel.opticalTrapping.result.collectAsStateWithLifecycle()
+  val closureState by workspaceViewModel.closure.state.collectAsStateWithLifecycle()
 
   val snapshot = when (activeMode) {
     OpticsMode.REFLECTION_LAWS -> buildReflectionSnapshot(reflResult)
@@ -321,6 +322,7 @@ fun OpticsScreen(
     OpticsMode.PHOTON_STATISTICS -> buildPhotonStatsSnapshot(pStatResult)
     OpticsMode.SINGLE_PHOTON_INTERFERENCE -> buildSinglePhotonSnapshot(singlePhResult)
     OpticsMode.OPTICAL_TRAPPING -> buildOpticalTrappingSnapshot(trapResult)
+    else -> buildClosureSnapshot(activeMode, closureState)
   }
 
   val activeControls: @Composable () -> Unit = {
@@ -390,6 +392,7 @@ fun OpticsScreen(
       OpticsMode.PHOTON_STATISTICS -> PhotonStatisticsControls(pStatParams, workspaceViewModel.photonStatistics)
       OpticsMode.SINGLE_PHOTON_INTERFERENCE -> SinglePhotonControls(singlePhParams, workspaceViewModel.singlePhoton)
       OpticsMode.OPTICAL_TRAPPING -> OpticalTrappingControls(trapParams, workspaceViewModel.opticalTrapping)
+      else -> OpticsClosureControls(activeMode, closureState, workspaceViewModel.closure)
     }
   }
 
@@ -658,6 +661,7 @@ fun OpticsScreen(
               OpticsMode.PHOTON_STATISTICS -> PhotonStatisticsStage(pStatResult)
               OpticsMode.SINGLE_PHOTON_INTERFERENCE -> SinglePhotonStage(singlePhParams, singlePhResult)
               OpticsMode.OPTICAL_TRAPPING -> OpticalTrappingStage(trapResult)
+              else -> OpticsClosureStage(activeMode, closureState)
             }
 
             // Live 3-tile SI readout strip.

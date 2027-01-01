@@ -5,12 +5,13 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.example.FieldLabRoot
 import com.example.curriculum.CurriculumImplementationRegistry
+import com.example.curriculum.CurriculumImplementationStatus
 import com.example.curriculum.CurriculumLaunchTarget
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.theme.FieldLabTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,8 +51,14 @@ class Batch39IntegrationTest {
   }
 
   @Test
-  fun w70_remainsUnmappedToAvoidDuplicatingBeatsEngine() {
-    assertNull(CurriculumImplementationRegistry.mappingFor("W70"))
+  fun w70_mapsReadyToAcousticBeats() {
+    val mapping = CurriculumImplementationRegistry.mappingFor("W70")
+    assertNotNull("Expected READY mapping for W70", mapping)
+    assertEquals(CurriculumImplementationStatus.READY, mapping!!.status)
+    assertEquals(
+      CurriculumLaunchTarget.Oscillations(mode = OscillationsMode.ACOUSTIC_BEATS),
+      mapping.launchTarget,
+    )
   }
 
   @Test

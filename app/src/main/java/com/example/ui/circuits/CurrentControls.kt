@@ -123,7 +123,7 @@ internal fun CurrentControlsPanel(
         }
       }
 
-      else -> CurrentCi20ControlsPanel(mode = mode, s = s, accent = accent, vm = vm)
+      else -> CurrentCi22ControlsPanel(mode = mode, s = s, accent = accent, vm = vm)
     }
   }
 }

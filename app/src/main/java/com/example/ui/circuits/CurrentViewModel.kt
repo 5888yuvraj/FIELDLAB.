@@ -8,6 +8,8 @@ import com.example.physics.circuits.CurrentFundamentalsFacade.MaterialPreset
 import com.example.physics.circuits.CurrentFundamentalsFacade.ViDevice
 import com.example.physics.circuits.DcCircuitsAndRcFacade.SuperconductorMaterial
 import com.example.physics.circuits.DcCircuitsAndRcFacade.TempMaterial
+import com.example.physics.circuits.GeneratorsAndRectifiersFacade.FilterTopology
+import com.example.physics.circuits.GeneratorsAndRectifiersFacade.RectifierTopology
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -65,6 +67,54 @@ data class CurrentUiState(
   val rcCUf: Double = 100.0,
   val rcProbeTau: Double = 1.0,
   val useTrapBe: Boolean = true,
+  // CI-21 state (C43–C72)
+  val rcParallel: Boolean = false,
+  val rcParallelCurrentMa: Double = 10.0,
+  val rcInitialV: Double = 0.0,
+  val rlROhm: Double = 10.0,
+  val rlLMh: Double = 200.0,
+  val rlL2Mh: Double = 120.0,
+  val rlInitialA: Double = 0.0,
+  val lcProbeFraction: Double = 0.25,
+  val rlcParallel: Boolean = false,
+  val rlcROhm: Double = 20.0,
+  val rlcStepMode: Boolean = true,
+  val pulseIsRl: Boolean = false,
+  val pulseWidthTau: Double = 1.5,
+  val acVPeakV: Double = 170.0,
+  val acIPeakA: Double = 5.0,
+  val acVRmsV: Double = 120.0,
+  val acIRmsA: Double = 10.0,
+  val acFreqHz: Double = 60.0,
+  val acPhaseDeg: Double = 30.0,
+  val acDcOffsetV: Double = 0.0,
+  val rlcSweepSpanMax: Double = 4.0,
+  val targetPf: Double = 0.95,
+  val xfmrPractical: Boolean = false,
+  val xfmrN1: Double = 100.0,
+  val xfmrN2: Double = 200.0,
+  val xfmrRWindingOhm: Double = 2.0,
+  val xfmrXLeakOhm: Double = 3.0,
+  val xfmrRCoreOhm: Double = 1500.0,
+  val xfmrXMagOhm: Double = 800.0,
+  val couplingK: Double = 0.75,
+  val coilsAiding: Boolean = true,
+  // CI-22 state (C73–C75)
+  val genTurns: Int = 100,
+  val genBFieldT: Double = 0.4,
+  val genAreaCm2: Double = 120.0,
+  val genRpm: Double = 1800.0,
+  val genPolePairs: Int = 2,
+  val genPhaseDeg: Double = 0.0,
+  val rectTopology: RectifierTopology = RectifierTopology.BRIDGE,
+  val rectVPeakV: Double = 16.0,
+  val rectFreqHz: Double = 60.0,
+  val rectLoadOhm: Double = 250.0,
+  val rectDiodeDropV: Double = 0.7,
+  val rectIdealMode: Boolean = false,
+  val filterTopology: FilterTopology = FilterTopology.CAPACITOR,
+  val filterCapUf: Double = 470.0,
+  val filterIndMh: Double = 200.0,
 )
 
 @Immutable
@@ -102,7 +152,7 @@ class CurrentViewModel : ViewModel() {
           resistanceOhm = d.resistanceOhm,
           viVoltageV = if (d.viDevice == ViDevice.DIODE) 0.65 else 5.0,
         )
-        else -> resetCi20State(mode, s, d)
+        else -> resetCi22State(mode, s, d)
       }
     }
   }
@@ -218,7 +268,7 @@ class CurrentViewModel : ViewModel() {
           CurrentMetric("Behavior", if (r.isLinear) "Linear (ohmic)" else "Nonlinear", ""),
         ) to "Static and dynamic resistance match only for linear ohmic devices"
       }
-      else -> metricsForCi20(mode, s)
+      else -> metricsForCi22(mode, s)
     }
   }
 }

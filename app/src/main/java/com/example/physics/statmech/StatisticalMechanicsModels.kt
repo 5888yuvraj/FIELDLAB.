@@ -136,6 +136,7 @@ data class Ising2DMonteCarloResult(
   val susceptibilityPerSpinPerJ: Double,
   val equivalentLatticeGasDensity: Double,
   val sweepsMeasured: Int,
+  val finalSpins: IntArray = IntArray(0),
 )
 
 /** Brownian motion & Langevin / fluctuation-dissipation theorem summary (T98–T100). */

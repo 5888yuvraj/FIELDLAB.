@@ -9,7 +9,6 @@ import com.example.curriculum.CurriculumImplementationStatus
 import com.example.curriculum.CurriculumLaunchTarget
 import com.example.ui.theme.FieldLabTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -42,10 +41,18 @@ class Batch42IntegrationTest {
       assertEquals(mode, (mapping.launchTarget as CurriculumLaunchTarget.Oscillations).mode)
     }
 
-    // W96 (Mechanical wave dispersion) skipped due to overlap with W60 + W98 + W100; W70 & W84 remain skipped.
-    assertNull(CurriculumImplementationRegistry.mappingFor("W96"))
-    assertNull(CurriculumImplementationRegistry.mappingFor("W70"))
-    assertNull(CurriculumImplementationRegistry.mappingFor("W84"))
+    // Formerly skipped W96, W70, and W84 now have authoritative READY mappings.
+    val closedTargets = mapOf(
+      "W96" to OscillationsMode.MECHANICAL_DISPERSION,
+      "W70" to OscillationsMode.ACOUSTIC_BEATS,
+      "W84" to OscillationsMode.ACOUSTIC_INTERFERENCE,
+    )
+    closedTargets.forEach { (id, mode) ->
+      val mapping = CurriculumImplementationRegistry.mappingFor(id)
+      requireNotNull(mapping) { "Missing registry mapping for $id" }
+      assertEquals(CurriculumImplementationStatus.READY, mapping.status)
+      assertEquals(CurriculumLaunchTarget.Oscillations(mode), mapping.launchTarget)
+    }
   }
 
   @Test

@@ -1,5 +1,6 @@
 package com.example.physics.optics
 
+import com.example.physics.foundations.SpecialFunctions
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -200,18 +201,9 @@ object RayleighCriterionEngine {
     return (val2 * val2).coerceIn(0.0, 1.0)
   }
 
-  private fun besselJ1(x: Double): Double {
-    // Rapidly convergent power series up to x <= 14 (plenty for central Airy lobe + 3 rings).
-    var sum = 0.0
-    var term = x * 0.5
-    var k = 0
-    while (k < 28 && abs(term) > 1e-12) {
-      sum += term
-      k++
-      term *= -(x * x * 0.25) / (k.toDouble() * (k + 1.0))
-    }
-    return sum
-  }
+  /** Delegates to EF-verified [SpecialFunctions.besselJ1] (stable across series, Miller, and Hankel domains). */
+  internal fun besselJ1(x: Double): Double =
+    if (!x.isFinite()) 0.0 else SpecialFunctions.besselJ1(x)
 
   fun solve(params: RayleighParams): RayleighResult {
     val ratio = params.separationRatioToRayleigh.coerceIn(0.2, 2.2)

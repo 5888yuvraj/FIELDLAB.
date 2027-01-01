@@ -8,7 +8,6 @@ import com.example.curriculum.CurriculumImplementationStatus
 import com.example.curriculum.CurriculumLaunchTarget
 import com.example.ui.theme.FieldLabTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -46,9 +45,16 @@ class Batch41IntegrationTest {
       assertEquals(mode, (mapping.launchTarget as CurriculumLaunchTarget.Oscillations).mode)
     }
 
-    // Skipped W-D concepts remain unmapped/PLANNED.
-    assertNull(CurriculumImplementationRegistry.mappingFor("W70"))
-    assertNull(CurriculumImplementationRegistry.mappingFor("W84"))
+    // Formerly skipped W-D concepts now have authoritative READY mappings.
+    val w70 = CurriculumImplementationRegistry.mappingFor("W70")
+    requireNotNull(w70) { "Missing registry mapping for W70" }
+    assertEquals(CurriculumImplementationStatus.READY, w70.status)
+    assertEquals(CurriculumLaunchTarget.Oscillations(OscillationsMode.ACOUSTIC_BEATS), w70.launchTarget)
+
+    val w84 = CurriculumImplementationRegistry.mappingFor("W84")
+    requireNotNull(w84) { "Missing registry mapping for W84" }
+    assertEquals(CurriculumImplementationStatus.READY, w84.status)
+    assertEquals(CurriculumLaunchTarget.Oscillations(OscillationsMode.ACOUSTIC_INTERFERENCE), w84.launchTarget)
 
     // W80 remains mapped to existing String Waves experience.
     val w80 = CurriculumImplementationRegistry.mappingFor("W80")

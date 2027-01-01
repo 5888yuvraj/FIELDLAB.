@@ -24,13 +24,17 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.ElectricalServices
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Functions
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material.icons.outlined.Waves
+import androidx.compose.material.icons.outlined.Whatshot
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -191,6 +195,58 @@ private val HOME_MODULES = listOf(
     syllabusRoute = FieldLabRoute.Curriculum(branchCode = "C", groupCode = "C-A"),
     syllabusCodeLabel = "C-A",
     syllabusTestTag = "home_syllabus_link_current",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Electronics,
+    branchId = LabBranchId.CIRCUITS,
+    icon = Icons.Outlined.Memory,
+    titleRes = R.string.home_mod_electronics_title,
+    descriptionRes = R.string.home_mod_electronics_desc,
+    topicsRes = R.string.home_mod_electronics_topics,
+    testTag = "home_card_electronics",
+    contentDescriptionRes = R.string.cd_home_open_electronics,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "C", groupCode = "C-E"),
+    syllabusCodeLabel = "C-E",
+    syllabusTestTag = "home_syllabus_link_electronics",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Magnetism,
+    branchId = LabBranchId.ELECTROMAGNETISM,
+    icon = Icons.Outlined.Explore,
+    titleRes = R.string.home_mod_magnetism_title,
+    descriptionRes = R.string.home_mod_magnetism_desc,
+    topicsRes = R.string.home_mod_magnetism_topics,
+    testTag = "home_card_magnetism",
+    contentDescriptionRes = R.string.cd_home_open_magnetism,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "EM", groupCode = "EM-A"),
+    syllabusCodeLabel = "EM-A",
+    syllabusTestTag = "home_syllabus_link_magnetism",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.Thermal,
+    branchId = LabBranchId.THERMODYNAMICS,
+    icon = Icons.Outlined.Whatshot,
+    titleRes = R.string.home_mod_thermal_title,
+    descriptionRes = R.string.home_mod_thermal_desc,
+    topicsRes = R.string.home_mod_thermal_topics,
+    testTag = "home_card_thermal",
+    contentDescriptionRes = R.string.cd_home_open_thermal,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "T", groupCode = "T-A"),
+    syllabusCodeLabel = "T-A",
+    syllabusTestTag = "home_syllabus_link_thermal",
+  ),
+  HomeModuleSpec(
+    route = FieldLabRoute.MathFoundations,
+    branchId = LabBranchId.MATH_FOUNDATIONS,
+    icon = Icons.Outlined.Functions,
+    titleRes = R.string.home_mod_mf_title,
+    descriptionRes = R.string.home_mod_mf_desc,
+    topicsRes = R.string.home_mod_mf_topics,
+    testTag = "home_card_mf",
+    contentDescriptionRes = R.string.cd_home_open_mf,
+    syllabusRoute = FieldLabRoute.Curriculum(branchCode = "MF", groupCode = "MF-A"),
+    syllabusCodeLabel = "MF-A",
+    syllabusTestTag = "home_syllabus_link_mf",
   ),
 )
 

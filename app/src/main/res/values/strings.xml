@@ -1476,6 +1476,87 @@
     <string name="optics_mode_o84_title">Optical trapping</string>
     <string name="optics_mode_o84_short">Opt. Tweezers</string>
     <string name="optics_mode_o84_summary">Rayleigh Ashkin optical tweezers balancing dipole gradient force against radiation scattering pressure with axial stability analysis.</string>
+    <string name="optics_mode_o1_title">Nature of light</string>
+    <string name="optics_mode_o1_short">Nature</string>
+    <string name="optics_mode_o1_summary">Wave-particle duality linking wavelength, frequency, photon energy, momentum, and irradiance flux across UV, visible, and IR bands.</string>
+    <string name="optics_mode_o2_title">Rectilinear propagation of light</string>
+    <string name="optics_mode_o2_short">Rectilinear</string>
+    <string name="optics_mode_o2_summary">Geometric shadow cones (umbra and penumbra) and pinhole camera projection with magnification and edge blur.</string>
+    <string name="optics_mode_o3_title">Speed of light</string>
+    <string name="optics_mode_o3_short">Speed of light</string>
+    <string name="optics_mode_o3_summary">Fizeau toothed-wheel measurement of c, round-trip flight time, and medium phase speed v = c/n.</string>
+    <string name="optics_mode_o4_title">Reflection of light</string>
+    <string name="optics_mode_o4_short">Reflection</string>
+    <string name="optics_mode_o4_summary">Compares specular mirror reflection against microfacet surface roughness and Lambertian diffuse scatter.</string>
+    <string name="optics_mode_o7_title">Spherical mirrors</string>
+    <string name="optics_mode_o7_short">Sph. mirrors</string>
+    <string name="optics_mode_o7_summary">Concave and convex spherical mirror geometry, sagitta profile, and marginal-ray longitudinal aberration.</string>
+    <string name="optics_mode_o8_title">Concave mirrors</string>
+    <string name="optics_mode_o8_short">Concave</string>
+    <string name="optics_mode_o8_summary">Paraxial concave mirror imaging curve across all five object zones from beyond C to inside F.</string>
+    <string name="optics_mode_o9_title">Convex mirrors</string>
+    <string name="optics_mode_o9_short">Convex</string>
+    <string name="optics_mode_o9_summary">Diverging convex mirror virtual diminished imaging and wide-angle field-of-view gain.</string>
+    <string name="optics_mode_o11_title">Magnification</string>
+    <string name="optics_mode_o11_short">Magnification</string>
+    <string name="optics_mode_o11_summary">Unifies lateral, axial longitudinal, and angular magnification for thin imaging systems.</string>
+    <string name="optics_mode_o12_title">Refraction of light</string>
+    <string name="optics_mode_o12_short">Refraction</string>
+    <string name="optics_mode_o12_summary">Planar dielectric boundary refraction verifying Fermat least-time optical path length minimization.</string>
+    <string name="optics_mode_o13_title">Refractive index</string>
+    <string name="optics_mode_o13_short">Refr. index</string>
+    <string name="optics_mode_o13_summary">Absolute and relative refractive index with two-term Cauchy wavelength dispersion across optical media.</string>
+    <string name="optics_mode_o20_title">Scattering of light</string>
+    <string name="optics_mode_o20_short">Scattering</string>
+    <string name="optics_mode_o20_summary">Exact Lorenz–Mie vs Rayleigh scattering spectrum explaining blue sky and aerosol transition regimes.</string>
+    <string name="optics_mode_o27_title">Lens aberrations</string>
+    <string name="optics_mode_o27_short">Aberrations</string>
+    <string name="optics_mode_o27_summary">Unified chromatic, spherical, and Petzval field curvature aberration budget with selectable optical glass.</string>
+    <string name="optics_mode_o32_title">Refracting telescopes</string>
+    <string name="optics_mode_o32_short">Refractors</string>
+    <string name="optics_mode_o32_summary">Compares inverted Keplerian and erect Galilean refracting telescopes, tube length, and exit pupil.</string>
+    <string name="optics_mode_o41_title">Interference of light</string>
+    <string name="optics_mode_o41_short">Interference</string>
+    <string name="optics_mode_o41_summary">Two-beam coherent wave superposition, phase difference curve, and fringe visibility.</string>
+    <string name="optics_mode_o48_title">Diffraction of light</string>
+    <string name="optics_mode_o48_short">Diffraction</string>
+    <string name="optics_mode_o48_summary">Aperture diffraction spread across Fresnel near-field and Fraunhofer far-field transition regimes.</string>
+    <string name="optics_mode_o51_title">Single-slit diffraction</string>
+    <string name="optics_mode_o51_short">Single-slit</string>
+    <string name="optics_mode_o51_summary">Exact Fraunhofer sinc² single-slit pattern with central maximum width and secondary peak ratio.</string>
+    <string name="optics_mode_o52_title">Double-slit diffraction</string>
+    <string name="optics_mode_o52_short">Double-slit</string>
+    <string name="optics_mode_o52_summary">Finite-width double-slit intensity multiplying cos² interference fringes by single-slit envelope.</string>
+    <string name="optics_mode_o56_title">Polarization of light</string>
+    <string name="optics_mode_o56_short">Polarization</string>
+    <string name="optics_mode_o56_summary">Unpolarized, linear, circular, and elliptical transverse wave states with Stokes parameters and DoP.</string>
+    <string name="optics_mode_o57_title">Malus\'s law</string>
+    <string name="optics_mode_o57_short">Malus\'s law</string>
+    <string name="optics_mode_o57_summary">Polarizer-analyzer cos²θ transmission with optional inserted middle sheet across crossed polarizers.</string>
+    <string name="optics_mode_o58_title">Brewster\'s law</string>
+    <string name="optics_mode_o58_short">Brewster\'s</string>
+    <string name="optics_mode_o58_summary">Exact Fresnel s- and p-reflectance curves locating zero p-reflection polarizing angle θ_B = arctan(n₂/n₁).</string>
+    <string name="optics_mode_o62_title">Circular and elliptical polarization</string>
+    <string name="optics_mode_o62_short">Elliptical pol</string>
+    <string name="optics_mode_o62_summary">2D Lissajous polarization ellipse with exact Stokes vector, tilt, ellipticity angle, and handedness.</string>
+    <string name="optics_mode_o63_title">Electromagnetic nature of light</string>
+    <string name="optics_mode_o63_short">EM light</string>
+    <string name="optics_mode_o63_summary">Orthogonal in-phase E and B waves, wave impedance η, Poynting irradiance, and radiation pressure.</string>
+    <string name="optics_mode_o64_title">Dispersion relations</string>
+    <string name="optics_mode_o64_short">Dispersion rel</string>
+    <string name="optics_mode_o64_summary">Three-term Sellmeier dispersion n(λ), chromatic slope dn/dλ, and group-velocity dispersion β₂.</string>
+    <string name="optics_mode_o65_title">Group and phase velocity of light</string>
+    <string name="optics_mode_o65_short">v_g &amp; v_p</string>
+    <string name="optics_mode_o65_summary">Compares phase velocity c/n against Rayleigh group velocity c/n_g in dispersive optical glasses.</string>
+    <string name="optics_mode_o66_title">Optical coherence</string>
+    <string name="optics_mode_o66_short">Coherence</string>
+    <string name="optics_mode_o66_summary">Temporal coherence length alongside Van Cittert–Zernike circular-source spatial coherence |γ₁₂|.</string>
+    <string name="optics_mode_o85_title">Photonic crystals</string>
+    <string name="optics_mode_o85_short">Phot. crystal</string>
+    <string name="optics_mode_o85_summary">1D quarter-wave Bragg photonic crystal stop-band computed via exact transfer-matrix method.</string>
+    <string name="optics_mode_o86_title">Metamaterials and negative refractive index</string>
+    <string name="optics_mode_o86_short">Metamaterials</string>
+    <string name="optics_mode_o86_summary">Drude + SRR left-handed double-negative medium with negative refractive index and Snell refraction.</string>
 
     <!-- CI-1: Mechanics Branch Workspace (M-A Kinematics, M1–M20) -->
     <string name="module_mechanics">Mechanics</string>
@@ -2948,4 +3029,594 @@
     <string name="current_c42_title">Discharging of capacitors</string>
     <string name="current_c42_short">RC Discharge</string>
     <string name="current_c42_summary">Source-free RC decay showing signed negative current, heat dissipation, and MNA transient cross-check.</string>
+
+    <!-- CI-21: Transients, AC Fundamentals, RLC Resonance, Power & Transformers (C43–C72) -->
+    <string name="current_group_ac_fundamentals">AC Basics</string>
+    <string name="current_group_ac_rlc_power">RLC &amp; Power</string>
+
+    <string name="current_c43_title">RC circuits</string>
+    <string name="current_c43_short">RC Circuits</string>
+    <string name="current_c43_summary">Series and parallel first-order RC transient response cross-checked against the MNA transient solver.</string>
+    <string name="current_c44_title">RC time constant</string>
+    <string name="current_c44_short">τ = RC</string>
+    <string name="current_c44_summary">Explores exponential charging and decay milestones at 1τ (63.2%), 3τ (95.0%), and 5τ (99.3%).</string>
+    <string name="current_c45_title">RL circuits</string>
+    <string name="current_c45_short">RL Circuits</string>
+    <string name="current_c45_summary">Series RL inductor current and voltage transient response cross-checked with MNA transient integration.</string>
+    <string name="current_c46_title">RL time constant</string>
+    <string name="current_c46_short">τ = L/R</string>
+    <string name="current_c46_summary">Relates inductive time constant τ = L/R to current rise rate, induced voltage decay, and stored magnetic energy.</string>
+    <string name="current_c47_title">LC oscillations</string>
+    <string name="current_c47_short">LC Tank</string>
+    <string name="current_c47_summary">Ideal lossless LC tank exchanging electric energy ½CV² and magnetic energy ½LI² at f₀ = 1/(2π√LC).</string>
+    <string name="current_c48_title">RLC circuits</string>
+    <string name="current_c48_short">RLC Transient</string>
+    <string name="current_c48_summary">Series and parallel RLC second-order transients comparing exact closed-form solutions against MNA.</string>
+    <string name="current_c49_title">Damped electrical oscillations</string>
+    <string name="current_c49_short">Damped RLC</string>
+    <string name="current_c49_summary">Visualizes underdamped, critically damped, and overdamped regimes with damping ratio ζ and logarithmic decrement.</string>
+    <string name="current_c50_title">Transient response</string>
+    <string name="current_c50_short">Transients</string>
+    <string name="current_c50_summary">Natural and step transient behavior governed by α, ω₀, and initial energy storage.</string>
+    <string name="current_c51_title">First-order circuit analysis</string>
+    <string name="current_c51_short">1st-Order Pulse</string>
+    <string name="current_c51_summary">Piecewise-constant pulse response for RC and RL circuits preserving state continuity across switching edges.</string>
+    <string name="current_c52_title">Second-order circuit analysis</string>
+    <string name="current_c52_short">2nd-Order RLC</string>
+    <string name="current_c52_summary">Evaluates characteristic roots, quality factor Q, damped frequency ω_d, and transient settling.</string>
+    <string name="current_c53_title">Alternating current fundamentals</string>
+    <string name="current_c53_short">AC Basics</string>
+    <string name="current_c53_summary">Time-varying sinusoidal voltage and current waveforms with period, angular frequency, and phase shift.</string>
+    <string name="current_c54_title">Sinusoidal voltage and current</string>
+    <string name="current_c54_short">Sinusoids</string>
+    <string name="current_c54_summary">Plots v(t) and i(t) over two cycles illustrating amplitude, offset, and lead/lag timing.</string>
+    <string name="current_c55_title">Peak and RMS values</string>
+    <string name="current_c55_short">Peak &amp; RMS</string>
+    <string name="current_c55_summary">Compares peak, peak-to-peak, full-cycle average, half-cycle rectified average, and true RMS values.</string>
+    <string name="current_c56_title">AC frequency and phase</string>
+    <string name="current_c56_short">Freq &amp; Phase</string>
+    <string name="current_c56_summary">Relates frequency f, period T = 1/f, angular frequency ω = 2πf, and phase lead or lag angle φ.</string>
+    <string name="current_c57_title">AC through resistors</string>
+    <string name="current_c57_short">AC Resistor</string>
+    <string name="current_c57_summary">Purely resistive AC element with zero phase shift and frequency-independent impedance Z = R.</string>
+    <string name="current_c58_title">AC through capacitors</string>
+    <string name="current_c58_short">AC Capacitor</string>
+    <string name="current_c58_summary">Purely capacitive AC element where current leads voltage by 90° under the e^{+jωt} phasor convention.</string>
+    <string name="current_c59_title">AC through inductors</string>
+    <string name="current_c59_short">AC Inductor</string>
+    <string name="current_c59_summary">Purely inductive AC element where voltage leads current by 90° under the e^{+jωt} phasor convention.</string>
+    <string name="current_c60_title">Capacitive reactance</string>
+    <string name="current_c60_short">Reactance X_C</string>
+    <string name="current_c60_summary">Frequency sweep of capacitive reactance magnitude |X_C| = 1/(2πfC) on a logarithmic frequency axis.</string>
+    <string name="current_c61_title">Inductive reactance</string>
+    <string name="current_c61_short">Reactance X_L</string>
+    <string name="current_c61_summary">Frequency sweep of inductive reactance magnitude X_L = 2πfL rising linearly with frequency.</string>
+    <string name="current_c62_title">Impedance</string>
+    <string name="current_c62_short">Impedance Z</string>
+    <string name="current_c62_summary">Complex series and parallel RLC impedance Z and admittance Y cross-checked with MNA AC nodal analysis.</string>
+    <string name="current_c63_title">Phasor diagrams</string>
+    <string name="current_c63_short">Phasors</string>
+    <string name="current_c63_summary">Complex-plane phasor arrows for branch voltages (series) or branch currents (parallel) and resultant sum.</string>
+    <string name="current_c64_title">Series RLC circuits</string>
+    <string name="current_c64_short">Series RLC</string>
+    <string name="current_c64_summary">Frequency sweep of series RLC impedance magnitude and current peaking at resonant frequency f₀.</string>
+    <string name="current_c65_title">Parallel RLC circuits</string>
+    <string name="current_c65_short">Parallel RLC</string>
+    <string name="current_c65_summary">Frequency sweep of parallel RLC response where impedance peaks and source current dips at resonance.</string>
+    <string name="current_c66_title">Electrical resonance</string>
+    <string name="current_c66_short">Resonance</string>
+    <string name="current_c66_summary">Analyzes resonant frequency f₀, quality factor Q, and −3 dB bandwidth for series and parallel RLC tanks.</string>
+    <string name="current_c67_title">Power in AC circuits</string>
+    <string name="current_c67_short">AC Power</string>
+    <string name="current_c67_summary">Instantaneous power p(t) = v(t)i(t) oscillating at 2f alongside average real power P.</string>
+    <string name="current_c68_title">Power factor</string>
+    <string name="current_c68_short">Power Factor</string>
+    <string name="current_c68_summary">Quantifies PF = cos φ = P/S for lagging inductive, leading capacitive, and unity-PF loads.</string>
+    <string name="current_c69_title">Real, reactive and apparent power</string>
+    <string name="current_c69_short">P, Q, S</string>
+    <string name="current_c69_summary">Complex power triangle decomposing apparent power S into real power P and reactive power Q.</string>
+    <string name="current_c70_title">Power factor correction</string>
+    <string name="current_c70_short">PF Correction</string>
+    <string name="current_c70_summary">Sizes an ideal shunt capacitor to raise lagging power factor and reduce RMS line current.</string>
+    <string name="current_c71_title">Transformers</string>
+    <string name="current_c71_short">Transformers</string>
+    <string name="current_c71_summary">Ideal lossless transformer ratio model compared with a simplified practical lossy equivalent.</string>
+    <string name="current_c72_title">Mutual induction</string>
+    <string name="current_c72_short">Mutual Ind.</string>
+    <string name="current_c72_summary">Coupled inductors with M = k√(L₁L₂), aiding/opposing dot convention, induced EMF, and passivity check.</string>
+
+    <!-- CI-22: C73–C75 (Current Electricity C-D completion) -->
+    <string name="current_c73_title">Electrical generators</string>
+    <string name="current_c73_short">Generators</string>
+    <string name="current_c73_summary">Rotating-coil Faraday induction with flux linkage, pole-pair electrical frequency, phase, and peak/RMS EMF.</string>
+    <string name="current_c74_title">Rectification</string>
+    <string name="current_c74_short">Rectification</string>
+    <string name="current_c74_summary">Half-wave, center-tapped, and bridge diode conduction paths with average/RMS output, ripple factor, PIV, and efficiency.</string>
+    <string name="current_c75_title">Filtering and smoothing</string>
+    <string name="current_c75_short">Filtering</string>
+    <string name="current_c75_summary">Time-domain capacitor smoothing from startup to steady state compared with analytical LC-choke and π-filter ripple attenuation.</string>
+
+    <!-- CI-22: Electronics & Networks Precision Bench (C76–C102) -->
+    <string name="module_electronics">Electronics &amp; Networks</string>
+    <string name="home_mod_electronics_title">Electronics &amp; Networks</string>
+    <string name="home_mod_electronics_desc">Semiconductors, diodes, transistors, op-amps, oscillators, digital logic, ADC/DAC, sensors, graph theory, and two-port networks.</string>
+    <string name="home_mod_electronics_topics">SEMICONDUCTORS · TRANSISTORS · DIGITAL · TWO-PORTS</string>
+    <string name="cd_home_open_electronics">Open Electronics and Networks workbench</string>
+
+    <string name="elec_group_all">All</string>
+    <string name="elec_group_semiconductors">Semiconductors</string>
+    <string name="elec_group_diodes">Diodes &amp; Rect.</string>
+    <string name="elec_group_analog">Transistors &amp; Analog</string>
+    <string name="elec_group_digital">Digital &amp; Sensors</string>
+    <string name="elec_group_networks">Networks</string>
+
+    <string name="elec_c76_title">Semiconductor fundamentals</string>
+    <string name="elec_c76_short">Band Gaps</string>
+    <string name="elec_c76_summary">Energy bands, band-gap classification, and Fermi–Dirac occupancy across conductors, semiconductors, and insulators.</string>
+    <string name="elec_c77_title">Intrinsic semiconductors</string>
+    <string name="elec_c77_short">Intrinsic</string>
+    <string name="elec_c77_summary">Effective DOS, intrinsic carrier density n_i(T), mid-gap Fermi offset, and temperature-dependent conductivity.</string>
+    <string name="elec_c78_title">Extrinsic semiconductors</string>
+    <string name="elec_c78_short">Extrinsic</string>
+    <string name="elec_c78_summary">Donor/acceptor doping, mass-action neutrality, majority/minority populations, and ionization-regime warnings.</string>
+    <string name="elec_c79_title">P-type and N-type materials</string>
+    <string name="elec_c79_short">P &amp; N Type</string>
+    <string name="elec_c79_summary">Comparative donor vs acceptor doping, Fermi-level shift from E_i, neutrality, and conductivity comparison.</string>
+    <string name="elec_c80_title">PN junction</string>
+    <string name="elec_c80_short">PN Junction</string>
+    <string name="elec_c80_summary">Abrupt-junction depletion width, built-in potential, electric field and potential profiles, and junction capacitance.</string>
+    <string name="elec_c81_title">Diodes</string>
+    <string name="elec_c81_short">Diodes</string>
+    <string name="elec_c81_summary">Shockley diode equation with thermal voltage, static vs dynamic resistance, and ideal vs practical comparison.</string>
+    <string name="elec_c82_title">Zener diodes</string>
+    <string name="elec_c82_short">Zener</string>
+    <string name="elec_c82_summary">Reverse breakdown shunt regulator with knee-current, series-resistor sizing, and power-dissipation safety checks.</string>
+    <string name="elec_c83_title">LEDs</string>
+    <string name="elec_c83_short">LEDs</string>
+    <string name="elec_c83_summary">LED forward I–V, wavelength/band-gap relation, series-resistor sizing, and simplified relative optical flux.</string>
+    <string name="elec_c84_title">Photodiodes</string>
+    <string name="elec_c84_short">Photodiodes</string>
+    <string name="elec_c84_summary">Photocurrent, dark current, spectral responsivity, and photovoltaic vs photoconductive detector bias regimes.</string>
+    <string name="elec_c85_title">Rectifier circuits</string>
+    <string name="elec_c85_short">Rect. Circuits</string>
+    <string name="elec_c85_summary">Circuit-level comparison of half-wave, center-tap, and bridge rectifiers including PIV, TUF, secondary RMS, and ripple.</string>
+    <string name="elec_c86_title">Bipolar junction transistors</string>
+    <string name="elec_c86_short">BJT</string>
+    <string name="elec_c86_summary">NPN/PNP current gain, cutoff/active/saturation regions, and collector output characteristic curves.</string>
+    <string name="elec_c87_title">Transistor biasing</string>
+    <string name="elec_c87_short">Biasing</string>
+    <string name="elec_c87_summary">Fixed, collector-feedback, and voltage-divider biasing with DC load line, Q-point, and β-sensitivity metrics.</string>
+    <string name="elec_c88_title">Transistor amplifiers</string>
+    <string name="elec_c88_short">Amplifiers</string>
+    <string name="elec_c88_summary">Hybrid-π small-signal CE, CB, and CC gain, impedance, phase inversion, validity flag, and midband response.</string>
+    <string name="elec_c89_title">Field-effect transistors</string>
+    <string name="elec_c89_short">FET</string>
+    <string name="elec_c89_summary">JFET vs enhancement MOSFET gate-controlled channel transfer and output characteristics with transconductance g_m.</string>
+    <string name="elec_c90_title">MOSFETs</string>
+    <string name="elec_c90_short">MOSFET</string>
+    <string name="elec_c90_summary">Bounded NMOS/PMOS enhancement and depletion Shichman–Hodges model with R_DS(on) conduction loss and gate switching energy.</string>
+    <string name="elec_c91_title">Operational amplifiers</string>
+    <string name="elec_c91_short">Op-Amps</string>
+    <string name="elec_c91_summary">Inverting, non-inverting, follower, summing, and difference topologies solved via MNA with finite open-loop gain and rail clamping.</string>
+    <string name="elec_c92_title">Comparators</string>
+    <string name="elec_c92_short">Comparators</string>
+    <string name="elec_c92_summary">Open-loop comparator vs Schmitt-trigger hysteresis rejecting input noise chatter across selectable thresholds.</string>
+    <string name="elec_c93_title">Oscillators in electronic circuits</string>
+    <string name="elec_c93_short">Oscillators</string>
+    <string name="elec_c93_summary">RC phase-shift, Wien-bridge, and LC Colpitts frequency, Barkhausen loop-gain check, and bounded amplitude limiting.</string>
+    <string name="elec_c94_title">Logic gates</string>
+    <string name="elec_c94_short">Logic Gates</string>
+    <string name="elec_c94_summary">Interactive NOT, AND, OR, NAND, NOR, XOR, and XNOR Boolean truth tables and propagation-delay waveforms.</string>
+    <string name="elec_c95_title">Flip-flops</string>
+    <string name="elec_c95_short">Flip-Flops</string>
+    <string name="elec_c95_summary">Clocked edge-triggered SR, JK, D, and T flip-flops with characteristic equations, invalid-state checks, and timing traces.</string>
+    <string name="elec_c96_title">Digital counters</string>
+    <string name="elec_c96_short">Counters</string>
+    <string name="elec_c96_summary">Synchronous vs ripple asynchronous up/down Modulo-N counters with enable, reset, skew, and bit timing traces.</string>
+    <string name="elec_c97_title">Analog-to-digital conversion</string>
+    <string name="elec_c97_short">ADC</string>
+    <string name="elec_c97_summary">Sampling, quantization, SQNR, Nyquist aliasing detection, and successive-approximation (SAR) trial convergence.</string>
+    <string name="elec_c98_title">Digital-to-analog conversion</string>
+    <string name="elec_c98_short">DAC</string>
+    <string name="elec_c98_summary">Binary-weighted and R–2R ladder DAC staircase levels cross-checked against MNA with settling-time estimation.</string>
+    <string name="elec_c99_title">Integrated circuit fundamentals</string>
+    <string name="elec_c99_short">IC Basics</string>
+    <string name="elec_c99_summary">Analog, digital, and mixed-signal functional blocks, integration scale, thermal budget, and planar process overview.</string>
+    <string name="elec_c100_title">Sensors and transducers</string>
+    <string name="elec_c100_short">Sensors</string>
+    <string name="elec_c100_summary">Six sensing principles modeling sensitivity, nonlinearity, hysteresis loop, uncertainty, and first-order dynamic response.</string>
+    <string name="elec_c101_title">Network graph theory</string>
+    <string name="elec_c101_short">Graph Theory</string>
+    <string name="elec_c101_summary">Oriented incidence matrices, spanning tree, fundamental tie-set/cut-set matrices, and Kirchhoff orthogonality verification.</string>
+    <string name="elec_c102_title">Two-port networks</string>
+    <string name="elec_c102_short">Two-Ports</string>
+    <string name="elec_c102_summary">Complex Z, Y, h, and ABCD matrices with conversions, reciprocity/symmetry checks, cascade products, and loaded impedances.</string>
+
+    <string name="elec_group_systems">Systems &amp; Filters</string>
+    <string name="elec_group_power_spice">Power, SI &amp; SPICE</string>
+    <string name="elec_c103_title">Transfer functions</string>
+    <string name="elec_c103_short">Transfer Fn</string>
+    <string name="elec_c103_summary">Rational Laplace transfer functions with poles, zeros, properness, DC gain, partial fractions, and step/impulse plots.</string>
+    <string name="elec_c104_title">Laplace-domain circuit analysis</string>
+    <string name="elec_c104_short">Laplace Ckts</string>
+    <string name="elec_c104_summary">s-domain RC, RL, and series RLC analysis cross-checked against closed-form transient responses.</string>
+    <string name="elec_c105_title">Frequency response</string>
+    <string name="elec_c105_short">Freq Resp</string>
+    <string name="elec_c105_summary">Sinusoidal steady-state magnitude, phase, resonant peak, Q factor, and −3 dB bandwidth sweep.</string>
+    <string name="elec_c106_title">Bode plots</string>
+    <string name="elec_c106_short">Bode Plots</string>
+    <string name="elec_c106_summary">Log-frequency magnitude (dB) and unwrapped phase plots with corner frequencies, roll-off slope, and margins.</string>
+    <string name="elec_c107_title">Filters: low-pass, high-pass, band-pass and band-stop</string>
+    <string name="elec_c107_short">Filters</string>
+    <string name="elec_c107_summary">First- and second-order low-pass, high-pass, band-pass, and notch filter magnitude responses and bandwidth.</string>
+    <string name="elec_c108_title">Active and passive filters</string>
+    <string name="elec_c108_short">Active vs RC</string>
+    <string name="elec_c108_summary">Passive cascaded RC stages compared against active Sallen-Key Butterworth, Bessel, and Chebyshev filters with GBW limits.</string>
+    <string name="elec_c109_title">Feedback circuits</string>
+    <string name="elec_c109_short">Feedback</string>
+    <string name="elec_c109_summary">Closed-loop negative and positive feedback with sensitivity, step response, and Routh–Hurwitz stability checks.</string>
+    <string name="elec_c110_title">Control-system fundamentals</string>
+    <string name="elec_c110_short">Control PID</string>
+    <string name="elec_c110_summary">Filtered PID control on a second-order plant showing overshoot, rise/settling times, steady-state error, and margins.</string>
+    <string name="elec_c111_title">Pulse-width modulation</string>
+    <string name="elec_c111_short">PWM</string>
+    <string name="elec_c111_summary">Adjustable duty-cycle PWM waveform, average/RMS voltage, Fourier harmonics, and low-pass filtered ripple.</string>
+    <string name="elec_c112_title">Switching circuits</string>
+    <string name="elec_c112_short">Switching</string>
+    <string name="elec_c112_summary">MNA transient simulation of switched RC and RL loads with rise time, switching loss, conduction loss, and efficiency.</string>
+    <string name="elec_c113_title">Power electronics</string>
+    <string name="elec_c113_short">DC-DC Conv</string>
+    <string name="elec_c113_summary">Buck, Boost, and Buck-Boost converter voltage conversion, inductor ripple, CCM/DCM boundary, and efficiency.</string>
+    <string name="elec_c114_title">Three-phase AC systems</string>
+    <string name="elec_c114_short">3-Phase AC</string>
+    <string name="elec_c114_summary">Balanced Wye and Delta positive-sequence three-phase waveforms, line/phase quantities, and power triangle.</string>
+    <string name="elec_c115_title">Electrical transmission and distribution</string>
+    <string name="elec_c115_short">Grid Lines</string>
+    <string name="elec_c115_summary">Nominal-π high-voltage line regulation, I²R loss vs voltage level, efficiency, and power-factor correction sizing.</string>
+    <string name="elec_c116_title">Circuit noise</string>
+    <string name="elec_c116_short">Noise</string>
+    <string name="elec_c116_summary">Johnson–Nyquist thermal, shot, and 1/f flicker spectral density with SNR, noise figure, and Friis cascade.</string>
+    <string name="elec_c117_title">Signal integrity</string>
+    <string name="elec_c117_short">Signal Integ.</string>
+    <string name="elec_c117_summary">Transmission-line reflections, bounce lattice step response, overshoot, and series vs parallel termination.</string>
+    <string name="elec_c118_title">SPICE-style circuit simulation</string>
+    <string name="elec_c118_short">SPICE / MNA</string>
+    <string name="elec_c118_summary">Live DC, nonlinear diode, AC sweep, and transient netlists solved directly with Modified Nodal Analysis.</string>
+
+    <!-- CI-23 Wave 2: Magnetism & Magnetic Forces Precision Bench (EM1–EM15, EM17, EM18, EM20, EM23–EM28) -->
+    <string name="module_magnetism">Magnetism &amp; Forces</string>
+    <string name="home_mod_magnetism_title">Magnetism &amp; Forces</string>
+    <string name="home_mod_magnetism_desc">Magnetic fields, flux, dipoles, Earth\'s field, materials, hysteresis, Lorentz trajectories, cyclotron, and loop torque (EM1–EM28).</string>
+    <string name="home_mod_magnetism_topics">FIELDS · MATERIALS · HYSTERESIS · FORCES</string>
+    <string name="cd_home_open_magnetism">Open Magnetism and Magnetic Forces workbench</string>
+
+    <string name="mag_group_all">All</string>
+    <string name="mag_group_fields">Fields &amp; Dipoles</string>
+    <string name="mag_group_materials">Materials</string>
+    <string name="mag_group_forces">Forces &amp; Motion</string>
+
+    <string name="mag_em1_title">Magnetic fields</string>
+    <string name="mag_em1_short">B Field</string>
+    <string name="mag_em1_summary">Uniform magnetic field probe reporting flux density B, auxiliary strength H, and energy density u_B = B²/(2μ).</string>
+    <string name="mag_em2_title">Magnetic field strength</string>
+    <string name="mag_em2_short">H Strength</string>
+    <string name="mag_em2_summary">Relates magnetic flux density B to auxiliary magnetic field strength H = B/(μ₀μ_r) inside linear isotropic media.</string>
+    <string name="mag_em3_title">Magnetic flux</string>
+    <string name="mag_em3_short">Flux Φ_B</string>
+    <string name="mag_em3_summary">Magnetic flux Φ_B = B·A = B A cos θ across a tilted planar loop with live angle sweep curve.</string>
+    <string name="mag_em4_title">Magnetic field lines</string>
+    <string name="mag_em4_short">Field Lines</string>
+    <string name="mag_em4_summary">Closed dipole field-line loops r = r_eq sin²θ illustrating continuous curves with zero divergence (∇·B = 0).</string>
+    <string name="mag_em5_title">Magnetic poles</string>
+    <string name="mag_em5_short">Poles</string>
+    <string name="mag_em5_summary">Educational pole-end attraction and repulsion inverse-square analogy noting that isolated monopoles do not exist.</string>
+    <string name="mag_em6_title">Magnetic dipoles</string>
+    <string name="mag_em6_short">Dipoles</string>
+    <string name="mag_em6_summary">Compares on-axis and equatorial far-field dipole magnitudes showing B_axis = 2B_eq with 1/r³ decay.</string>
+    <string name="mag_em7_title">Magnetic moment</string>
+    <string name="mag_em7_short">Moment m</string>
+    <string name="mag_em7_summary">Planar current-loop magnetic dipole moment m = NIA, torque τ = m × B, and orientational energy U = −m·B.</string>
+    <string name="mag_em8_title">Magnetic field due to a bar magnet</string>
+    <string name="mag_em8_short">Bar Magnet</string>
+    <string name="mag_em8_summary">Finite cylindrical bar magnet on-axis field compared against the far-field dipole approximation and relative error.</string>
+    <string name="mag_em9_title">Earth\'s magnetic field</string>
+    <string name="mag_em9_short">Earth Field</string>
+    <string name="mag_em9_summary">Geocentric dipole model computing total field, horizontal and vertical components, and dip angle tan I = 2 tan λ.</string>
+    <string name="mag_em10_title">Magnetic materials</string>
+    <string name="mag_em10_short">Materials</string>
+    <string name="mag_em10_summary">Classifies diamagnetic, paramagnetic, and ferromagnetic responses using M = χ_m H and μ_r = 1 + χ_m.</string>
+    <string name="mag_em11_title">Diamagnetism</string>
+    <string name="mag_em11_short">Diamag.</string>
+    <string name="mag_em11_summary">Weak negative susceptibility χ_m &lt; 0 opposing the applied field with nearly temperature-independent behavior.</string>
+    <string name="mag_em12_title">Paramagnetism</string>
+    <string name="mag_em12_short">Paramag.</string>
+    <string name="mag_em12_summary">Positive susceptibility obeying Curie\'s law χ(T) = C/T with thermal agitation reducing alignment at higher temperatures.</string>
+    <string name="mag_em13_title">Ferromagnetism</string>
+    <string name="mag_em13_short">Ferromag.</string>
+    <string name="mag_em13_summary">Large positive susceptibility below the Curie point transitioning to Curie–Weiss paramagnetic behavior above T_C.</string>
+    <string name="mag_em14_title">Magnetic domains</string>
+    <string name="mag_em14_short">Domains</string>
+    <string name="mag_em14_summary">Educational Weiss domain alignment model tracking aligned fraction and normalized magnetization M/M_s toward saturation.</string>
+    <string name="mag_em15_title">Magnetic hysteresis</string>
+    <string name="mag_em15_short">Hysteresis</string>
+    <string name="mag_em15_summary">Parametric B–H hysteresis loop computing remanence B_r, coercivity H_c, and cyclic core loss ∮ H dB.</string>
+    <string name="mag_em17_title">Magnetic force on moving charges</string>
+    <string name="mag_em17_short">qvB Force</string>
+    <string name="mag_em17_summary">Non-relativistic Lorentz magnetic force F_B = q v B sin θ on moving charges perpendicular to velocity and field.</string>
+    <string name="mag_em18_title">Motion in uniform magnetic fields</string>
+    <string name="mag_em18_short">Uniform B</string>
+    <string name="mag_em18_summary">Charged particle dynamics in uniform B reporting Larmor radius, cyclotron angular frequency, period, and kinetic energy.</string>
+    <string name="mag_em20_title">Helical motion of charged particles</string>
+    <string name="mag_em20_short">Helix</string>
+    <string name="mag_em20_summary">Pitch-angle decomposition into circular perpendicular motion and uniform axial drift producing helical pitch p = v∥ T.</string>
+    <string name="mag_em23_title">Mass spectrometer</string>
+    <string name="mag_em23_short">Mass Spec</string>
+    <string name="mag_em23_summary">Magnetic sector mass spectrometer solving m/q = r²B²/(2V_acc) and comparing isotope deflection radii.</string>
+    <string name="mag_em24_title">Cyclotron</string>
+    <string name="mag_em24_short">Cyclotron</string>
+    <string name="mag_em24_summary">Non-relativistic proton cyclotron spiral showing resonance frequency f_c = qB/(2πm), orbit count, and final kinetic energy.</string>
+    <string name="mag_em25_title">Magnetic force on current-carrying wires</string>
+    <string name="mag_em25_short">Wire Force</string>
+    <string name="mag_em25_summary">Straight conductor force F = I(L × B) magnitude and direction across angle between current and uniform magnetic field.</string>
+    <string name="mag_em26_title">Force between parallel currents</string>
+    <string name="mag_em26_short">Parallel I</string>
+    <string name="mag_em26_summary">Force per unit length F/L = μ₀ I₁ I₂/(2πd) showing attraction for parallel and repulsion for antiparallel currents.</string>
+    <string name="mag_em27_title">Torque on a current loop</string>
+    <string name="mag_em27_short">Loop Torque</string>
+    <string name="mag_em27_summary">Rigid planar coil torque τ = NIAB sin θ in a uniform magnetic field peaking at θ = ±90°.</string>
+    <string name="mag_em28_title">Magnetic dipole in a magnetic field</string>
+    <string name="mag_em28_short">Dipole in B</string>
+    <string name="mag_em28_summary">Magnetic dipole torque τ = m × B and potential energy U = −m·B highlighting stable (0°) and unstable (180°) states.</string>
+    <string name="mag_group_currents">Currents &amp; Potentials</string>
+    <string name="mag_group_induction">Induction</string>
+    <string name="mag_group_devices">Devices</string>
+    <string name="mag_group_maxwell">Maxwell &amp; Waves</string>
+    <string name="mag_group_advanced">Advanced EM</string>
+    <string name="mag_em29_title">Biot–Savart law</string>
+    <string name="mag_em29_short">Biot–Savart</string>
+    <string name="mag_em29_summary">Finite straight current segment via Biot–Savart integration compared against the infinite-wire limit.</string>
+    <string name="mag_em30_title">Ampère\'s circuital law</string>
+    <string name="mag_em30_short">Ampère Law</string>
+    <string name="mag_em30_summary">Line integral ∮ B·dl = μ₀ I_enc inside (∝ r) and outside (∝ 1/r) a uniform cylindrical conductor.</string>
+    <string name="mag_em31_title">Magnetic field due to a straight wire</string>
+    <string name="mag_em31_short">Straight Wire</string>
+    <string name="mag_em31_summary">Radial field profile B = μ₀I/(2πr) comparing finite wire length against the infinite-wire formula.</string>
+    <string name="mag_em32_title">Magnetic field due to a circular loop</string>
+    <string name="mag_em32_short">Circular Loop</string>
+    <string name="mag_em32_summary">Magnetic flux density B₀ = μ₀NI/(2R) at the center of a planar circular current loop.</string>
+    <string name="mag_em33_title">Magnetic field on the axis of a current loop</string>
+    <string name="mag_em33_short">Loop Axis</string>
+    <string name="mag_em33_summary">Axial magnetic field sweep B(z) = μ₀NIR²/[2(R²+z²)^(3/2)] along the symmetry axis of a loop.</string>
+    <string name="mag_em34_title">Magnetic field due to a solenoid</string>
+    <string name="mag_em34_short">Solenoid</string>
+    <string name="mag_em34_summary">Finite-length solenoid axial profile compared directly against the ideal infinite interior field μ₀nI.</string>
+    <string name="mag_em35_title">Magnetic field due to a toroid</string>
+    <string name="mag_em35_short">Toroid</string>
+    <string name="mag_em35_summary">Interior magnetic field B(r) = μ₀NI/(2πr) showing radial variation across a toroidal core.</string>
+    <string name="mag_em36_title">Magnetic field of current distributions</string>
+    <string name="mag_em36_short">Current Dist.</string>
+    <string name="mag_em36_summary">Multi-segment Biot–Savart integration evaluating composite geometries including square current loops.</string>
+    <string name="mag_em37_title">Superposition of magnetic fields</string>
+    <string name="mag_em37_short">Superposition</string>
+    <string name="mag_em37_summary">Linear vector sum of magnetic fields produced by multiple parallel current-carrying conductors.</string>
+    <string name="mag_em38_title">Magnetic vector potential</string>
+    <string name="mag_em38_short">Vector A</string>
+    <string name="mag_em38_summary">Logarithmic straight-wire potential A_z and point-dipole vector potential satisfying B = ∇ × A.</string>
+    <string name="mag_em39_title">Magnetic scalar potential</string>
+    <string name="mag_em39_short">Scalar Φ_m</string>
+    <string name="mag_em39_summary">Solid-angle scalar potential Φ_m = IΩ/(4π) valid on current-free regions surrounding a loop.</string>
+    <string name="mag_em40_title">Electromagnetic induction</string>
+    <string name="mag_em40_short">Induction</string>
+    <string name="mag_em40_summary">Time-varying magnetic flux linkage inducing an electromotive force in a multi-turn coil.</string>
+    <string name="mag_em41_title">Faraday\'s law</string>
+    <string name="mag_em41_short">Faraday Law</string>
+    <string name="mag_em41_summary">Quantitative harmonic flux variation showing quadrature induced EMF ε = −N dΦ_B/dt.</string>
+    <string name="mag_em42_title">Lenz\'s law</string>
+    <string name="mag_em42_short">Lenz Law</string>
+    <string name="mag_em42_summary">Demonstrates the opposing sign of induced EMF enforcing energy conservation against flux change.</string>
+    <string name="mag_em43_title">Motional EMF</string>
+    <string name="mag_em43_short">Motional EMF</string>
+    <string name="mag_em43_summary">Conductor sliding on resistive rails in uniform B generating ε = (v × B)·L and magnetic drag.</string>
+    <string name="mag_em44_title">Induced electric fields</string>
+    <string name="mag_em44_short">Induced E</string>
+    <string name="mag_em44_summary">Non-conservative circulating electric field E_ind = −(r/2) dB/dt generated by a changing magnetic field.</string>
+    <string name="mag_em45_title">Eddy currents</string>
+    <string name="mag_em45_short">Eddy Currents</string>
+    <string name="mag_em45_summary">Joule heating power P = σtAB²v² dissipated by circulating currents in a conducting plate.</string>
+    <string name="mag_em46_title">Self-inductance</string>
+    <string name="mag_em46_short">Self-L</string>
+    <string name="mag_em46_summary">Analytical self-inductance formulas for solenoid, coaxial cable, and rectangular toroid geometries.</string>
+    <string name="mag_em47_title">Mutual inductance</string>
+    <string name="mag_em47_short">Mutual M</string>
+    <string name="mag_em47_summary">Magnetic flux coupling M = k√(L₁L₂) and stored energy between paired coils.</string>
+    <string name="mag_em48_title">Energy stored in magnetic fields</string>
+    <string name="mag_em48_short">Stored Energy</string>
+    <string name="mag_em48_summary">Quadratic energy storage U_B = ½LI² as a function of inductor current.</string>
+    <string name="mag_em49_title">Magnetic energy density</string>
+    <string name="mag_em49_short">Energy Density</string>
+    <string name="mag_em49_summary">Local field energy density u_B = B²/(2μ₀μ_r) stored per unit volume inside a solenoid core.</string>
+    <string name="mag_em50_title">RL circuit induction</string>
+    <string name="mag_em50_short">RL Induction</string>
+    <string name="mag_em50_summary">First-order RL step response transient with time constant τ = L/R reusing CircuitAnalysisEngine.</string>
+    <string name="mag_em51_title">Electromagnetic braking</string>
+    <string name="mag_em51_short">EM Braking</string>
+    <string name="mag_em51_summary">Velocity-proportional eddy-current drag producing smooth exponential coast-down deceleration.</string>
+    <string name="mag_em52_title">Generators and alternators</string>
+    <string name="mag_em52_short">Generators</string>
+    <string name="mag_em52_summary">Rotating-coil AC generator waveform ε(t) = NBAω sin(ωt) reporting peak and RMS voltage.</string>
+    <string name="mag_em53_title">Electromagnets</string>
+    <string name="mag_em53_short">Electromagnets</string>
+    <string name="mag_em53_summary">Air-gap electromagnet pulling force F = B²A/(2μ₀) with soft-iron saturation cap.</string>
+    <string name="mag_em54_title">Solenoid devices</string>
+    <string name="mag_em54_short">Solenoid Dev.</string>
+    <string name="mag_em54_summary">Force-vs-stroke curve illustrating inverse-square gap dependence in linear solenoid plungers.</string>
+    <string name="mag_em55_title">Relays</string>
+    <string name="mag_em55_short">Relays</string>
+    <string name="mag_em55_summary">Electromechanical relay coil current versus spring threshold showing pull-in and release hysteresis.</string>
+    <string name="mag_em56_title">Electric motors</string>
+    <string name="mag_em56_short">Motors</string>
+    <string name="mag_em56_summary">Electromagnetic torque, speed, power, and efficiency conversion across DC and AC motor models.</string>
+    <string name="mag_em57_title">DC motors</string>
+    <string name="mag_em57_short">DC Motors</string>
+    <string name="mag_em57_summary">Brushed DC motor back-EMF E_b = kω and linear torque–speed droop curve.</string>
+    <string name="mag_em58_title">AC motors</string>
+    <string name="mag_em58_short">AC Motors</string>
+    <string name="mag_em58_summary">Rotating magnetic field synchronous speed n_sync = 120f/P and torque behavior.</string>
+    <string name="mag_em59_title">Induction motors</string>
+    <string name="mag_em59_short">Induction Motor</string>
+    <string name="mag_em59_summary">Three-phase induction motor torque–slip curve showing peak breakdown torque and operating slip.</string>
+    <string name="mag_em60_title">Transformers</string>
+    <string name="mag_em60_short">Transformers</string>
+    <string name="mag_em60_summary">Ideal transformer voltage, current, and reflected impedance scaling via CircuitAnalysisEngine.</string>
+    <string name="mag_em61_title">Step-up and step-down transformers</string>
+    <string name="mag_em61_short">Step-Up / Down</string>
+    <string name="mag_em61_summary">Comparison of turns ratio N₂/N₁ scaling secondary voltage and current under resistive load.</string>
+    <string name="mag_em62_title">Magnetic levitation</string>
+    <string name="mag_em62_short">Maglev</string>
+    <string name="mag_em62_summary">Active-feedback electromagnetic suspension force balance against gravity.</string>
+    <string name="mag_em63_title">Magnetic bearings</string>
+    <string name="mag_em63_short">Mag Bearings</string>
+    <string name="mag_em63_summary">Active control gain stabilizing passive Earnshaw negative magnetic bearing stiffness.</string>
+    <string name="mag_em64_title">Electromagnetic actuators</string>
+    <string name="mag_em64_short">Actuators</string>
+    <string name="mag_em64_summary">1-DOF damped armature stroke dynamics driven by air-gap magnetic attraction against a return spring.</string>
+    <string name="mag_em65_title">Gauss\'s law for electricity</string>
+    <string name="mag_em65_short">Gauss E</string>
+    <string name="mag_em65_summary">Maxwell electric flux divergence law ∇·E = ρ/ε₀ inside the unified four-equation suite.</string>
+    <string name="mag_em66_title">Gauss\'s law for magnetism</string>
+    <string name="mag_em66_short">Gauss B</string>
+    <string name="mag_em66_summary">Divergence-free magnetic flux condition ∇·B = 0 ruling out isolated magnetic monopoles.</string>
+    <string name="mag_em67_title">Faraday\'s law in Maxwell form</string>
+    <string name="mag_em67_short">Maxwell Faraday</string>
+    <string name="mag_em67_summary">Differential curl law ∇×E = −∂B/∂t coupling magnetic transients to circulating electric fields.</string>
+    <string name="mag_em68_title">Ampère–Maxwell law</string>
+    <string name="mag_em68_short">Ampère–Maxwell</string>
+    <string name="mag_em68_summary">Unifies conduction current J and displacement current ε₀∂E/∂t as sources of magnetic curl.</string>
+    <string name="mag_em69_title">Displacement current</string>
+    <string name="mag_em69_short">Disp. Current</string>
+    <string name="mag_em69_summary">Maxwell displacement current I_d = ε₀ε_r A dE/dt preserving charge continuity across capacitor gaps.</string>
+    <string name="mag_em70_title">Maxwell\'s equations</string>
+    <string name="mag_em70_short">Maxwell Eqns</string>
+    <string name="mag_em70_summary">Unified summary of all four Maxwell equations paired with live displacement and continuity checks.</string>
+    <string name="mag_em71_title">Electromagnetic wave equation</string>
+    <string name="mag_em71_short">Wave Equation</string>
+    <string name="mag_em71_summary">Harmonic plane-wave solutions to ∇²E = με ∂²E/∂t² with phase speed v = 1/√(με).</string>
+    <string name="mag_em72_title">Electromagnetic wave propagation</string>
+    <string name="mag_em72_short">EM Propagation</string>
+    <string name="mag_em72_summary">Spatiotemporal electric and magnetic wave profiles in lossless and lossy linear media.</string>
+    <string name="mag_em73_title">Electric and magnetic field relationships</string>
+    <string name="mag_em73_short">E–B Relation</string>
+    <string name="mag_em73_summary">Orthogonal plane-wave triad E ⊥ B ⊥ k verifying E/B = v_phase and intrinsic impedance η.</string>
+    <string name="mag_em74_title">Energy transport by electromagnetic waves</string>
+    <string name="mag_em74_short">EM Energy Flow</string>
+    <string name="mag_em74_summary">Time-averaged intensity I = E₀²/(2η) carried by harmonic electromagnetic radiation.</string>
+    <string name="mag_em75_title">Poynting vector</string>
+    <string name="mag_em75_short">Poynting Vec.</string>
+    <string name="mag_em75_summary">Instantaneous and time-averaged power flux density S = (E × B)/μ in propagating waves.</string>
+    <string name="mag_em76_title">Electromagnetic radiation pressure</string>
+    <string name="mag_em76_short">Rad. Pressure</string>
+    <string name="mag_em76_summary">Radiation momentum pressure comparing perfectly absorbing (I/v) and reflecting (2I/v) surfaces.</string>
+    <string name="mag_em77_title">Polarization of electromagnetic waves</string>
+    <string name="mag_em77_short">Polarization</string>
+    <string name="mag_em77_summary">Interactive electric-field Lissajous trace demonstrating linear, circular, and elliptical polarization.</string>
+    <string name="mag_em78_title">Reflection and transmission of EM waves</string>
+    <string name="mag_em78_short">Fresnel R/T</string>
+    <string name="mag_em78_summary">Normal-incidence Fresnel interface coefficients confirming energy conservation R + T = 1.</string>
+    <string name="mag_em79_title">Standing electromagnetic waves</string>
+    <string name="mag_em79_short">Standing Waves</string>
+    <string name="mag_em79_summary">Interference envelope, nodes, antinodes, and VSWR resulting from partial wave reflection.</string>
+    <string name="mag_em80_title">Electromagnetic spectrum</string>
+    <string name="mag_em80_short">EM Spectrum</string>
+    <string name="mag_em80_summary">Log-frequency classification across all seven electromagnetic bands with λ and photon energy E = hf.</string>
+    <string name="mag_em81_title">Radio waves</string>
+    <string name="mag_em81_short">Radio Waves</string>
+    <string name="mag_em81_summary">Radio spectrum band below 300 MHz covering broadcast, telemetry, and MRI wavelengths.</string>
+    <string name="mag_em82_title">Microwaves</string>
+    <string name="mag_em82_short">Microwaves</string>
+    <string name="mag_em82_summary">Microwave spectrum band (0.3–300 GHz) covering radar, wireless links, and dielectric heating.</string>
+    <string name="mag_em83_title">Infrared radiation</string>
+    <string name="mag_em83_short">Infrared</string>
+    <string name="mag_em83_summary">Infrared band between microwaves and visible light covering thermal emission and fiber telecom.</string>
+    <string name="mag_em84_title">Visible light</string>
+    <string name="mag_em84_short">Visible Light</string>
+    <string name="mag_em84_summary">Optical visible window from 380–750 nm (1.65–3.26 eV photon energy).</string>
+    <string name="mag_em85_title">Ultraviolet radiation</string>
+    <string name="mag_em85_short">Ultraviolet</string>
+    <string name="mag_em85_summary">Ultraviolet spectrum band driving fluorescence, photochemistry, and sterilization.</string>
+    <string name="mag_em86_title">X-rays and gamma rays</string>
+    <string name="mag_em86_short">X / Gamma Rays</string>
+    <string name="mag_em86_summary">High-energy ionizing X-ray and nuclear gamma-ray photons above 100 eV.</string>
+    <string name="mag_em87_title">Electromagnetic boundary conditions</string>
+    <string name="mag_em87_short">Boundary Cond.</string>
+    <string name="mag_em87_summary">Planar interface verification of normal B continuity and tangential H jump equal to free surface current.</string>
+    <string name="mag_em88_title">Waveguides</string>
+    <string name="mag_em88_short">Waveguides</string>
+    <string name="mag_em88_summary">Rectangular and circular metallic waveguide TE/TM cutoff frequency, propagation constant, and λ_g.</string>
+    <string name="mag_em89_title">Resonant cavities</string>
+    <string name="mag_em89_short">Cavities</string>
+    <string name="mag_em89_summary">Rectangular PEC cavity eigenmode resonance frequencies f_mnp and wavenumber.</string>
+    <string name="mag_em90_title">Antenna fundamentals</string>
+    <string name="mag_em90_short">Antennas</string>
+    <string name="mag_em90_summary">Short Hertzian and half-wave dipole radiation resistance, directivity, and radiated power.</string>
+    <string name="mag_em91_title">Antenna radiation patterns</string>
+    <string name="mag_em91_short">Rad. Pattern</string>
+    <string name="mag_em91_summary">Polar elevation radiation pattern comparing short dipole sin²θ and half-wave dipole lobes.</string>
+    <string name="mag_em92_title">Near-field and far-field radiation</string>
+    <string name="mag_em92_short">Near / Far Field</string>
+    <string name="mag_em92_summary">Reactive near-field, Fresnel radiating near-field, and Fraunhofer far-field distance boundaries.</string>
+    <string name="mag_em93_title">Electromagnetic scattering</string>
+    <string name="mag_em93_short">Scattering</string>
+    <string name="mag_em93_summary">Exact Lorenz–Mie scattering (Q_sca, Q_ext, g) for a homogeneous sphere with real relative refractive index.</string>
+    <string name="mag_em94_title">Skin effect</string>
+    <string name="mag_em94_short">Skin Effect</string>
+    <string name="mag_em94_summary">Frequency-dependent conductor penetration depth δ and surface resistance from lossy plane-wave analysis.</string>
+    <string name="mag_em95_title">Dielectric loss</string>
+    <string name="mag_em95_short">Dielectric Loss</string>
+    <string name="mag_em95_summary">Imperfect dielectric loss tangent tan δ = σ/(ωε) and electromagnetic wave attenuation.</string>
+    <string name="mag_em96_title">Magnetic permeability and dispersion</string>
+    <string name="mag_em96_short">Mag Dispersion</string>
+    <string name="mag_em96_summary">Frequency-dependent Debye/Snoek complex permeability relaxation μ\'(ω) and loss μ\'\'(ω).</string>
+    <string name="mag_em97_title">Plasma oscillations</string>
+    <string name="mag_em97_short">Plasma Osc.</string>
+    <string name="mag_em97_summary">Electron plasma frequency f_pe, Debye length λ_D, and cold-plasma cutoff permittivity ε_r(ω).</string>
+    <string name="mag_em98_title">Plasma electromagnetic waves</string>
+    <string name="mag_em98_short">Plasma Waves</string>
+    <string name="mag_em98_summary">Magnetized cold-plasma Stix O-mode and X-mode dispersion curves via PlasmaAndMhdEngine.</string>
+    <string name="mag_em99_title">Magnetohydrodynamics</string>
+    <string name="mag_em99_short">MHD</string>
+    <string name="mag_em99_summary">Ideal MHD diagnostics and Friedrichs fast, shear Alfvén, and slow magnetosonic wave speeds.</string>
+    <string name="mag_em100_title">Relativistic electromagnetism</string>
+    <string name="mag_em100_short">Relativistic EM</string>
+    <string name="mag_em100_summary">Lorentz boost transforming E and B fields between inertial frames via RelativityEngine.</string>
+    <string name="mag_em101_title">Electromagnetic field tensors</string>
+    <string name="mag_em101_short">Field Tensor</string>
+    <string name="mag_em101_summary">4×4 antisymmetric Faraday tensor F^{μν} heatmap preserving B²−E²/c² and E·B invariants.</string>
+    <string name="mag_em102_title">Radiation from accelerating charges</string>
+    <string name="mag_em102_short">Larmor Rad.</string>
+    <string name="mag_em102_summary">Non-relativistic Larmor radiated power P = q²a²/(6πε₀c³) for an accelerating charge.</string>
+    <string name="mag_em103_title">Synchrotron radiation</string>
+    <string name="mag_em103_short">Synchrotron</string>
+    <string name="mag_em103_summary">Relativistic synchrotron power (∝ γ⁴/R²), critical photon energy, and forward beaming angle 1/γ.</string>
+    <string name="mag_em104_title">Cherenkov radiation</string>
+    <string name="mag_em104_short">Cherenkov</string>
+    <string name="mag_em104_summary">Superluminal-in-medium threshold βn &gt; 1 and Cherenkov cone half-angle cos θ_c = 1/(βn).</string>
+    <string name="mag_em105_title">Computational electromagnetic simulation</string>
+    <string name="mag_em105_short">FDTD Sim</string>
+    <string name="mag_em105_summary">Live 2D TM_z PEC Yee-grid FDTD E_z wave heatmap reusing EF-5 MaxwellFdtd2DSolver.</string>
+    <string name="module_thermal">Thermal Physics</string>
+    <string name="home_mod_thermal_title">Thermal Physics &amp; Thermodynamics</string>
+    <string name="home_mod_thermal_desc">Heat transfer, kinetic theory, thermodynamic cycles, potentials, and statistical mechanics.</string>
+    <string name="home_mod_thermal_topics">T1–T105 · Expansion · Conduction · Ideal/VdW · Carnot · Entropy · Stat Mech</string>
+    <string name="cd_home_open_thermal">Open Thermal Physics and Thermodynamics workbench</string>
+    <string name="thermal_search_placeholder">Search T1–T105 (e.g. Carnot, entropy, Ising)</string>
+    <string name="thermal_search_empty">No Thermal concepts match your search.</string>
+    <string name="thermal_reset_params">Reset parameters</string>
+    <string name="module_mf">Math Foundations</string>
+    <string name="home_mod_mf_title">Mathematical Physics &amp; Foundations</string>
+    <string name="home_mod_mf_desc">Vectors, coordinates, calculus, vector calculus, complex analysis, FFT, Laplace, linear algebra, tensors, and stability.</string>
+    <string name="home_mod_mf_topics">MF1–MF55 · Vectors · ODE/PDE · Grad/Div/Curl · Fourier · Eigen · CFL</string>
+    <string name="cd_home_open_mf">Open Mathematical Physics and Foundations workbench</string>
+    <string name="mf_search_placeholder">Search MF1–MF55 (e.g. curl, FFT, eigen)</string>
+    <string name="mf_search_empty">No Math Foundations concepts match your search.</string>
+    <string name="mf_reset_params">Reset parameters</string>
 </resources>

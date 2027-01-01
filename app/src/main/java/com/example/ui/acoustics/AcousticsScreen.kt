@@ -2,6 +2,7 @@ package com.example.ui.acoustics
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -878,50 +879,44 @@ private fun LayeredTimeDomainContent(
         ) {
           when {
             processingStatus.workerState == LayeredTimeDomainProbeWorkerState.FAILED -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "FAILED",
                 kind = LabStatusKind.ERROR,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
             processingStatus.overloaded || processingStatus.workerState == LayeredTimeDomainProbeWorkerState.OVERLOADED -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "OVERLOADED",
                 kind = LabStatusKind.ERROR,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.hasUnresolvedProbes -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "UNRESOLVED",
                 kind = LabStatusKind.ERROR,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
             hasReboundDisabledProbes -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "REBOUND",
                 kind = LabStatusKind.WARNING,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.recorderState == AcousticRecorderState.RECORDING -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "REC",
                 kind = LabStatusKind.READY,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
             probeUiState.recorderState == AcousticRecorderState.PAUSED -> {
-              LabStatusBadge(
+              CollapsedProbeStatusBadge(
                 label = "PAUSED",
                 kind = LabStatusKind.WARNING,
-                showDot = false,
                 testTag = "layered_td_probe_panel_status_badge",
               )
             }
@@ -947,3 +942,38 @@ private fun LayeredTimeDomainContent(
     }
   }
 }
+
+/**
+ * Compact pill styled with the same [LabTokens] as [LabStatusBadge] (`showDot = false`), placing
+ * [testTag] directly on the [Text] node so unmerged semantics queries observe the status label
+ * without duplicating text semantics for accessibility services.
+ */
+@Composable
+private fun CollapsedProbeStatusBadge(
+  label: String,
+  kind: LabStatusKind,
+  testTag: String,
+) {
+  val colors = LabTokens.colors
+  val (fg, bg) = when (kind) {
+    LabStatusKind.READY -> colors.success to colors.successContainer
+    LabStatusKind.PLANNED -> colors.textSecondary to colors.surfaceContainer
+    LabStatusKind.ACTIVE -> colors.info to colors.infoContainer
+    LabStatusKind.INFO -> colors.info to colors.infoContainer
+    LabStatusKind.WARNING -> colors.warning to colors.warningContainer
+    LabStatusKind.ERROR -> colors.error to colors.errorContainer
+  }
+  Text(
+    text = label,
+    style = LabTokens.typography.badge,
+    color = fg,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+    modifier = Modifier
+      .background(bg, LabTokens.shapes.badge)
+      .border(LabTokens.shapes.borderWidth, fg.copy(alpha = 0.45f), LabTokens.shapes.badge)
+      .padding(horizontal = LabTokens.spacing.xs, vertical = LabTokens.spacing.xxs)
+      .testTag(testTag),
+  )
+}
+

@@ -20,13 +20,17 @@ import com.example.ui.SandboxScreen
 import com.example.ui.SandboxViewModel
 import com.example.ui.acoustics.AcousticsExperience
 import com.example.ui.circuits.CurrentMode
+import com.example.ui.electronics.ElectronicsMode
 import com.example.ui.electrostatics.ElectrostaticsMode
 import com.example.ui.fluids.FluidMode
 import com.example.ui.gravitation.GravitationMode
+import com.example.ui.magnetism.MagnetismMode
 import com.example.ui.mechanics.MechanicsMode
+import com.example.ui.mf.MathMode
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.optics.OpticsMode
+import com.example.ui.thermal.ThermalMode
 import com.example.ui.theme.FieldLabTheme
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.StringWaveSubMode
@@ -56,8 +60,8 @@ class CurriculumLaunchNavigationTest {
     val manifest = loadManifest()
     val mappings = CurriculumImplementationRegistry.allVerifiedMappings
 
-    assertEquals(528, mappings.size)
-    assertEquals(526, CurriculumImplementationRegistry.exactTargetCount)
+    assertEquals(892, mappings.size)
+    assertEquals(890, CurriculumImplementationRegistry.exactTargetCount)
     assertEquals(2, CurriculumImplementationRegistry.workbenchOnlyCount)
 
     mappings.forEach { mapping ->
@@ -132,6 +136,30 @@ class CurriculumLaunchNavigationTest {
           assertEquals(FieldLabRoute.CurrentElectricity, target.route)
           assertTrue(CurrentMode.entries.contains(target.mode))
         }
+
+        is CurriculumLaunchTarget.Electronics -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Electronics, target.route)
+          assertTrue(ElectronicsMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.Magnetism -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Magnetism, target.route)
+          assertTrue(MagnetismMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.Thermal -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.Thermal, target.route)
+          assertTrue(ThermalMode.entries.contains(target.mode))
+        }
+
+        is CurriculumLaunchTarget.MathFoundations -> {
+          assertTrue(target.isExactTarget)
+          assertEquals(FieldLabRoute.MathFoundations, target.route)
+          assertTrue(MathMode.entries.contains(target.mode))
+        }
       }
     }
 
@@ -141,9 +169,32 @@ class CurriculumLaunchNavigationTest {
     assertFalse(em16.isExactTarget)
     assertFalse(e15.isExactTarget)
 
-    // Verify PLANNED concepts remain unmapped (E1–E77 and C1–C42 are now all READY in CI-20).
-    listOf("EM24", "C43", "O56").forEach { plannedId ->
-      assertNull(CurriculumImplementationRegistry.mappingFor(plannedId))
+    // Verify all EM1–EM105 are READY (EM16 workbench-only, remaining 104 exact).
+    (1..105).forEach { n ->
+      val m = CurriculumImplementationRegistry.mappingFor("EM$n")
+      assertNotNull("Expected EM$n mapping", m)
+      assertEquals(n != 16, m!!.isExactTarget)
+    }
+
+    // Verify all O1–O86 are READY and exact targets.
+    (1..86).forEach { n ->
+      val m = CurriculumImplementationRegistry.mappingFor("O$n")
+      assertNotNull("Expected O$n mapping", m)
+      assertTrue("Expected O$n exact target", m!!.isExactTarget)
+    }
+
+    // Verify all T1–T105 are READY and exact targets.
+    (1..105).forEach { n ->
+      val m = CurriculumImplementationRegistry.mappingFor("T$n")
+      assertNotNull("Expected T$n mapping", m)
+      assertTrue("Expected T$n exact target", m!!.isExactTarget)
+    }
+
+    // Verify all MF1–MF55 are READY and exact targets.
+    (1..55).forEach { n ->
+      val m = CurriculumImplementationRegistry.mappingFor("MF$n")
+      assertNotNull("Expected MF$n mapping", m)
+      assertTrue("Expected MF$n exact target", m!!.isExactTarget)
     }
   }
 
@@ -158,6 +209,9 @@ class CurriculumLaunchNavigationTest {
     assertNull(CurriculumLaunchTarget.fromKey("acoustics:NOT_AN_EXP"))
     assertNull(CurriculumLaunchTarget.fromKey("optics:NOT_A_MODE"))
     assertNull(CurriculumLaunchTarget.fromKey("mechanics:NOT_A_MODE"))
+    assertNull(CurriculumLaunchTarget.fromKey("electronics:NOT_A_MODE"))
+    assertNull(CurriculumLaunchTarget.fromKey("magnetism:NOT_A_MODE"))
+    assertNull(CurriculumLaunchTarget.fromKey("thermal:NOT_A_MODE"))
 
     val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("W", "W-C")))
     assertFalse(stack.navigateToTargetKey("osc:DOES_NOT_EXIST"))
@@ -408,12 +462,35 @@ class CurriculumLaunchNavigationTest {
         assertTrue("Expected E$n exact target", mapping!!.isExactTarget)
       }
     }
-    (1..42).forEach { n ->
+    (1..118).forEach { n ->
       val mapping = CurriculumImplementationRegistry.mappingFor("C$n")
       assertNotNull("Expected C$n mapped READY", mapping)
       assertTrue("Expected C$n exact target", mapping!!.isExactTarget)
     }
-    assertNull("Expected C43 to remain PLANNED after CI-20", CurriculumImplementationRegistry.mappingFor("C43"))
+    (1..105).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("EM$n")
+      assertNotNull("Expected EM$n mapped READY", mapping)
+      if (n == 16) {
+        assertFalse("Expected EM16 workbench-only", mapping!!.isExactTarget)
+      } else {
+        assertTrue("Expected EM$n exact target", mapping!!.isExactTarget)
+      }
+    }
+    (1..86).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("O$n")
+      assertNotNull("Expected O$n mapped READY", mapping)
+      assertTrue("Expected O$n exact target", mapping!!.isExactTarget)
+    }
+    (1..105).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("T$n")
+      assertNotNull("Expected T$n mapped READY", mapping)
+      assertTrue("Expected T$n exact target", mapping!!.isExactTarget)
+    }
+    (1..55).forEach { n ->
+      val mapping = CurriculumImplementationRegistry.mappingFor("MF$n")
+      assertNotNull("Expected MF$n mapped READY", mapping)
+      assertTrue("Expected MF$n exact target", mapping!!.isExactTarget)
+    }
 
     val stack = FieldLabBackStack(listOf(FieldLabRoute.Home, FieldLabRoute.Curriculum("E", "E-A")))
     val e1 = CurriculumImplementationRegistry.mappingFor("E1")!!.launchTarget

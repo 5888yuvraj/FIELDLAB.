@@ -317,6 +317,7 @@ class OpticsWorkspaceViewModel : ViewModel() {
   val photonStatistics = PhotonStatisticsController()
   val singlePhoton = SinglePhotonInterferenceController()
   val opticalTrapping = OpticalTrappingController()
+  val closure = OpticsClosureController()
 }
 
 internal fun fmtOpt(value: Double, decimals: Int = 2): String =

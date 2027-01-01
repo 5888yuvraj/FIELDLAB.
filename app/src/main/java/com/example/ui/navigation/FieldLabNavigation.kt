@@ -59,6 +59,22 @@ sealed interface FieldLabRoute {
     override val key: String = "current"
   }
 
+  data object Electronics : FieldLabRoute {
+    override val key: String = "electronics"
+  }
+
+  data object Magnetism : FieldLabRoute {
+    override val key: String = "magnetism"
+  }
+
+  data object Thermal : FieldLabRoute {
+    override val key: String = "thermal"
+  }
+
+  data object MathFoundations : FieldLabRoute {
+    override val key: String = "math_foundations"
+  }
+
   data class Curriculum(
     val branchCode: String? = null,
     val groupCode: String? = null,
@@ -74,27 +90,35 @@ sealed interface FieldLabRoute {
     val all: List<FieldLabRoute> = listOf(
       Home,
       Electromagnetism,
+      Magnetism,
       Electrostatics,
       CurrentElectricity,
+      Electronics,
       Oscillations,
       Acoustics,
       Optics,
       Mechanics,
       Gravitation,
       Fluids,
+      Thermal,
+      MathFoundations,
       Curriculum(),
     )
 
     fun fromKey(key: String?): FieldLabRoute = when {
       key == Electromagnetism.key -> Electromagnetism
+      key == Magnetism.key -> Magnetism
       key == Electrostatics.key -> Electrostatics
       key == CurrentElectricity.key -> CurrentElectricity
+      key == Electronics.key -> Electronics
       key == Oscillations.key -> Oscillations
       key == Acoustics.key -> Acoustics
       key == Optics.key -> Optics
       key == Mechanics.key -> Mechanics
       key == Gravitation.key -> Gravitation
       key == Fluids.key -> Fluids
+      key == Thermal.key -> Thermal
+      key == MathFoundations.key -> MathFoundations
       key == "curriculum" -> Curriculum()
       key != null && key.startsWith("curriculum:") -> {
         val parts = key.split(":")

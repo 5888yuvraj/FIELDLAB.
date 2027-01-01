@@ -401,9 +401,16 @@ class AcousticUiRobolectricTest {
     composeTestRule.onNodeWithTag("acoustics_screen").assertIsDisplayed()
     assertTrue(controller.uiState.value.isFrameLoopActive)
 
-    // Verify top-level module enum contains all three modules.
+    // Verify top-level module enum contains all current modules.
     assertEquals(
-      listOf(FieldLabModule.ELECTROMAGNETISM, FieldLabModule.OSCILLATIONS, FieldLabModule.ACOUSTICS),
+      listOf(
+        FieldLabModule.ELECTROMAGNETISM,
+        FieldLabModule.OSCILLATIONS,
+        FieldLabModule.ACOUSTICS,
+        FieldLabModule.OPTICS,
+        FieldLabModule.MECHANICS,
+        FieldLabModule.GRAVITATION,
+      ),
       FieldLabModule.entries,
     )
   }

@@ -647,6 +647,7 @@ object StatisticalMechanicsEngine {
         susceptibilityPerSpinPerJ = varM / (n.toDouble() * KB * temperatureK),
         equivalentLatticeGasDensity = 0.5 * (1.0 + mPerSpin),
         sweepsMeasured = measurementSweeps,
+        finalSpins = spins.copyOf(),
       ),
     )
   }

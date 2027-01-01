@@ -4,11 +4,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.example.curriculum.CurriculumImplementationRegistry
+import com.example.curriculum.CurriculumImplementationStatus
 import com.example.curriculum.CurriculumLaunchTarget
 import com.example.ui.theme.FieldLabTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,10 +42,13 @@ class Batch40IntegrationTest {
       assertEquals(CurriculumLaunchTarget.Oscillations(mode), mapping!!.launchTarget)
     }
 
-    // Skipped W80 remains mapped to STRING_WAVES and W70 remains unmapped.
+    // W80 remains mapped to STRING_WAVES and W70 now maps READY to ACOUSTIC_BEATS.
     val w80 = CurriculumImplementationRegistry.mappingFor("W80")!!
     assertEquals(OscillationsMode.STRING_WAVES, (w80.launchTarget as CurriculumLaunchTarget.Oscillations).mode)
-    assertNull(CurriculumImplementationRegistry.mappingFor("W70"))
+    val w70 = CurriculumImplementationRegistry.mappingFor("W70")
+    assertNotNull("Expected READY mapping for W70", w70)
+    assertEquals(CurriculumImplementationStatus.READY, w70!!.status)
+    assertEquals(CurriculumLaunchTarget.Oscillations(OscillationsMode.ACOUSTIC_BEATS), w70.launchTarget)
   }
 
   private fun assertModeRenders(mode: OscillationsMode, contentTag: String) {

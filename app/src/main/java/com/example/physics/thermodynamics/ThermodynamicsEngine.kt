@@ -1181,4 +1181,65 @@ object ThermodynamicsEngine {
     val num = (2.0 * a / rT) * (vmb / vm) * (vmb / vm) - b
     return ThermoResult.Ok(num / (molarCpJPerMolK * denomStability))
   }
+
+  /**
+   * Exact finite-molar-volume Joule–Thomson inversion temperature `T_inv(V_m)` (K) for a van der
+   * Waals gas, where `μ_JT(V_m, T_inv) = 0`:
+   * `T_inv(V_m) = (2 a / (R b)) * ((V_m - b) / V_m)²`.
+   * In the low-density limit `V_m → ∞`, this reduces to `T_inv,max = 2 a / (R b)`.
+   */
+  fun jouleThomsonInversionTempVdWK(
+    molarVolumeM3PerMol: Double,
+    params: VanDerWaalsParams,
+  ): ThermoResult<Double> {
+    if (!molarVolumeM3PerMol.isFinite() || molarVolumeM3PerMol <= params.bM3PerMol ||
+      params.bM3PerMol <= 0.0 || params.aPaM6PerMol2 <= 0.0
+    ) {
+      return ThermoResult.Err(ThermoFailure.InvalidInput("Require a > 0, b > 0, and V_m > b"))
+    }
+    val ratio = (molarVolumeM3PerMol - params.bM3PerMol) / molarVolumeM3PerMol
+    return ThermoResult.Ok((2.0 * params.aPaM6PerMol2 / (R * params.bM3PerMol)) * ratio * ratio)
+  }
+
+  /**
+   * Continuous, strictly monotonically increasing Debye solid entropy `S(T)` (J/K) for **T74**:
+   * `S(T) = 3 n R [ (4/3) D₃(y) − ln(1 − e^(−y)) ]`, with `y = Θ_D / T` and
+   * `D₃(y) = (3/y³) ∫₀ʸ x³ / (eˣ − 1) dx` evaluated via [Quadrature.adaptiveSimpson].
+   *
+   * Smoothly satisfies the Nernst–Planck Third Law (`S(T) → (4π⁴/5) n R (T/Θ_D)³ → 0` as `T → 0`)
+   * with no piecewise discontinuity.
+   */
+  fun debyeSolidEntropyJPerK(
+    moles: Double,
+    temperatureK: Double,
+    debyeTempK: Double,
+  ): ThermoResult<Double> {
+    if (!moles.isFinite() || !temperatureK.isFinite() || !debyeTempK.isFinite()) {
+      return ThermoResult.Err(ThermoFailure.NonFiniteInput("Debye entropy inputs must be finite"))
+    }
+    if (moles <= 0.0 || temperatureK < 0.0 || debyeTempK <= 0.0) {
+      return ThermoResult.Err(ThermoFailure.InvalidInput("Require n > 0, Θ_D > 0, and T >= 0"))
+    }
+    if (temperatureK == 0.0) return ThermoResult.Ok(0.0)
+    val y = debyeTempK / temperatureK
+    // For y > 40, e^(-y) < 5e-18 (below IEEE-754 double precision), so the integral equals π⁴/15 exactly.
+    if (y > 40.0) {
+      val x = 1.0 / y
+      return ThermoResult.Ok(moles * R * (4.0 * PI.pow(4.0) / 5.0) * x * x * x)
+    }
+    val quadRes = Quadrature.adaptiveSimpson(
+      f = { x -> if (x <= 1e-9) x * x else (x * x * x) / kotlin.math.expm1(x) },
+      a = 0.0,
+      b = y,
+      absTol = 1e-11,
+      relTol = 1e-11,
+    )
+    val integral = when (quadRes) {
+      is QuadratureResult.Succeeded -> quadRes.value
+      is QuadratureResult.Failed -> return ThermoResult.Err(ThermoFailure.ConvergenceFailure(quadRes.failure.toString()))
+    }
+    val d3 = 3.0 * integral / (y * y * y)
+    val termLog = -ln(-kotlin.math.expm1(-y))
+    return ThermoResult.Ok(3.0 * moles * R * ((4.0 / 3.0) * d3 + termLog))
+  }
 }

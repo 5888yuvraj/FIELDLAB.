@@ -4,12 +4,16 @@ import androidx.compose.runtime.Immutable
 import com.example.physics.PresetId
 import com.example.ui.acoustics.AcousticsExperience
 import com.example.ui.circuits.CurrentMode
+import com.example.ui.electronics.ElectronicsMode
 import com.example.ui.electrostatics.ElectrostaticsMode
 import com.example.ui.fluids.FluidMode
 import com.example.ui.gravitation.GravitationMode
+import com.example.ui.magnetism.MagnetismMode
 import com.example.ui.mechanics.MechanicsMode
+import com.example.ui.mf.MathMode
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.optics.OpticsMode
+import com.example.ui.thermal.ThermalMode
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.StringWaveSubMode
 
@@ -130,6 +134,44 @@ sealed interface CurriculumLaunchTarget {
     override val isExactTarget: Boolean = true
   }
 
+  /** Launches [ElectronicsScreen] at a specific verified [ElectronicsMode]. */
+  @Immutable
+  data class Electronics(
+    val mode: ElectronicsMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Electronics
+    override val key: String = "electronics:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  /** Launches [MagnetismScreen] at a specific verified [MagnetismMode]. */
+  @Immutable
+  data class Magnetism(
+    val mode: MagnetismMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Magnetism
+    override val key: String = "magnetism:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  /** Launches [ThermalScreen] at a specific verified [ThermalMode]. */
+  @Immutable
+  data class Thermal(
+    val mode: ThermalMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.Thermal
+    override val key: String = "thermal:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
+  data class MathFoundations(
+    val mode: MathMode,
+  ) : CurriculumLaunchTarget {
+    override val route: FieldLabRoute = FieldLabRoute.MathFoundations
+    override val key: String = "mf:${mode.name}"
+    override val isExactTarget: Boolean = true
+  }
+
   companion object {
     /** Safely resolves a serialized launch-target key; returns `null` for invalid or unknown keys. */
     fun fromKey(rawKey: String?): CurriculumLaunchTarget? {
@@ -199,6 +241,30 @@ sealed interface CurriculumLaunchTarget {
           val modeName = parts.getOrNull(1) ?: return null
           val mode = runCatching { CurrentMode.valueOf(modeName) }.getOrNull() ?: return null
           CurrentElectricity(mode = mode)
+        }
+
+        "electronics" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { ElectronicsMode.valueOf(modeName) }.getOrNull() ?: return null
+          Electronics(mode = mode)
+        }
+
+        "magnetism" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { MagnetismMode.valueOf(modeName) }.getOrNull() ?: return null
+          Magnetism(mode = mode)
+        }
+
+        "thermal" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { ThermalMode.valueOf(modeName) }.getOrNull() ?: return null
+          Thermal(mode = mode)
+        }
+
+        "mf" -> {
+          val modeName = parts.getOrNull(1) ?: return null
+          val mode = runCatching { MathMode.valueOf(modeName) }.getOrNull() ?: return null
+          MathFoundations(mode = mode)
         }
 
         else -> null

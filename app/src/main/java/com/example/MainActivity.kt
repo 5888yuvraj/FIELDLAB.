@@ -54,6 +54,8 @@ import com.example.ui.circuits.CurrentMode
 import com.example.ui.curriculum.CurriculumExplorerScreen
 import com.example.ui.designsystem.LabBranchId
 import com.example.ui.designsystem.LabTokens
+import com.example.ui.electronics.ElectronicsMode
+import com.example.ui.electronics.ElectronicsScreen
 import com.example.ui.electrostatics.ElectrostaticsMode
 import com.example.ui.electrostatics.ElectrostaticsScreen
 import com.example.ui.fluids.FluidMode
@@ -61,13 +63,19 @@ import com.example.ui.fluids.FluidScreen
 import com.example.ui.gravitation.GravitationMode
 import com.example.ui.gravitation.GravitationScreen
 import com.example.ui.home.HomeDashboardScreen
+import com.example.ui.magnetism.MagnetismMode
+import com.example.ui.magnetism.MagnetismScreen
 import com.example.ui.mechanics.MechanicsMode
 import com.example.ui.mechanics.MechanicsScreen
+import com.example.ui.mf.MathMode
+import com.example.ui.mf.MathScreen
 import com.example.ui.navigation.FieldLabBackStack
 import com.example.ui.navigation.FieldLabRoute
 import com.example.ui.navigation.rememberFieldLabBackStack
 import com.example.ui.optics.OpticsMode
 import com.example.ui.optics.OpticsScreen
+import com.example.ui.thermal.ThermalMode
+import com.example.ui.thermal.ThermalScreen
 import com.example.ui.theme.FieldLabTheme
 import com.example.ui.waves.OscillationsMode
 import com.example.ui.waves.OscillationsScreen
@@ -226,6 +234,38 @@ fun FieldLabRoot(
           )
         }
 
+        FieldLabRoute.Electronics -> {
+          val elecTarget = activeLaunch?.target as? CurriculumLaunchTarget.Electronics
+          ElectronicsScreen(
+            initialMode = elecTarget?.mode ?: ElectronicsMode.SEMICONDUCTOR_FUNDAMENTALS,
+            launchKey = activeLaunch?.launchKey?.takeIf { elecTarget != null },
+          )
+        }
+
+        FieldLabRoute.Magnetism -> {
+          val magTarget = activeLaunch?.target as? CurriculumLaunchTarget.Magnetism
+          MagnetismScreen(
+            initialMode = magTarget?.mode ?: MagnetismMode.MAGNETIC_FIELDS,
+            launchKey = activeLaunch?.launchKey?.takeIf { magTarget != null },
+          )
+        }
+
+        FieldLabRoute.Thermal -> {
+          val thermalTarget = activeLaunch?.target as? CurriculumLaunchTarget.Thermal
+          ThermalScreen(
+            initialMode = thermalTarget?.mode ?: ThermalMode.T1_TEMPERATURE,
+            launchKey = activeLaunch?.launchKey?.takeIf { thermalTarget != null },
+          )
+        }
+
+        FieldLabRoute.MathFoundations -> {
+          val mfTarget = activeLaunch?.target as? CurriculumLaunchTarget.MathFoundations
+          MathScreen(
+            initialMode = mfTarget?.mode ?: MathMode.MF1_SCALARS_VECTORS,
+            launchKey = activeLaunch?.launchKey?.takeIf { mfTarget != null },
+          )
+        }
+
         is FieldLabRoute.Curriculum -> {
           val restoredFilter = runCatching {
             CurriculumSearchFilter.valueOf(savedCurriculumFilterName)
@@ -281,6 +321,10 @@ private fun FieldLabShellTopBar(
     FieldLabRoute.Fluids -> R.string.module_fluids to LabBranchId.FLUIDS
     FieldLabRoute.Electrostatics -> R.string.module_electrostatics to LabBranchId.ELECTROMAGNETISM
     FieldLabRoute.CurrentElectricity -> R.string.module_current to LabBranchId.CIRCUITS
+    FieldLabRoute.Electronics -> R.string.module_electronics to LabBranchId.CIRCUITS
+    FieldLabRoute.Magnetism -> R.string.module_magnetism to LabBranchId.ELECTROMAGNETISM
+    FieldLabRoute.Thermal -> R.string.module_thermal to LabBranchId.THERMODYNAMICS
+    FieldLabRoute.MathFoundations -> R.string.module_mf to LabBranchId.MATH_FOUNDATIONS
     is FieldLabRoute.Curriculum -> R.string.module_curriculum to LabBranchId.MATH_FOUNDATIONS
     FieldLabRoute.Home -> R.string.app_name to LabBranchId.ELECTROMAGNETISM
   }

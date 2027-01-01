@@ -192,7 +192,7 @@ fun CurrentStageCanvas(
         )
       }
 
-      else -> drawCurrentCi20Stage(
+      else -> drawCurrentCi22Stage(
         mode = mode,
         s = uiState,
         accentColor = accentColor,
